@@ -13,14 +13,14 @@ const ChannelAuditTable = () => (
   <div className="rounded-xl border border-border overflow-hidden text-sm">
     <div className="bg-secondary px-4 py-2.5 flex items-center gap-2">
       <span className="font-display font-semibold text-foreground text-xs tracking-widest uppercase">
-        Audit Kanal Reputasi — Kondisi Sebelum Aplikasi
+        Reputation Channel Audit — Pre-App Conditions
       </span>
     </div>
     <div className="overflow-x-auto">
       <table className="w-full text-left">
         <thead>
           <tr className="border-b border-border bg-card">
-            {["Aspek", "Kondisi Sebelum", "Dampak ke Persepsi", "Peluang"].map((h) => (
+            {["Aspect", "Before", "Impact on Perception", "Opportunity"].map((h) => (
               <th key={h} className="px-4 py-2.5 font-display font-semibold text-xs text-foreground whitespace-nowrap">
                 {h}
               </th>
@@ -30,28 +30,28 @@ const ChannelAuditTable = () => (
         <tbody className="divide-y divide-border">
           {[
             {
-              aspect: "🧾 Riwayat Transaksi",
-              before: "Tidak ada catatan terstruktur — order dicatat manual lewat chat WhatsApp",
-              impact: "Pelanggan dan pemilik sama-sama tidak punya bukti transaksi yang bisa dirujuk ulang",
-              opp: "Riwayat belanja digital dengan status yang bisa dilacak kapan saja",
+              aspect: "🧾 Transaction History",
+              before: "No structured records — orders were logged manually through WhatsApp chats",
+              impact: "Neither customers nor the owner had proof of a transaction they could refer back to",
+              opp: "A digital order history with statuses that can be tracked at any time",
             },
             {
-              aspect: "🏆 Program Loyalty",
-              before: "Loyalitas dihargai secara informal — tidak ada insentif atau progres yang terlihat",
-              impact: "Pelanggan setia tidak merasa 'diingat' oleh sistem, hanya oleh orangnya",
-              opp: "Poin, rank member, dan reward yang terlihat real-time",
+              aspect: "🏆 Loyalty Program",
+              before: "Loyalty was rewarded informally — no visible incentives or progress",
+              impact: "Loyal customers didn't feel 'remembered' by the system, only by the people",
+              opp: "Points, member ranks, and rewards that are visible in real time",
             },
             {
-              aspect: "📞 Kanal Kontak",
-              before: "Tersebar di walk-in, WhatsApp broadcast, dan beberapa akun sosial berbeda",
-              impact: "Pelanggan harus mengingat kanal mana untuk kebutuhan apa — friksi kecil yang berulang",
-              opp: "Satu aplikasi resmi sebagai titik masuk tunggal",
+              aspect: "📞 Contact Channels",
+              before: "Scattered across walk-ins, WhatsApp broadcasts, and several different social accounts",
+              impact: "Customers had to remember which channel to use for which need — a small, recurring friction",
+              opp: "One official app as a single point of entry",
             },
             {
-              aspect: "📱 Kehadiran Sosial Media",
-              before: "Aktif tapi berjalan sendiri, tidak terhubung ke sistem loyalty atau riwayat pelanggan",
-              impact: "Reputasi yang dibangun di media sosial tidak tertaut ke pengalaman transaksi nyata",
-              opp: "Tautan Media Sosial terintegrasi di dalam akun aplikasi",
+              aspect: "📱 Social Media Presence",
+              before: "Active but running on its own, disconnected from the loyalty system and customer history",
+              impact: "The reputation built on social media wasn't tied to the real transaction experience",
+              opp: "Social media links integrated into the app's account page",
             },
           ].map((row) => (
             <tr key={row.aspect} className="hover:bg-card/60 transition-colors">
@@ -72,27 +72,27 @@ const ResearchInsights = () => (
     {[
       {
         num: "01",
-        title: "Kepercayaan personal butuh bukti digital yang setara",
-        body: "Kepercayaan yang dulu dibangun lewat interaksi walk-in tidak otomatis terbawa ke digital. Pelanggan mencari bukti yang setara — riwayat transaksi, status pesanan, sesuatu yang bisa dirujuk ulang.",
-        tag: "Kepercayaan Digital",
+        title: "Personal trust needs an equivalent form of digital proof",
+        body: "The trust once built through walk-in interactions doesn't automatically carry over to digital. Customers look for equivalent proof — transaction history, order status, something they can refer back to.",
+        tag: "Digital Trust",
       },
       {
         num: "02",
-        title: "Loyalty terasa nyata saat terlihat, bukan hanya dijanjikan",
-        body: "Poin dan rank yang tampil real-time di layar utama jauh lebih meyakinkan dibanding janji lisan 'nanti dapat diskon kalau sering beli' yang sulit dilacak pelanggan sendiri.",
-        tag: "Pola Perilaku",
+        title: "Loyalty feels real when it's visible, not just promised",
+        body: "Points and rank displayed in real time on the main screen are far more convincing than a verbal promise like 'you'll get a discount if you buy often' that customers struggle to track themselves.",
+        tag: "Behavior Pattern",
       },
       {
         num: "03",
-        title: "Kanal yang terpisah-pisah menambah beban ingatan pelanggan",
-        body: "Pelanggan tidak mau mengingat harus lewat mana untuk apa — order lewat WA, promo lihat Instagram, komplain harus datang langsung. Setiap kanal tambahan adalah friksi tambahan.",
+        title: "Fragmented channels add to customers' memory load",
+        body: "Customers don't want to remember which route to take for what — order via WA, check Instagram for promos, show up in person to complain. Every additional channel is additional friction.",
         tag: "Mental Model",
       },
       {
         num: "04",
-        title: "Media sosial tetap penting — tapi sebagai pintu masuk, bukan pusat sistem",
-        body: "Media sosial efektif untuk menjangkau pelanggan baru, tapi tidak dirancang untuk menyimpan riwayat atau loyalty. Ia perlu terhubung ke satu sistem inti, bukan berdiri sendiri.",
-        tag: "Arsitektur Kanal",
+        title: "Social media still matters — but as an entry point, not the center of the system",
+        body: "Social media is effective for reaching new customers, but it isn't built to store history or loyalty data. It needs to connect to one core system rather than stand alone.",
+        tag: "Channel Architecture",
       },
     ].map((insight) => (
       <div key={insight.num} className="bg-card rounded-xl p-5 border border-border space-y-2">
@@ -113,25 +113,25 @@ const DesignExplorationCards = () => (
   <div className="space-y-5">
     {[
       {
-        area: "Dashboard Loyalty sebagai Titik Masuk",
-        challenge: "Pelanggan setia tidak punya cara melihat 'sudah sejauh mana' hubungan mereka dengan bakery ini — loyalitas terasa satu arah dan tidak diakui secara formal.",
-        decision: "Menjadikan Home dashboard dibuka dengan sapaan personal, saldo poin, dan CTA scan-to-earn yang langsung terlihat — bukan katalog produk yang muncul lebih dulu.",
-        rationale: "Menempatkan loyalty di titik masuk utama mengirim pesan bahwa hubungan pelanggan diingat sistem, bukan hanya oleh kasir yang kebetulan hafal wajah.",
-        tradeoff: "Produk unggulan jadi tidak muncul di layar pertama tanpa scroll. Trade-off yang disadari: mengutamakan pengakuan loyalitas di atas penjualan langsung untuk pelanggan yang sudah kembali.",
+        area: "Loyalty Dashboard as the Entry Point",
+        challenge: "Loyal customers had no way to see 'how far along' their relationship with the bakery was — loyalty felt one-way and was never formally acknowledged.",
+        decision: "Make the Home dashboard open with a personal greeting, the points balance, and a scan-to-earn CTA that is immediately visible — rather than leading with a product catalog.",
+        rationale: "Putting loyalty at the main entry point sends the message that the relationship is remembered by the system, not just by a cashier who happens to recognize a face.",
+        tradeoff: "Featured products no longer appear on the first screen without scrolling. A conscious trade-off: prioritizing recognition of loyalty over direct sales for customers who have already come back.",
       },
       {
-        area: "Riwayat Belanja sebagai Bukti Transparansi",
-        challenge: "Tanpa catatan transaksi yang bisa dirujuk, perselisihan kecil soal pesanan (jumlah, harga, status) sulit diselesaikan dan menggerus kepercayaan yang sudah dibangun lewat walk-in.",
-        decision: "Merancang tab Belanja sebagai riwayat lengkap — status pesanan (Proses, Berhasil, Batal), detail item, dan total — yang selalu bisa diakses ulang oleh pelanggan.",
-        rationale: "Transparansi transaksi adalah bentuk digital dari kepercayaan personal yang dulu terjadi lewat tatap muka — pelanggan tahu persis apa yang terjadi dengan pesanannya.",
-        tradeoff: "Menampilkan status transaksi secara eksplisit (termasuk yang batal) berarti kegagalan juga terlihat, bukan disembunyikan. Ini disengaja: kejujuran status membangun kepercayaan lebih besar daripada tampilan yang selalu terlihat sempurna.",
+        area: "Order History as Proof of Transparency",
+        challenge: "Without transaction records to refer to, small disputes over orders (quantity, price, status) were hard to resolve and eroded the trust already built through walk-ins.",
+        decision: "Design the \"Belanja\" (Orders) tab as a complete history — order statuses (\"Proses\", \"Berhasil\", \"Batal\": In Progress, Completed, Cancelled), item details, and totals — that customers can always revisit.",
+        rationale: "Transaction transparency is the digital form of the personal trust that used to happen face to face — customers know exactly what is happening with their order.",
+        tradeoff: "Showing transaction statuses explicitly (including cancelled ones) means failures are visible too, not hidden. This is deliberate: honest status builds more trust than an interface that always looks perfect.",
       },
       {
-        area: "Menyatukan Kanal Sosial di Halaman Akun",
-        challenge: "Reputasi yang selama ini dibangun di media sosial berjalan terpisah dari aplikasi — pelanggan yang datang dari Instagram tidak otomatis terhubung ke sistem loyalty, dan sebaliknya.",
-        decision: "Menempatkan tautan Media Sosial (Instagram, TikTok, YouTube, Facebook) langsung di halaman Akun, berdampingan dengan layanan inti seperti Alamat Tersimpan dan Pusat Layanan.",
-        rationale: "Media sosial tetap jadi kanal yang lambat beradaptasi jika berdiri sendiri. Menyatukannya di satu titik dengan sistem inti membuat reputasi yang dibangun di sana ikut tertaut ke pengalaman transaksi nyata.",
-        tradeoff: "Ini bukan solusi yang mendesain ulang strategi kontennya sendiri — hanya menjembatani kanal yang sudah ada. Cukup untuk menutup celah koneksi, tapi kualitas konten di kanal itu sendiri tetap tanggung jawab terpisah.",
+        area: "Unifying Social Channels on the Account Page",
+        challenge: "The reputation built on social media ran separately from the app — customers arriving from Instagram weren't automatically connected to the loyalty system, and vice versa.",
+        decision: "Place Social Media links (Instagram, TikTok, YouTube, Facebook) directly on the \"Akun\" (Account) page, alongside core services such as \"Alamat Tersimpan\" (Saved Addresses) and \"Pusat Layanan\" (Help Center).",
+        rationale: "Social media will stay a slow-to-adapt channel if it stands alone. Bringing it together with the core system in one place ties the reputation built there to the real transaction experience.",
+        tradeoff: "This isn't a solution that redesigns the content strategy itself — it only bridges existing channels. It's enough to close the connection gap, but the quality of the content on those channels remains a separate responsibility.",
       },
     ].map((item, i) => (
       <div key={item.area} className="rounded-xl border border-border overflow-hidden">
@@ -147,7 +147,7 @@ const DesignExplorationCards = () => (
             <p className="text-sm text-secondary-foreground">{item.challenge}</p>
           </div>
           <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Keputusan</p>
+            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Decision</p>
             <p className="text-sm text-secondary-foreground">{item.decision}</p>
           </div>
           <div>
@@ -155,7 +155,7 @@ const DesignExplorationCards = () => (
             <p className="text-sm text-secondary-foreground">{item.rationale}</p>
           </div>
           <div className="bg-accent/5 border border-accent/20 rounded-lg px-4 py-3">
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-accent mb-1">Trade-off yang disadari</p>
+            <p className="text-xs font-display font-semibold tracking-widest uppercase text-accent mb-1">Conscious Trade-off</p>
             <p className="text-sm text-muted-foreground">{item.tradeoff}</p>
           </div>
         </div>
@@ -167,17 +167,17 @@ const DesignExplorationCards = () => (
 const AppScreens = () => (
   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
     {[
-      { src: screenHome, label: "Home", desc: "Dashboard loyalty, saldo poin, promo, scan-to-earn" },
-      { src: screenMenu, label: "Menu & Detail Produk", desc: "Katalog kategori, varian, dan checkout ringkas" },
-      { src: screenPoin, label: "Poin", desc: "Rank member, kode member, progres, referral" },
-      { src: screenBelanja, label: "Riwayat Belanja", desc: "Status transaksi — Proses, Berhasil, Batal" },
-      { src: screenAkun, label: "Akun", desc: "Profil, layanan, dan tautan Media Sosial" },
+      { src: screenHome, label: "Home", desc: "Loyalty dashboard, points balance, promos, scan-to-earn" },
+      { src: screenMenu, label: "Menu & Product Detail", desc: "Category catalog, variants, and streamlined checkout" },
+      { src: screenPoin, label: "Points", desc: "Member rank, member code, progress, referral" },
+      { src: screenBelanja, label: "Order History", desc: "Transaction status — In Progress, Completed, Cancelled" },
+      { src: screenAkun, label: "Account", desc: "Profile, services, and Social Media links" },
     ].map((screen) => (
       <figure key={screen.label} className="space-y-2">
         <div className="rounded-xl overflow-hidden border border-border bg-card">
           <img
             src={screen.src}
-            alt={`Layar ${screen.label} — aplikasi Dea Bakery`}
+            alt={`${screen.label} screen — Dea Bakery app`}
             className="w-full h-auto block"
             loading="lazy"
           />
@@ -197,9 +197,9 @@ const ImpactGrid = () => (
       <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">User Impact</p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {[
-          { metric: "↑ Kepercayaan", label: "Riwayat transaksi yang transparan menggantikan catatan manual lewat chat" },
-          { metric: "↑ Loyalitas", label: "Poin dan rank yang terlihat real-time membuat loyalitas terasa diakui" },
-          { metric: "↓ Friksi Kanal", label: "Satu aplikasi menggantikan kebutuhan mengingat banyak kanal berbeda" },
+          { metric: "↑ Trust", label: "A transparent transaction history replaces manual records kept in chat" },
+          { metric: "↑ Loyalty", label: "Points and rank visible in real time make loyalty feel acknowledged" },
+          { metric: "↓ Channel Friction", label: "One app replaces the need to remember many different channels" },
         ].map((item) => (
           <div key={item.label} className="bg-card rounded-xl p-4 border border-border text-center">
             <p className="text-xl font-display font-bold text-accent mb-1">{item.metric}</p>
@@ -212,9 +212,9 @@ const ImpactGrid = () => (
       <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">Business Impact</p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {[
-          { metric: "Reputasi", label: "Kepercayaan yang dulu dibangun lewat walk-in kini punya rumah digital yang konsisten" },
-          { metric: "Kanal Terhubung", label: "Media sosial jadi pintu masuk yang tertaut ke sistem loyalty, bukan berjalan sendiri" },
-          { metric: "Siap Skala", label: "Riwayat dan data pelanggan terpusat — siap dipakai untuk keputusan bisnis lanjutan" },
+          { metric: "Reputation", label: "The trust once built through walk-ins now has a consistent digital home" },
+          { metric: "Connected Channels", label: "Social media becomes an entry point tied to the loyalty system, not something running on its own" },
+          { metric: "Scale-Ready", label: "Centralized customer history and data — ready to inform further business decisions" },
         ].map((item) => (
           <div key={item.label} className="bg-card rounded-xl p-4 border border-border text-center">
             <p className="text-xl font-display font-bold text-foreground mb-1">{item.metric}</p>
@@ -235,20 +235,20 @@ const FrictionCards = () => (
   <div className="space-y-3">
     {[
       {
-        title: "Reputasi yang Sulit Dilacak",
-        body: "Kepercayaan yang dibangun lewat walk-in dan mulut ke mulut tidak meninggalkan jejak digital — tidak ada riwayat yang bisa dirujuk ulang pelanggan maupun pemilik bisnis.",
+        title: "Hard-to-Trace Reputation",
+        body: "Trust built through walk-ins and word of mouth leaves no digital trail — there's no history that customers or the business owner can refer back to.",
       },
       {
-        title: "Loyalitas Tanpa Sistem",
-        body: "Pelanggan setia dihargai secara informal, tapi tidak ada insentif atau progres yang benar-benar terlihat — loyalitas terasa satu arah.",
+        title: "Loyalty Without a System",
+        body: "Loyal customers are rewarded informally, but there are no incentives or progress that are actually visible — loyalty feels one-way.",
       },
       {
-        title: "Kanal yang Terpisah-pisah",
-        body: "Order lewat WhatsApp, promo di media sosial, komplain harus datang langsung — pelanggan harus mengingat kanal mana untuk kebutuhan apa.",
+        title: "Fragmented Channels",
+        body: "Orders go through WhatsApp, promos live on social media, complaints require showing up in person — customers have to remember which channel to use for which need.",
       },
       {
-        title: "Ekspektasi Sudah Bergeser",
-        body: "Pelanggan membandingkan dengan GrabFood, Shopee Food, dan Tokopedia. Toleransi mereka terhadap pengalaman yang tidak terstruktur sudah terkalibrasi tinggi.",
+        title: "Expectations Have Shifted",
+        body: "Customers compare the experience with GrabFood, Shopee Food, and Tokopedia. Their tolerance for an unstructured experience has been calibrated high.",
       },
     ].map((item) => (
       <div key={item.title} className="bg-card rounded-xl p-4 border border-border">
@@ -264,18 +264,18 @@ const DesignPrinciples = () => (
     {[
       {
         num: "1",
-        title: "Kepercayaan yang Bisa Dilacak",
-        body: "Setiap interaksi — transaksi, poin, status pesanan — harus meninggalkan jejak yang bisa dirujuk ulang. Kepercayaan digital dibangun dari bukti, bukan janji lisan.",
+        title: "Traceable Trust",
+        body: "Every interaction — transactions, points, order status — must leave a trail that can be referred back to. Digital trust is built on proof, not verbal promises.",
       },
       {
         num: "2",
-        title: "Satu Pintu untuk Semua Kanal",
-        body: "Pelanggan tidak boleh perlu mengingat harus lewat mana untuk apa. Loyalty, transaksi, dan media sosial disatukan di satu aplikasi, bukan dipisah per fungsi.",
+        title: "One Door for All Channels",
+        body: "Customers shouldn't need to remember which route to take for what. Loyalty, transactions, and social media are unified in one app, not split by function.",
       },
       {
         num: "3",
-        title: "Konsisten dari Walk-in ke Digital",
-        body: "Kehangatan personal yang jadi ciri khas Dea Bakery secara offline harus tetap terasa di pengalaman digital — lewat sapaan personal, transparansi, dan respons yang cepat.",
+        title: "Consistent from Walk-in to Digital",
+        body: "The personal warmth that defines Dea Bakery offline must still be felt in the digital experience — through a personal greeting, transparency, and fast responses.",
       },
     ].map((p) => (
       <div key={p.num} className="flex gap-4 bg-card rounded-xl p-5 border border-border">
@@ -295,20 +295,20 @@ const SolutionFeatures = () => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
     {[
       {
-        title: "Home Dashboard Loyalty-First",
-        desc: "Home dibuka dengan sapaan personal dan saldo poin real-time — membuat loyalty terlihat sejak aplikasi dibuka. Banner promo dan scan-to-earn memberi alasan untuk terlibat bahkan tanpa niat beli langsung.",
+        title: "Loyalty-First Home Dashboard",
+        desc: "Home opens with a personal greeting and a real-time points balance — making loyalty visible from the moment the app opens. Promo banners and scan-to-earn give people a reason to engage even without an immediate intent to buy.",
       },
       {
-        title: "Katalog & Detail Produk",
-        desc: "Tab Menu mengorganisir produk berdasarkan kategori dengan pencarian dan filter lokasi, lengkap dengan detail varian dan checkout ringkas langsung di layar yang sama.",
+        title: "Catalog & Product Detail",
+        desc: "The Menu tab organizes products by category with search and location filters, complete with variant details and a streamlined checkout on the same screen.",
       },
       {
-        title: "Poin & Rewards yang Terlihat",
-        desc: "Tab Poin menampilkan rank member, kode member, progres menuju tier berikutnya, dan kode referral untuk berbagi — menjadikan loyalitas sesuatu yang terlihat, bukan hanya dijanjikan.",
+        title: "Visible Points & Rewards",
+        desc: "The \"Poin\" (Points) tab shows member rank, member code, progress toward the next tier, and a referral code for sharing — making loyalty something visible, not just promised.",
       },
       {
-        title: "Riwayat & Akun Terhubung",
-        desc: "Tab Belanja mencatat setiap transaksi dengan status yang transparan. Tab Akun menyatukan layanan pelanggan, alamat tersimpan, dan tautan Media Sosial dalam satu tempat.",
+        title: "Connected History & Account",
+        desc: "The Orders tab (\"Belanja\") records every transaction with a transparent status. The Account tab (\"Akun\") brings customer service, saved addresses, and Social Media links together in one place.",
       },
     ].map((item) => (
       <div key={item.title} className="bg-card rounded-xl p-4 border border-border">
@@ -326,183 +326,183 @@ const ProjectDeaBakery = () => {
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
-          projectNumber="Proyek 01"
-          title="Transformasi Reputasi Dea Bakery Lewat Digitalisasi Pengalaman Pelanggan"
-          subtitle="Merancang aplikasi mobile order & loyalty untuk bakery lokal yang reputasinya selama ini dibangun secara organik — namun caranya beradaptasi ke kanal digital, termasuk media sosial, masih tertinggal dari ekspektasi pelanggan."
+          projectNumber="Project 01"
+          title="Transforming Dea Bakery's Reputation Through a Digital Customer Experience"
+          subtitle="Designing a mobile order & loyalty app for a local bakery whose reputation has long been built organically — but whose ability to adapt to digital channels, including social media, has lagged behind customer expectations."
           tags={["Product Strategy", "Loyalty System", "Digital Transformation", "Mobile App", "Food & Beverage"]}
         />
 
         <MetaRow
           items={[
-            { label: "Klien", value: "Dea Bakery" },
-            { label: "Kategori", value: "Mobile App, Loyalty System" },
-            { label: "Peran", value: "Product Designer" },
+            { label: "Client", value: "Dea Bakery" },
+            { label: "Category", value: "Mobile App, Loyalty System" },
+            { label: "Role", value: "Product Designer" },
             { label: "Tools", value: "Figma" },
           ]}
         />
 
         {/* 01 — Introduction */}
         <SectionBlock
-          label="01 — Pengantar"
-          title="Memberi rumah digital bagi reputasi yang sudah dipercaya secara organik."
+          label="01 — Introduction"
+          title="Giving an organically trusted reputation a digital home."
           index={0}
         >
           <p>
-            Dea Bakery membangun reputasinya dengan cara klasik — lewat pelanggan walk-in, mulut ke
-            mulut, dan broadcast WhatsApp. Cara ini berhasil membangun kedekatan personal dengan
-            pelanggan lama. Tapi begitu ekspektasi pelanggan bergeser ke pengalaman yang lebih
-            terstruktur, celahnya mulai terasa: reputasi yang dibangun lewat interaksi langsung dan
-            media sosial itu tidak punya "rumah" digital — tidak ada riwayat transaksi, tidak ada
-            sistem loyalty formal, dan kanal-kanal yang ada (walk-in, WhatsApp, media sosial) berjalan
-            sendiri-sendiri tanpa saling terhubung.
+            Dea Bakery built its reputation the classic way — through walk-in customers, word of
+            mouth, and WhatsApp broadcasts. This approach succeeded in building a personal
+            closeness with longtime customers. But once customer expectations shifted toward a more
+            structured experience, the gap started to show: a reputation built through direct
+            interaction and social media had no digital "home" — no transaction history, no formal
+            loyalty system, and the existing channels (walk-in, WhatsApp, social media) each ran on
+            their own without being connected.
           </p>
           <p>
-            Brief awalnya luas: <strong>bangun aplikasi mobile yang memungkinkan pelanggan memesan
-            produk bakery.</strong> Tapi discovery awal mengungkap masalah yang lebih mendasar —
-            bisnis ini tidak kekurangan reputasi atau kualitas produk. Yang kurang adalah sistem yang
-            membuat reputasi itu terlihat, tercatat, dan bisa diandalkan di kanal digital.
+            The initial brief was broad: <strong>build a mobile app that lets customers order
+            bakery products.</strong> But early discovery revealed a more fundamental problem —
+            the business wasn't lacking in reputation or product quality. What was missing was a
+            system that makes that reputation visible, recorded, and reliable in digital channels.
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
-              <strong>Pelanggan</strong> — ingin bukti nyata bahwa kesetiaan mereka diingat sistem,
-              bukan hanya oleh orang yang kebetulan hafal wajah mereka
+              <strong>Customers</strong> — want real proof that their loyalty is remembered by the
+              system, not just by someone who happens to recognize their face
             </li>
             <li>
-              <strong>Pemilik Bisnis</strong> — ingin satu kanal resmi yang menyatukan loyalty,
-              transaksi, dan kehadiran media sosial yang sudah ada
+              <strong>Business Owner</strong> — wants one official channel that brings together
+              loyalty, transactions, and the social media presence that already exists
             </li>
           </ul>
           <p>
-            Ketegangan ini — antara reputasi yang sudah terbentuk secara organik dan sistem yang belum
-            beradaptasi untuk menampungnya — menjadi masalah desain inti yang harus diselesaikan.
+            This tension — between a reputation that formed organically and a system that hadn't
+            adapted to hold it — became the core design problem to solve.
           </p>
         </SectionBlock>
 
         {/* 02 — Scope */}
-        <SectionBlock label="02 — Lingkup Proyek" index={1}>
+        <SectionBlock label="02 — Project Scope" index={1}>
           <p>
-            Proyek desain aplikasi mobile order & loyalty untuk iOS dan Android. Saya bekerja sebagai
-            Product Designer selama 6 minggu (riset dan desain), bersama 1 PM, 2 engineer, dan 2
-            stakeholder dari sisi bisnis.
+            A mobile order & loyalty app design project for iOS and Android. I worked as the
+            Product Designer for 6 weeks (research and design), alongside 1 PM, 2 engineers, and 2
+            business stakeholders.
           </p>
         </SectionBlock>
 
         {/* 03 — Challenge */}
         <SectionBlock
-          label="03 — Tantangan"
-          title="Membawa reputasi yang sudah dipercaya ke dalam sistem digital yang terstruktur."
+          label="03 — The Challenge"
+          title="Bringing an already-trusted reputation into a structured digital system."
           index={2}
         >
           <p>
-            Audit terhadap kanal yang berjalan mengungkap empat titik friksi yang membuat proses
-            digitalisasi terasa lambat, meski produk dan reputasinya sendiri sudah kuat:
+            An audit of the existing channels revealed four friction points that made digitization
+            feel slow, even though the product and its reputation were already strong:
           </p>
           <FrictionCards />
           <div className="bg-accent/5 border border-accent/20 rounded-xl p-5">
-            <p className="font-display font-semibold text-sm text-foreground mb-1">Tantangan Desain</p>
+            <p className="font-display font-semibold text-sm text-foreground mb-1">Design Challenge</p>
             <p className="text-sm text-muted-foreground italic">
-              "Bagaimana kami bisa membawa reputasi yang sudah dipercaya secara organik ke dalam
-              sistem digital yang terstruktur — tanpa kehilangan kepercayaan personal yang jadi
-              fondasinya?"
+              "How might we bring an organically trusted reputation into a structured digital
+              system — without losing the personal trust that is its foundation?"
             </p>
           </div>
         </SectionBlock>
 
         {/* 04 — Design Approach */}
         <SectionBlock
-          label="04 — Pendekatan Desain"
-          title="Merancang lewat riset kanal, prinsip yang jelas, dan keputusan dengan trade-off yang disadari."
+          label="04 — Design Approach"
+          title="Designing through channel research, clear principles, and decisions with conscious trade-offs."
           index={3}
         >
-          <SubHeading>Memahami Kanal & Perilaku Pelanggan</SubHeading>
+          <SubHeading>Understanding Channels & Customer Behavior</SubHeading>
           <p>
-            Fase riset menggabungkan benchmarking kompetitif lintas aplikasi F&B (GrabFood, Tokopedia,
-            Kopi Kenangan), audit kanal reputasi yang sudah berjalan (walk-in, WhatsApp, media sosial),
-            dan wawancara stakeholder bersama pemilik bakery. Tujuannya bukan mengumpulkan segunung
-            data — tapi mengidentifikasi kumpulan insight terkecil yang paling langsung membentuk
-            keputusan desain.
+            The research phase combined competitive benchmarking across F&B apps (GrabFood,
+            Tokopedia, Kopi Kenangan), an audit of the reputation channels already in use
+            (walk-in, WhatsApp, social media), and stakeholder interviews with the bakery owner.
+            The goal wasn't to collect a mountain of data — but to identify the smallest set of
+            insights that most directly shaped design decisions.
           </p>
           <ResearchInsights />
 
-          <SubHeading>Memetakan Audit Kanal Reputasi</SubHeading>
+          <SubHeading>Mapping the Reputation Channel Audit</SubHeading>
           <p>
-            Sebelum merancang solusi, kondisi setiap kanal yang berjalan dipetakan per aspek — untuk
-            menyamakan pemahaman dengan pemilik bisnis tentang apa yang sebenarnya membuat proses
-            digitalisasi terasa "lambat beradaptasi", bukan sekadar kesan samar.
+            Before designing a solution, the state of each existing channel was mapped by aspect —
+            to align with the business owner on what actually made digitization feel "slow to
+            adapt", rather than leaving it as a vague impression.
           </p>
           <ChannelAuditTable />
 
-          <SubHeading>Menetapkan Prinsip Desain</SubHeading>
+          <SubHeading>Establishing Design Principles</SubHeading>
           <p>
-            Tiga prinsip ditetapkan di awal dan dipakai sebagai filter untuk setiap keputusan desain
-            sepanjang proyek. Ketika ide baru muncul, ia harus lolos ketiganya.
+            Three principles were set at the start and used as a filter for every design decision
+            throughout the project. When a new idea came up, it had to pass all three.
           </p>
           <DesignPrinciples />
 
-          <SubHeading>Eksplorasi & Keputusan Desain</SubHeading>
+          <SubHeading>Exploration & Design Decisions</SubHeading>
           <p>
-            Fase eksplorasi ini bukan soal menghasilkan opsi demi opsi. Setiap keputusan desain
-            dikaitkan dengan perilaku pelanggan atau batasan bisnis yang spesifik — dan masing-masing
-            datang dengan trade-off yang disadari.
+            This exploration phase wasn't about producing option after option. Every design
+            decision was tied to a specific customer behavior or business constraint — and each
+            came with a conscious trade-off.
           </p>
           <DesignExplorationCards />
         </SectionBlock>
 
         {/* 05 — Final Solution */}
         <SectionBlock
-          label="05 — Solusi Final"
-          title="Satu rumah digital untuk loyalty, transaksi, dan kanal sosial."
+          label="05 — Final Solution"
+          title="One digital home for loyalty, transactions, and social channels."
           index={4}
         >
           <p>
-            Sebelum aplikasi ini ada, reputasi Dea Bakery hidup di tempat yang tersebar — ingatan
-            pelanggan setia, riwayat chat WhatsApp yang mudah hilang, dan akun media sosial yang
-            berjalan sendiri. Sesudahnya, semua itu punya satu rumah digital: dashboard loyalty,
-            riwayat transaksi, dan tautan media sosial yang saling terhubung dalam lima layar inti.
+            Before this app existed, Dea Bakery's reputation lived in scattered places — the
+            memories of loyal customers, easily lost WhatsApp chat histories, and social media
+            accounts running on their own. Afterward, all of it has one digital home: a loyalty
+            dashboard, transaction history, and social media links connected to each other across
+            five core screens.
           </p>
           <AppScreens />
           <p>
-            Desain final menghadirkan pengalaman mobile 5-tab — Home, Menu, Poin, Belanja, dan Akun —
-            yang menyatukan loyalty, transaksi, dan kehadiran media sosial yang sebelumnya berjalan
-            terpisah:
+            The final design delivers a 5-tab mobile experience — Home, Menu, "Poin" (Points),
+            "Belanja" (Orders), and "Akun" (Account) — that unifies loyalty, transactions, and the
+            social media presence that previously ran separately:
           </p>
           <SolutionFeatures />
 
-          <SubHeading>Perkiraan Dampak</SubHeading>
+          <SubHeading>Projected Impact</SubHeading>
           <p>
-            Aplikasi ini sudah berjalan di fase awal penerapan. Rationale desainnya memetakan langsung
-            ke hasil yang bisa diukur seiring adopsi pelanggan bertambah:
+            The app is already live in its early rollout phase. The design rationale maps directly
+            to outcomes that can be measured as customer adoption grows:
           </p>
           <ImpactGrid />
         </SectionBlock>
 
         {/* 06 — Reflection */}
         <SectionBlock
-          label="06 — Refleksi"
-          title="Merancang rumah digital untuk reputasi yang sudah ada, bukan membangun dari nol."
+          label="06 — Reflection"
+          title="Designing a digital home for an existing reputation, not building from scratch."
           index={5}
         >
           <p>
-            Tantangan terbesar di proyek ini bukan soal fitur — melainkan soal menerjemahkan sesuatu
-            yang tidak berwujud: reputasi yang sudah dipercaya secara organik, ke dalam sistem digital
-            yang terstruktur. Godaan awalnya adalah membangun aplikasi katalog-dan-order standar tanpa
-            benar-benar memikirkan bagaimana kepercayaan lama itu ikut terbawa.
+            The biggest challenge in this project wasn't about features — it was about translating
+            something intangible: a reputation that is organically trusted, into a structured
+            digital system. The initial temptation was to build a standard catalog-and-order app
+            without really thinking through how that existing trust would carry over.
           </p>
           <p>
-            Tapi aplikasi yang hanya bisa jual produk, tanpa menghadirkan bukti loyalty dan riwayat
-            yang bisa dipercaya, hanya memindahkan masalah lama ke platform baru. Saya pushback ke
-            arah itu — bukan untuk menambah kompleksitas, tapi untuk memastikan sistem ini benar-benar
-            menjawab akar masalahnya: kanal yang lambat beradaptasi, bukan sekadar absennya aplikasi.
+            But an app that can only sell products, without delivering proof of loyalty and a
+            history people can trust, just moves the old problem onto a new platform. I pushed back
+            in that direction — not to add complexity, but to make sure the system truly addressed
+            the root problem: channels slow to adapt, not merely the absence of an app.
           </p>
           <p>
-            Keputusan desain sebenarnya adalah soal <em>bagaimana</em> reputasi yang sudah ada bisa
-            bertahan lewat transisi ke digital, bukan <em>apakah</em> perlu aplikasi:
+            The real design decision was about <em>how</em> an existing reputation can survive the
+            transition to digital, not <em>whether</em> an app was needed:
           </p>
           <div className="space-y-3">
             {[
-              { label: "Transparansi", value: "Riwayat Belanja menampilkan status apa adanya — termasuk yang batal — karena kejujuran status membangun kepercayaan lebih besar daripada tampilan yang selalu terlihat sempurna." },
-              { label: "Pengakuan", value: "Dashboard loyalty menempatkan poin dan rank di titik masuk utama, bukan disembunyikan di menu — mengubah loyalitas informal jadi sesuatu yang diakui sistem." },
-              { label: "Koneksi Kanal", value: "Tautan Media Sosial di halaman Akun menutup celah antara reputasi yang dibangun di luar aplikasi dan pengalaman transaksi di dalamnya." },
+              { label: "Transparency", value: "Order History shows statuses as they are — including cancelled ones — because honest status builds more trust than an interface that always looks perfect." },
+              { label: "Recognition", value: "The loyalty dashboard puts points and rank at the main entry point, not buried in a menu — turning informal loyalty into something the system acknowledges." },
+              { label: "Channel Connection", value: "Social Media links on the Account page close the gap between the reputation built outside the app and the transaction experience inside it." },
             ].map((item) => (
               <div key={item.label} className="flex gap-3 bg-card rounded-xl p-4 border border-border">
                 <span className="font-display font-semibold text-sm text-accent whitespace-nowrap">{item.label}:</span>
@@ -513,10 +513,11 @@ const ProjectDeaBakery = () => {
           <div className="bg-card rounded-xl p-5 border border-border">
             <p className="font-display font-semibold text-sm text-foreground mb-2">Key Takeaway</p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              "Lambat beradaptasi" di sini bukan soal kekurangan usaha atau konten — produk dan
-              fotonya sudah cukup baik. Masalahnya ada di sistem: tidak ada tempat bagi reputasi yang
-              sudah dipercaya itu untuk hidup secara digital. Merancang rumah digital untuk reputasi
-              yang sudah ada, bukan membangun reputasi dari nol, itulah inti dari proyek ini.
+              "Slow to adapt" here isn't about a lack of effort or content — the products and
+              photography were already good enough. The problem was in the system: there was no
+              place for an already-trusted reputation to live digitally. Designing a digital home
+              for an existing reputation, rather than building a reputation from scratch, is the
+              heart of this project.
             </p>
           </div>
         </SectionBlock>

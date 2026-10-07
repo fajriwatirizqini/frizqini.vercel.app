@@ -1,246 +1,246 @@
-# Project 04 — Membenahi Sistem Pencatatan Bahan Baku untuk Menghilangkan Stok yang Salah Selamanya
+# Project 04 — Fixing the Raw Materials Recording System to Eliminate Stock Errors That Stay Wrong Forever
 
-**Proyek 04 · Chocoa POS — Modul Bahan Baku (Ingredient Management)**
+**Project 04 · Chocoa POS — Raw Materials Module (Ingredient Management)**
 
-Merancang modul Bahan Baku untuk Chocoa POS — sistem back-office Dea Bakery — dari halaman placeholder kosong menjadi sistem pencatatan stok factory-to-outlet yang terauditasi penuh. Desain dirombak dua kali dalam kurang dari dua minggu sebelum satu baris kode pun ditulis.
+Designing the Raw Materials (Ingredient Management) module for Chocoa POS — Dea Bakery's back-office system — turning an empty placeholder page into a fully audited factory-to-outlet stock recording system. The design was overhauled twice in under two weeks before a single line of code was written.
 
 | | |
 |---|---|
-| **Peran** | Product Designer & Assistant Project Manager |
-| **Durasi** | Mei 2026 — berjalan (target Sep 2026) |
-| **Tim** | PM/FE, Backend, Integration, Mobile, Ops Reviewer |
-| **Produk** | Chocoa POS — Modul Bahan Baku |
-| **Jenis** | Internal tool · Data Model UX |
-| **Status** | Ongoing — desain Milestone 1 selesai, belum live di outlet |
+| **Role** | Product Designer & Assistant Project Manager |
+| **Duration** | May 2026 — ongoing (target Sep 2026) |
+| **Team** | PM/FE, Backend, Integration, Mobile, Ops Reviewer |
+| **Product** | Chocoa POS — Raw Materials Module |
+| **Type** | Internal tool · Data Model UX |
+| **Status** | Ongoing — Milestone 1 design complete, not yet live in outlets |
 
 ---
 
 ## TL;DR
 
-- **Masalah:** Tidak ada sistem pencatatan bahan baku. Stok diperkirakan manual, restok lewat WhatsApp, dan kesalahan pencatatan tidak punya jalur koreksi formal.
-- **Bukti:** 7 dari 21 kasus operasional Juni 2026 (**~33%**) berkaitan dengan bahan baku/stok.
-- **Keputusan kunci:** Meninggalkan model dual-SKU dan langkah "konversi" eksplisit demi sistem **satuan per-bahan** — menghapus satu langkah manual penuh dari setiap alur outlet.
-- **Pelajaran utama:** Jangan bangun infrastruktur paralel kalau yang sudah ada bisa dipakai ulang, dan "benar secara teknis" belum tentu "natural dipakai."
+- **Problem:** There is no raw materials recording system. Stock is estimated manually, restocking is coordinated over WhatsApp, and recording mistakes have no formal correction path.
+- **Evidence:** 7 of 21 operational cases in June 2026 (**~33%**) were related to raw materials/stock.
+- **Key decision:** Abandoned the dual-SKU model and the explicit "conversion" step in favor of a **per-material unit system** — removing one entire manual step from every outlet flow.
+- **Main lesson:** Don't build parallel infrastructure when what already exists can be reused, and "technically correct" doesn't mean "natural to use."
 
 ---
 
-## 1. Konteks Bisnis
+## 1. Business Context
 
-Chocoa mengoperasikan pabrik pusat dan jaringan outlet yang mengonsumsi puluhan bahan baku — tepung, gula, coklat bubuk, dan lainnya — setiap hari. Chocoa POS sudah matang di sisi penjualan: kartu stok produk, buku besar, dan laporan semuanya berfungsi baik. Tapi **tidak ada modul setara untuk bahan baku**. Menu navigasinya sudah ada — hanya saja membuka halaman placeholder kosong.
+Chocoa operates a central factory and a network of outlets that consume dozens of raw materials — flour, sugar, cocoa powder, and more — every day. Chocoa POS is already mature on the sales side: product stock cards, the general ledger, and reports all work well. But **there is no equivalent module for raw materials**. The navigation menu already exists — it just opens an empty placeholder page.
 
-Saya memegang modul ini end-to-end sebagai Product Designer sekaligus Assistant Project Manager: information architecture, data-model UX, alur transaksi, spesifikasi layar, dan validasi lintas-tim dengan backend maupun frontend engineering.
+I own this module end-to-end as a Product Designer and Assistant Project Manager: information architecture, data-model UX, transaction flows, screen specifications, and cross-team validation with both backend and frontend engineering.
 
 ---
 
-## 2. Masalah
+## 2. Problem
 
-Belum ada sistem pencatatan bahan baku sama sekali:
+There is no raw materials recording system at all:
 
-- Level stok diperkirakan **manual**.
-- Restok dikoordinasikan lewat **WhatsApp**.
-- Kesalahan pencatatan pemakaian **tidak punya jalur koreksi formal** — entri yang salah tetap salah selamanya.
+- Stock levels are estimated **manually**.
+- Restocking is coordinated over **WhatsApp**.
+- Usage-recording mistakes **have no formal correction path** — a wrong entry stays wrong forever.
 
-Data kasus operasional riil dari Juni 2026 membuat biaya dari celah ini konkret.
+Real operational case data from June 2026 makes the cost of this gap concrete.
 
-### Log Kasus Operasional — Juni 2026 (21 kasus, data lapangan riil)
+### Operational Case Log — June 2026 (21 cases, real field data)
 
-| Kategori kasus | Jumlah | % | Terkait bahan baku/stok |
+| Case category | Count | % | Raw materials/stock related |
 |---|---:|---:|:---:|
-| Perbaikan stok | 6 | 29% | ● |
-| Perbaikan poin / member | 4 | 19% | |
-| Perbaikan buku besar | 3 | 14% | |
-| Perbaikan piutang / buku besar | 2 | 10% | |
-| Akses / printer / setting | 2 | 10% | |
-| Konversi item | 1 | 5% | ● |
-| OVE vs kebijakan | 1 | 5% | |
-| Input item baru | 1 | 5% | |
-| Penambahan voucher | 1 | 5% | |
+| Stock corrections | 6 | 29% | ● |
+| Points / member corrections | 4 | 19% | |
+| Ledger corrections | 3 | 14% | |
+| Receivables / ledger corrections | 2 | 10% | |
+| Access / printer / settings | 2 | 10% | |
+| Item conversion | 1 | 5% | ● |
+| OVE vs policy | 1 | 5% | |
+| New item input | 1 | 5% | |
+| Voucher addition | 1 | 5% | |
 
-Kasus terkait bahan baku/stok (●) berjumlah **7 dari 21 (33%)** dari total beban kasus bulanan — inilah target yang ingin ditutup oleh modul ini.
+Raw-material/stock-related cases (●) total **7 of 21 (33%)** of the monthly case load — the gap this module aims to close.
 
 ### How Might We
 
-> Bagaimana kami bisa memberi outlet cara resmi untuk mencatat, mengoreksi, dan mempertanggungjawabkan bahan baku — tanpa membebani mereka dengan langkah kerja tambahan yang tidak natural bagi cara mereka bekerja sehari-hari?
+> How might we give outlets an official way to record, correct, and account for raw materials — without burdening them with extra work steps that feel unnatural to how they work day to day?
 
 ---
 
 ## 3. Discovery
 
-Ini adalah internal tooling, bukan produk konsumen, sehingga discovery bertumpu pada tiga sumber, bukan wawancara pengguna formal:
+This is internal tooling, not a consumer product, so discovery rested on three sources rather than formal user interviews:
 
-1. **Tinjauan teknis** atas skema produksi.
-2. **Log kasus operasional** (di atas).
-3. **Tiga putaran review spec lintas-fungsi** — karena tidak ada prototipe interaktif yang bisa diuji ke outlet sebelum build, masing-masing putaran menghasilkan spec yang dirombak total.
+1. **A technical review** of the production schema.
+2. **The operational case log** (above).
+3. **Three rounds of cross-functional spec review** — because there was no interactive prototype to test with outlets before the build, each round produced a completely overhauled spec.
 
-### Titik balik: tinjauan skema
+### Turning point: the schema review
 
-Draf pertama (v1.0) mengusulkan sembilan tabel standalone, termasuk `stock_ledger` custom. Meninjau skema produksi yang sudah berjalan bersama PM/Frontend owner menunjukkan Chocoa **sudah punya** logging kelas produksi — `sy_logs`, `sy_logs_konversi`, dan `pos_stok_outlet` — dengan reporting view yang sudah teruji di produksi.
+The first draft (v1.0) proposed nine standalone tables, including a custom `stock_ledger`. Reviewing the live production schema together with the PM/Frontend owner showed that Chocoa **already had** production-grade logging — `sy_logs`, `sy_logs_konversi`, and `pos_stok_outlet` — with reporting views already proven in production.
 
-Membangun ledger paralel akan menduplikasi infrastruktur yang sudah berfungsi baik dan membuat setiap laporan yang mengandalkan view itu buta terhadap data bahan baku.
+Building a parallel ledger would duplicate infrastructure that already works well and leave every report that relies on those views blind to raw materials data.
 
-### Riwayat Review Spec
+### Spec Review History
 
-| Versi | Tanggal | Apa yang berubah | Kenapa |
+| Version | Date | What changed | Why |
 |---|---|---|---|
-| v1.0 | 21 Mei | Draf awal — 9 tabel standalone, model dual-unit per bahan | Baseline proposal |
-| v2.0 | 22 Mei | Refactor total — menumpang infrastruktur produksi yang sudah ada, bukan ledger custom | Menghindari duplikasi audit trail yang sudah berfungsi di produksi |
-| v3.0 | 29 Mei | Sistem satuan per-bahan menggantikan aturan konversi eksplisit | Langkah "konversi" eksplisit terasa seperti tugas admin tambahan yang tidak natural bagi outlet |
+| v1.0 | May 21 | Initial draft — 9 standalone tables, dual-unit model per material | Baseline proposal |
+| v2.0 | May 22 | Full refactor — builds on top of the existing production infrastructure instead of a custom ledger | Avoids duplicating an audit trail that already works in production |
+| v3.0 | May 29 | Per-material unit system replaces explicit conversion rules | The explicit "conversion" step felt like an extra admin chore that is unnatural for outlets |
 
 ---
 
-## 4. Ideation & Model Satuan
+## 4. Ideation & Unit Model
 
-Pertanyaan terbuka terbesar bukan soal ledger — tapi **bagaimana outlet mencatat bahan yang datang dalam satu satuan (karung) tapi dipakai dalam satuan lain (gram)**. Dua pendekatan dieksplorasi.
+The biggest open question was not about the ledger — it was **how outlets record materials that arrive in one unit (sacks) but are used in another (grams)**. Two approaches were explored.
 
-### Dieksplorasi — Model Dual-SKU (v1.0/v2.0, ditinggalkan)
+### Explored — Dual-SKU Model (v1.0/v2.0, abandoned)
 
-Setiap varian satuan dari satu bahan menjadi item terpisah — "Teh (Box)" dan "Teh (Pouch)" sebagai dua kode berbeda, dihubungkan lewat aturan konversi. Valid secara teknis, tapi:
+Every unit variant of a material becomes a separate item — "Tea (Box)" and "Tea (Pouch)" as two different codes, linked through a conversion rule. Technically valid, but:
 
-- menggandakan item untuk setiap bahan yang dipakai dalam lebih dari satu satuan, dan
-- memaksa outlet melewati langkah "konversi" eksplisit sebelum bisa mencatat pemakaian.
+- it duplicates items for every material used in more than one unit, and
+- it forces outlets through an explicit "conversion" step before they can record usage.
 
-### Dipilih — Sistem satuan per-item dengan rasio implisit (v3.0)
+### Chosen — Per-item unit system with implicit ratios (v3.0)
 
-Satu bahan = satu kode. Bahan itu sendiri mendefinisikan daftar satuan yang berlaku untuknya, masing-masing dengan rasio ke satuan dasarnya. Ini menghilangkan satu langkah manual penuh dari setiap alur — Item Masuk, Item Keluar, dan Produksi mengikuti pola yang sama:
+One material = one code. The material itself defines the list of units that apply to it, each with a ratio to its base unit. This removes one entire manual step from every flow — Incoming Items ("Item Masuk"), Outgoing Items ("Item Keluar"), and Production ("Produksi") follow the same pattern:
 
-> **Pilih Bahan → Pilih Satuan → Masukkan Jumlah**
+> **Select Material → Select Unit → Enter Quantity**
 
-### Contoh: Tepung Terigu
+### Example: Wheat Flour
 
-| Satuan | Rasio ke satuan dasar | Base? | Default? |
+| Unit | Ratio to base unit | Base? | Default? |
 |---|---:|:---:|:---:|
-| Gram | 1 | Ya | |
-| Kg | 1.000 | | Ya |
-| Karung | 25.000 | | |
+| Gram | 1 | Yes | |
+| Kg | 1,000 | | Yes |
+| Sack (Karung) | 25,000 | | |
 
-Input outlet `2 Karung` → otomatis tersimpan sebagai `50.000 Gram`. Outlet tidak pernah menyentuh layar konversi — mereka cukup memilih satuan yang mereka pegang secara fisik.
+Outlet input `2 Sacks` → automatically stored as `50,000 Gram`. Outlets never touch a conversion screen — they simply pick the unit they physically hold.
 
 ---
 
 ## 5. Key Design Solutions
 
-Empat keputusan yang paling menentukan — masing-masing bisa ditelusuri langsung ke celah spesifik yang muncul saat discovery, bukan sekadar best practice generik.
+The four most defining decisions — each traceable directly to a specific gap that surfaced during discovery, not generic best practice.
 
-### Keputusan 01 — Manajemen Satuan dengan Live Preview Rasio
+### Design Decision 01 — Unit Management with Live Ratio Preview
 
-- **Challenge:** Kesalahan rumus konversi (misalnya rasio yang salah hitung) sudah muncul di log kasus Juni — satu typo pada rasio bisa merusak diam-diam setiap transaksi yang dibangun di atasnya.
-- **Keputusan:** Layar dua panel: daftar bahan di kiri, tabel satuan bahan terpilih di kanan. Saat menambah satuan baru, sistem menampilkan live preview — "1 Karung = 50.000 Gram" — sebelum disimpan.
-- **Rationale:** Menangkap kesalahan rasio di titik input jelas jauh lebih murah daripada menangkapnya setelah stok sudah bergerak lewat puluhan transaksi.
+- **Challenge:** Conversion formula errors (for example, a miscalculated ratio) already showed up in the June case log — a single typo in a ratio can silently corrupt every transaction built on top of it.
+- **Decision:** A two-panel screen: the list of materials on the left, the selected material's unit table on the right. When adding a new unit, the system shows a live preview — "1 Sack = 50,000 Gram" — before saving.
+- **Rationale:** Catching a ratio error at the point of input is clearly far cheaper than catching it after stock has moved through dozens of transactions.
 
-### Keputusan 02 — Guardrail Stok Negatif di Titik Kritis
+### Design Decision 02 — Negative-Stock Guardrails at Critical Points
 
-- **Challenge:** Desain v2.0 mengizinkan stok negatif di semua alur, yang berarti sistem bisa mencatat sesuatu yang secara fisik tidak mungkin terjadi.
-- **Keputusan:** v3.0 memblokir aksi simpan di dua titik yang secara fisik tidak mungkin stoknya negatif — **Item Keluar** dan **Produksi**. Jika pengurangan akan membuat bahan manapun negatif, tombol konfirmasi terkunci dan baris bermasalah disorot lengkap dengan detail defisitnya.
-- **Rationale:** Guardrail yang dipasang sebelum transaksi tersimpan mencegah data buruk; peringatan setelah kejadian hanya mendokumentasikannya.
+- **Challenge:** The v2.0 design allowed negative stock in every flow, which meant the system could record something physically impossible.
+- **Decision:** v3.0 blocks the save action at the two points where stock physically cannot go negative — **Outgoing Items** and **Production**. If a deduction would push any material below zero, the confirm button is locked and the offending row is highlighted along with the deficit details.
+- **Rationale:** A guardrail placed before a transaction is saved prevents bad data; a warning after the fact merely documents it.
 
-### Keputusan 03 — Produksi Multi-Resep dengan Panel Konfirmasi Gabungan
+### Design Decision 03 — Multi-Recipe Production with a Combined Confirmation Panel
 
-- **Challenge:** Outlet menjalankan beberapa resep per shift. Menjalankannya satu per satu berarti tidak ada visibilitas apakah stok bahan cukup untuk rencana produksi sehari penuh.
-- **Keputusan:** Outlet bisa mengantrikan beberapa resep sekaligus. Sistem menggabungkan seluruh pengurangan bahan lintas resep ke satu tabel pratinjau — bahan yang sama otomatis dijumlahkan — dengan **SISA STOK** ditampilkan hijau (aman) atau kuning (menipis) sebelum dikonfirmasi.
-- **Rationale:** Menjawab pertanyaan paling umum outlet di awal shift — "apakah bahan kita cukup untuk hari ini?" — langsung dalam satu layar, bukan tersirat di beberapa layar terpisah.
+- **Challenge:** Outlets run several recipes per shift. Running them one by one means no visibility into whether ingredient stock is enough for the full day's production plan.
+- **Decision:** Outlets can queue several recipes at once. The system consolidates all ingredient deductions across recipes into a single preview table — identical ingredients are summed automatically — with the **"SISA STOK"** (remaining stock) column shown in green (safe) or yellow (running low) before confirmation.
+- **Rationale:** Answers the most common question outlets ask at the start of a shift — "do we have enough ingredients for today?" — right on one screen, rather than implied across several separate screens.
 
-### Keputusan 04 — Perbaikan Transaksi: Jalur Koreksi Formal dan Bisa Diaudit
+### Design Decision 04 — Transaction Correction: A Formal, Auditable Correction Path
 
-- **Challenge:** Jawaban langsung untuk masalah inti: tidak ada mekanisme koreksi, sehingga entri stok yang salah tetap salah selamanya.
-- **Keputusan:** Outlet — pihak yang sebenarnya tahu nilai yang benar — melaporkan apa yang tercatat dan apa yang seharusnya. Admin lalu berperan sebagai gatekeeper:
-  - **Approve** — balik + terapkan koreksi
-  - **Delete/Void** — balik saja
-  - **Reject** — tidak ada perubahan
+- **Challenge:** The direct answer to the core problem: there was no correction mechanism, so a wrong stock entry stayed wrong forever.
+- **Decision:** The outlet — the party who actually knows the correct value — reports what was recorded and what it should have been. The admin then acts as gatekeeper:
+  - **Approve** — reverse + apply the correction
+  - **Delete/Void** — reverse only
+  - **Reject** — no change
 
-  Setiap keputusan meninggalkan jejak log yang bisa ditelusuri.
-- **Rationale:** Menggantikan pola berulang di log kasus berupa "diperbaiki manual lalu didiamkan" dengan jalur formal yang punya pemilik dan jejak audit.
+  Every decision leaves a traceable log.
+- **Rationale:** Replaces the recurring pattern in the case log of "fixed manually, then left alone" with a formal path that has an owner and an audit trail.
 
 ```mermaid
 flowchart LR
-    A[Outlet menemukan entri salah] --> B[Ajukan Perbaikan<br/>tercatat vs seharusnya]
+    A[Outlet finds a wrong entry] --> B[Submit Correction<br/>recorded vs. should be]
     B --> C{Admin review}
-    C -->|Approve| D[Balik entri lama<br/>+ terapkan koreksi]
-    C -->|Delete / Void| E[Balik entri saja]
-    C -->|Reject| F[Tidak ada perubahan]
-    D --> G[(Log audit)]
+    C -->|Approve| D[Reverse old entry<br/>+ apply correction]
+    C -->|Delete / Void| E[Reverse entry only]
+    C -->|Reject| F[No change]
+    D --> G[(Audit log)]
     E --> G
     F --> G
 ```
 
 ---
 
-## 6. Validasi Lintas-Fungsi
+## 6. Cross-Functional Validation
 
-Tanpa prototipe yang bisa diuji ke pengguna, validasi terjadi lewat siklus review spec bersama PM/Frontend owner dan tim backend.
+Without a prototype that could be tested with users, validation happened through spec review cycles with the PM/Frontend owner and the backend team.
 
-| Temuan | Masalah | Tindakan |
+| Finding | Problem | Action |
 |---|---|---|
-| Model dual-SKU (v1.0/v2.0) | Menciptakan item duplikat untuk setiap bahan yang dipakai dalam beberapa satuan; outlet harus "mengonversi" secara eksplisit sebelum mencatat pemakaian | Diganti sistem satuan per-item (v3.0) — satu kode, banyak satuan, konversi otomatis |
-| Langkah konversi eksplisit terasa seperti tugas admin tambahan | Outlet harus memahami "membuka karung" sebagai transaksi terpisah dari "memakai bahan" — dua langkah untuk satu maksud | Layar Konversi dihapus total; setiap layar transaksi kini langsung menerima input dalam satuan apa pun yang didefinisikan |
+| Dual-SKU model (v1.0/v2.0) | Creates duplicate items for every material used in multiple units; outlets must explicitly "convert" before recording usage | Replaced by a per-item unit system (v3.0) — one code, many units, automatic conversion |
+| The explicit conversion step felt like an extra admin chore | Outlets had to understand "opening a sack" as a transaction separate from "using the material" — two steps for a single intent | Conversion screen removed entirely; every transaction screen now accepts input directly in any defined unit |
 
 ---
 
 ## 7. Final UI & Design System
 
-Lima layar inti berbagi satu pola interaksi yang sama — *Pilih Bahan → Pilih Satuan → Masukkan Jumlah* — sehingga staf hanya perlu belajar satu pola untuk semua alur.
+Five core screens share a single interaction pattern — *Select Material → Select Unit → Enter Quantity* — so staff only need to learn one pattern for all flows.
 
-| Layar | Untuk | UI Pattern | Status |
+| Screen | For | UI Pattern | Status |
 |---|---|---|---|
-| Manajemen Satuan | Admin | Panel ganda + live preview rasio ("1 Karung = 50.000 Gram") | ✅ Done |
-| Item Masuk | Outlet | Form batch multi-baris, unit chips per bahan | ✅ Done |
-| Item Keluar | Outlet | Form batch + guardrail stok negatif, baris bermasalah disorot merah | ✅ Done |
-| Transfer Stok | All Role | Pengiriman bahan antar outlet, alur status Diproses/Perbaikan/Disetujui sama seperti Item Masuk | ✅ Done |
-| Pre-Adjustment | Leader | Antrean approval penyesuaian stok — Leader meninjau dan menyetujui sebelum koreksi diterapkan | ✅ Done |
-| Manajemen Resep | Admin | Daftar adonan resep dengan "Sekali Pembuatan" sebagai deskriptor output ("1 Batch", "1 Loyang", "1 Kg") | ✅ Done |
-| Produksi | Outlet | Antrean multi-resep + panel konfirmasi gabungan, sisa stok berwarna | 🔄 Berjalan |
+| Unit Management ("Manajemen Satuan") | Admin | Dual panel + live ratio preview ("1 Sack = 50,000 Gram") | ✅ Done |
+| Incoming Items ("Item Masuk") | Outlet | Multi-row batch form, unit chips per material | ✅ Done |
+| Outgoing Items ("Item Keluar") | Outlet | Batch form + negative-stock guardrail, problem rows highlighted in red | ✅ Done |
+| Stock Transfer ("Transfer Stok") | All Role | Material shipments between outlets, same status flow as Incoming Items ("Diproses" / "Perbaikan" / "Disetujui" — Processing / Correction / Approved) | ✅ Done |
+| Pre-Adjustment | Leader | Approval queue for stock adjustments — Leader reviews and approves before the correction is applied | ✅ Done |
+| Recipe Management ("Manajemen Resep") | Admin | List of dough recipes with "Sekali Pembuatan" (per production run) as the output descriptor ("1 Batch", "1 Loyang" (1 baking tray), "1 Kg") | ✅ Done |
+| Production ("Produksi") | Outlet | Multi-recipe queue + combined confirmation panel, color-coded remaining stock | 🔄 In Progress |
 
-### Galeri Layar
+### Screen Gallery
 
-**Katalog Bahan Baku — Admin**
-![Katalog Bahan Baku — Admin](<../assets/[A] Bahan Baku.png>)
-Master data bahan baku pabrik: kode item, satuan, harga per satuan, stok saat ini, status aktif/non-aktif. Tab kedua di halaman ini berisi Manajemen Satuan.
+**Raw Materials Catalog ("Bahan Baku") — Admin**
+![Raw Materials Catalog ("Bahan Baku") — Admin](<../assets/[A] Bahan Baku.png>)
+Master data for the factory's raw materials: item code, unit, price per unit, current stock, active/inactive status. The second tab on this page holds Unit Management.
 
-**Item Masuk — Tinjauan Admin Factory**
-![Item Masuk — Tinjauan Admin Factory](<../assets/[A] Item Masuk.png>)
-Pusat menerima dan mengevaluasi pengajuan Item Masuk dari Leader outlet, dengan status Diproses / Perbaikan / Disetujui / Ditolak.
+**Incoming Items ("Item Masuk") — Factory Admin Review**
+![Incoming Items ("Item Masuk") — Factory Admin Review](<../assets/[A] Item Masuk.png>)
+The hub for receiving and evaluating Incoming Items submissions from outlet Leaders, with statuses "Diproses" / "Perbaikan" / "Disetujui" / "Ditolak" (Processing / Correction / Approved / Rejected).
 
-**Item Keluar — Riwayat Harian (Leader)**
-![Item Keluar — Riwayat Harian (Leader)](<../assets/[L] Item Keluar - Closed Table.png>)
-Leader mencatat dan meninjau riwayat item keluar harian per transaksi, lengkap dengan siapa yang mencatat dan total bahan.
+**Outgoing Items ("Item Keluar") — Daily History (Leader)**
+![Outgoing Items ("Item Keluar") — Daily History (Leader)](<../assets/[L] Item Keluar - Closed Table.png>)
+Leaders record and review the daily outgoing-items history per transaction, including who recorded it and the total materials.
 
-**Transfer Stok — Pengiriman Antar Outlet**
-![Transfer Stok — Pengiriman Antar Outlet](<../assets/[A] Transfer Stok.png>)
-Pengiriman bahan baku dari satu outlet ke outlet lain, memakai alur status yang sama seperti Item Masuk.
+**Stock Transfer ("Transfer Stok") — Shipments Between Outlets**
+![Stock Transfer ("Transfer Stok") — Shipments Between Outlets](<../assets/[A] Transfer Stok.png>)
+Shipments of raw materials from one outlet to another, using the same status flow as Incoming Items.
 
-**Pre-Adjustment — Rekam Selisih Stok (Leader)**
-![Pre-Adjustment — Rekam Selisih Stok (Leader)](<../assets/[L] Pre-Adjustment - V2.png>)
-Leader merekam selisih antara stok fisik dan catatan sistem per bahan — belum mengubah stok utama sampai disetujui Admin.
+**Pre-Adjustment — Recording Stock Discrepancies (Leader)**
+![Pre-Adjustment — Recording Stock Discrepancies (Leader)](<../assets/[L] Pre-Adjustment - V2.png>)
+Leaders record the discrepancy between physical stock and the system record per material — the main stock is not changed until an Admin approves.
 
-**Manajemen Resep — Konversi Bahan (Admin)**
-![Manajemen Resep — Konversi Bahan (Admin)](<../assets/[A] Aturan Konversi.png>)
-Daftar adonan resep dengan kode massa dan "Sekali Pembuatan" sebagai deskriptor output ("1 Batch", "1 Loyang", "1 Kg").
+**Recipe Management ("Manajemen Resep") — Material Conversion (Admin)**
+![Recipe Management ("Manajemen Resep") — Material Conversion (Admin)](<../assets/[A] Aturan Konversi.png>)
+List of dough recipes with a dough code and "Sekali Pembuatan" (per production run) as the output descriptor ("1 Batch", "1 Loyang" (1 baking tray), "1 Kg").
 
 ### Design system
 
-Dibangun di atas **DaisyUI** dengan brand theme kustom `dea` (26 token warna dipetakan), **Inter** untuk teks UI dan **JetBrains Mono** untuk angka stok serta kode transaksi agar mudah dipindai. Seluruh copy dalam Bahasa Indonesia dengan format tanggal `DD MMM YYYY`, dan setiap peringatan stok menipis/negatif selalu memasangkan ikon dan teks dengan warna — tidak pernah hanya mengandalkan warna.
+Built on **DaisyUI** with a custom brand theme `dea` (26 color tokens mapped), **Inter** for UI text and **JetBrains Mono** for stock numbers and transaction codes so they are easy to scan. All copy is in Bahasa Indonesia with the date format `DD MMM YYYY`, and every low/negative stock warning always pairs an icon and text with color — never relying on color alone.
 
 ---
 
-## 8. Dampak & Progres Desain
+## 8. Impact & Design Progress
 
-Modul ini **belum live di outlet** — bagian ini melaporkan progres nyata yang sedang berjalan, bukan hasil pasca-rilis.
+This module is **not yet live in outlets** — this section reports real progress in flight, not post-release results.
 
-### Progres Desain (per September 2026)
+### Design Progress (as of September 2026)
 
-**Milestone 1: 5/5** — Story desain Milestone 1 selesai: Manajemen Satuan, Item Masuk, Item Keluar, Transfer Stok, Pre-Adjustment.
+**Milestone 1: 5/5** — Milestone 1 design stories complete: Unit Management, Incoming Items, Outgoing Items, Stock Transfer, Pre-Adjustment.
 
-### Target Dampak Operasional
+### Target Operational Impact
 
-| Metrik | Arti |
+| Metric | Meaning |
 |---|---|
-| **~33%** | Dari beban kasus operasional bulanan (7 dari 21) yang disasar modul ini |
-| **13 fase** | Rencana rollout penuh — 57 task, 8–12 minggu pasca-fondasi |
-| **1 gerbang** | End-to-end smoke test wajib + patch dua-baris pada view sebelum go-live |
+| **~33%** | Of the monthly operational case load (7 of 21) targeted by this module |
+| **13 phases** | Full rollout plan — 57 tasks, 8–12 weeks post-foundation |
+| **1 gate** | Mandatory end-to-end smoke test + a two-line patch to the view before go-live |
 
 ---
 
-## 9. Refleksi
+## 9. Reflection
 
-**Jangan bangun infrastruktur paralel kalau yang sudah ada bisa dipakai ulang.** Draf pertama menghabiskan effort nyata untuk merancang sembilan tabel custom sebelum satu putaran tinjauan skema menunjukkan apa yang sistem sudah punya. Satu putaran review menghemat kompleksitas besar dan membuat modul baru ini otomatis mewarisi audit trail serta reporting yang sudah dipercaya tim.
+**Don't build parallel infrastructure when what already exists can be reused.** The first draft spent real effort designing nine custom tables before a single round of schema review revealed what the system already had. One review round saved major complexity and let this new module automatically inherit the audit trail and reporting the team already trusts.
 
-**"Benar secara teknis" belum tentu "natural dipakai."** Model dual-SKU dengan konversi eksplisit (v2.0) valid sebagai data model, tapi memaksa outlet melewati langkah yang tidak mencerminkan cara mereka berpikir tentang stok fisik. Pindah ke sistem satuan per-item bukan soal menambah fitur — tapi soal menghapus satu langkah penuh dari alur kerja harian mereka.
+**"Technically correct" doesn't mean "natural to use."** The dual-SKU model with explicit conversion (v2.0) was valid as a data model, but it forced outlets through a step that doesn't reflect how they think about physical stock. Moving to a per-item unit system wasn't about adding a feature — it was about removing an entire step from their daily workflow.

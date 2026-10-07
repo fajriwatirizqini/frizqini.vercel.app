@@ -10,17 +10,17 @@ import staffAppHistoryScreen from "@/assets/Dashboard Absen - History.png";
 const AppScreensGallery = () => (
   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
     {[
-      { src: walkthrough1, label: "Walkthrough — Deteksi Lokasi", desc: "Absen otomatis terdeteksi begitu karyawan sampai di lokasi outlet" },
-      { src: walkthrough2, label: "Walkthrough — Riwayat Akurat", desc: "Jam masuk, pulang, lokasi, dan durasi kerja terekam otomatis" },
-      { src: staffAppHomeScreen, label: "Home", desc: "Dashboard karyawan — voucher, menu cepat, CTA presensi" },
-      { src: staffAppCheckoutScreen, label: "Presensi", desc: "Check-in/check-out dengan agenda sesi kerja" },
-      { src: staffAppHistoryScreen, label: "Riwayat Presensi", desc: "Histori kehadiran dengan durasi & status" },
+      { src: walkthrough1, label: "Walkthrough — Location Detection", desc: "Attendance is detected automatically as soon as an employee arrives at the outlet" },
+      { src: walkthrough2, label: "Walkthrough — Accurate History", desc: "Clock-in and clock-out times, location, and work duration are recorded automatically" },
+      { src: staffAppHomeScreen, label: "Home", desc: "Employee dashboard — vouchers, quick menu, attendance CTA" },
+      { src: staffAppCheckoutScreen, label: "Attendance", desc: "Check-in/check-out with a work session agenda" },
+      { src: staffAppHistoryScreen, label: "Attendance History", desc: "Attendance history with duration & status" },
     ].map((screen) => (
       <figure key={screen.label} className="space-y-2">
         <div className="rounded-xl overflow-hidden border border-border bg-card">
           <img
             src={screen.src}
-            alt={`Layar ${screen.label} — Personal App HR Dea Bakery`}
+            alt={`${screen.label} screen — Dea Bakery HR Personal App`}
             className="w-full h-auto block"
             loading="lazy"
           />
@@ -39,57 +39,57 @@ const ProjectStaffApp = () => {
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
-          projectNumber="Proyek 02"
-          title="Menghadirkan Personal App HR untuk Karyawan Dea Bakery"
-          subtitle="Aplikasi mobile dari perusahaan yang menaruh slip gaji, presensi, dan benefit setiap karyawan langsung di tangan mereka — mengurangi beban kerja repetitif HR sekaligus memberi staf akses langsung dan on-demand ke data kerja pribadi mereka."
+          projectNumber="Project 02"
+          title="Bringing a Personal HR App to Dea Bakery Employees"
+          subtitle="A company mobile app that puts every employee's payslips, attendance, and benefits directly in their hands — reducing HR's repetitive workload while giving staff direct, on-demand access to their own work data."
           tags={["Employee Self-Service", "Mobile App", "HR & People Ops", "Internal Tool", "Access Design"]}
         />
 
         <MetaRow
           items={[
-            { label: "Durasi", value: "Berjalan" },
-            { label: "Tim", value: "1 Designer, 1 PM, 2 Developer, 2 Stakeholder" },
-            { label: "Peran", value: "Product Designer" },
+            { label: "Duration", value: "Ongoing" },
+            { label: "Team", value: "1 Designer, 1 PM, 2 Developers, 2 Stakeholders" },
+            { label: "Role", value: "Product Designer" },
             { label: "Platform", value: "iOS & Android" },
           ]}
         />
 
         {/* 01 — Context */}
-        <SectionBlock label="01 — Konteks" index={0}>
+        <SectionBlock label="01 — Context" index={0}>
           <p>
-            Seiring Dea Bakery berkembang dari bakery walk-in menjadi operasi berbasis tim, mengelola
-            data karyawan lewat spreadsheet dan WhatsApp menjadi tidak berkelanjutan.
+            As Dea Bakery grew from a walk-in bakery into a team-based operation, managing employee
+            data through spreadsheets and WhatsApp became unsustainable.
           </p>
           <div className="bg-accent/5 border border-accent/20 rounded-lg px-4 py-3 mt-2">
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Proyek ini adalah aplikasi mobile dari perusahaan yang dibangun khusus untuk karyawan —
-              alat personal untuk mengakses data kerja mereka sendiri, di HP mereka sendiri, tanpa
-              perlu menghubungi HR.
+              This project is a company mobile app built specifically for employees — a personal
+              tool for accessing their own work data, on their own phones, without having to
+              contact HR.
             </p>
           </div>
         </SectionBlock>
 
         {/* 02 — Problem */}
-        <SectionBlock label="02 — Masalah" index={1}>
+        <SectionBlock label="02 — Problem" index={1}>
           <p className="text-sm text-muted-foreground mb-4">
-            Staf tidak punya tempat terpusat untuk informasi kerja pribadi. Tiga titik friksi yang berulang:
+            Staff had no central place for their personal work information. Three recurring friction points:
           </p>
           <div className="space-y-3">
             {[
               {
                 icon: "📄",
-                label: "Akses Slip Gaji",
-                desc: "Dikirim lewat email per periode — tidak ada akses on-demand; bulan-bulan sebelumnya butuh pencarian inbox atau kirim ulang dari HR",
+                label: "Payslip Access",
+                desc: "Sent by email each period — no on-demand access; previous months required searching the inbox or asking HR to resend",
               },
               {
                 icon: "📋",
-                label: "Presensi & Cuti",
-                desc: "Dicatat lewat logbook fisik — sulit diverifikasi atau disanggah secara mandiri",
+                label: "Attendance & Leave",
+                desc: "Recorded in a physical logbook — hard to verify or dispute independently",
               },
               {
                 icon: "💬",
-                label: "Pengajuan Benefit",
-                desc: "Diajukan lewat WhatsApp atau lisan — menyebabkan permintaan hilang dan tidak ada visibilitas status",
+                label: "Benefit Requests",
+                desc: "Submitted via WhatsApp or verbally — causing requests to get lost with no visibility into their status",
               },
             ].map((item) => (
               <div key={item.label} className="flex gap-4 bg-card rounded-xl p-4 border border-border">
@@ -104,24 +104,24 @@ const ProjectStaffApp = () => {
         </SectionBlock>
 
         {/* 03 — Scope */}
-        <SectionBlock label="03 — Scope & Batasan" index={2}>
+        <SectionBlock label="03 — Scope & Constraints" index={2}>
           <p className="text-sm text-muted-foreground mb-4">
-            Tersedia di app store publik, tapi secara fungsional khusus karyawan —
-            akses dibatasi lewat login akun karyawan yang sudah terdaftar di sistem HR.
+            Available on public app stores, but functionally employee-only —
+            access is restricted to logins from employee accounts already registered in the HR system.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Phase 1 */}
             <div className="bg-card rounded-xl p-4 border border-border">
               <p className="font-display font-semibold text-xs tracking-widest uppercase text-accent mb-3">
-                Fase 1 — Dirilis
+                Phase 1 — Released
               </p>
               <ul className="space-y-2">
                 {[
-                  "Slip Gaji Digital",
-                  "Presensi online — check-in/check-out mandiri",
-                  "Chat langsung dengan HR untuk pertanyaan",
-                  "Pengajuan benefit & cuti",
-                  "Info THR",
+                  "Digital Payslips",
+                  "Online attendance — self-service check-in/check-out",
+                  "Direct chat with HR for questions",
+                  "Benefit & leave requests",
+                  "THR Info",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
                     <span className="text-accent font-bold mt-0.5">✓</span>
@@ -133,11 +133,11 @@ const ProjectStaffApp = () => {
             {/* Phase 2 */}
             <div className="bg-card rounded-xl p-4 border border-border">
               <p className="font-display font-semibold text-xs tracking-widest uppercase text-muted-foreground mb-3">
-                Fase 2 — Ditunda
+                Phase 2 — Postponed
               </p>
               <ul className="space-y-2">
                 {[
-                  { item: "Perhitungan payroll otomatis", note: "Data slip gaji diinput manual oleh HR" },
+                  { item: "Automated payroll calculation", note: "Payslip data is entered manually by HR" },
                   { item: "Performance review", note: "" },
                 ].map(({ item, note }) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -154,23 +154,23 @@ const ProjectStaffApp = () => {
         </SectionBlock>
 
         {/* 04 — Design Approach */}
-        <SectionBlock label="04 — Pendekatan Desain" index={3}>
+        <SectionBlock label="04 — Design Approach" index={3}>
           <div className="space-y-3">
             {[
               {
                 num: "01",
-                title: "Kejelasan Informasi di Atas Kelengkapan Fitur",
-                desc: "Dashboard memunculkan slip gaji, presensi, dan benefit lebih dulu — karyawan menemukan yang mereka butuhkan dalam satu tap.",
+                title: "Information Clarity Over Feature Completeness",
+                desc: "The dashboard surfaces payslips, attendance, and benefits first — employees find what they need in one tap.",
               },
               {
                 num: "02",
-                title: "Konsolidasi Data Kerja ke Satu Tempat",
-                desc: "Slip gaji yang dulu lewat email, presensi lewat logbook fisik, dan pengajuan benefit lewat WhatsApp disatukan ke satu aplikasi — karyawan tidak perlu mengingat harus mencari ke mana.",
+                title: "Consolidating Work Data in One Place",
+                desc: "Payslips that used to arrive by email, attendance kept in a physical logbook, and benefit requests sent via WhatsApp are unified in one app — employees no longer need to remember where to look.",
               },
               {
                 num: "03",
-                title: "Saluran Tanya Jawab Tanpa Ganti Kanal",
-                desc: "Chat dengan HR ditempatkan langsung di dalam aplikasi — karyawan bisa bertanya soal gaji, cuti, atau benefit tanpa perlu berpindah ke WhatsApp atau datang langsung ke kantor.",
+                title: "A Q&A Channel Without Switching Channels",
+                desc: "Chat with HR lives directly inside the app — employees can ask about pay, leave, or benefits without switching to WhatsApp or visiting the office in person.",
               },
             ].map((item) => (
               <div key={item.num} className="flex gap-4 bg-card rounded-xl p-4 border border-border">
@@ -187,23 +187,23 @@ const ProjectStaffApp = () => {
         </SectionBlock>
 
         {/* 05 — App Screens */}
-        <SectionBlock label="05 — Tampilan Aplikasi" index={4}>
+        <SectionBlock label="05 — App Screens" index={4}>
           <p className="text-sm text-muted-foreground mb-4">
-            Dari walkthrough pengenalan hingga layar inti sehari-hari — presensi, riwayat kehadiran,
-            dan dashboard utama karyawan.
+            From the introductory walkthrough to the core everyday screens — attendance, attendance
+            history, and the main employee dashboard.
           </p>
           <AppScreensGallery />
         </SectionBlock>
 
         {/* 06 — Key Features */}
-        <SectionBlock label="06 — Fitur Utama" index={5}>
+        <SectionBlock label="06 — Key Features" index={5}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[
-              { title: "Slip Gaji Digital", desc: "Rincian gaji bulanan, on-demand, di HP" },
-              { title: "Presensi Online", desc: "Check-in/check-out mandiri lewat aplikasi — menggantikan logbook fisik" },
-              { title: "Chat dengan HR", desc: "Tanya langsung ke HR untuk pertanyaan seputar gaji, cuti, atau benefit — tanpa perlu WhatsApp atau datang langsung" },
-              { title: "Pengajuan Benefit", desc: "Klaim & cuti dalam aplikasi dengan status persetujuan yang bisa dilacak" },
-              { title: "Info THR", desc: "Detail tunjangan hari raya, self-serve sebelum Lebaran" },
+              { title: "Digital Payslips", desc: "Monthly pay breakdown, on-demand, on their phone" },
+              { title: "Online Attendance", desc: "Self-service check-in/check-out through the app — replacing the physical logbook" },
+              { title: "Chat with HR", desc: "Ask HR directly about pay, leave, or benefits — no need for WhatsApp or an in-person visit" },
+              { title: "Benefit Requests", desc: "Claims & leave requests in the app with a trackable approval status" },
+              { title: "THR Info", desc: "Details of the religious holiday allowance (Tunjangan Hari Raya), self-serve ahead of Lebaran" },
             ].map((item) => (
               <div key={item.title} className="bg-card rounded-xl px-4 py-3 border border-border flex items-start gap-3">
                 <div>
@@ -216,12 +216,12 @@ const ProjectStaffApp = () => {
         </SectionBlock>
 
         {/* Outcome */}
-        <SectionBlock label="Hasil" index={6}>
+        <SectionBlock label="Impact" index={6}>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { metric: "5", label: "Fitur self-service yang dirilis" },
-              { metric: "1", label: "Aplikasi terpusat menggantikan spreadsheet & WhatsApp" },
-              { metric: "↓", label: "Beban kerja manual HR" },
+              { metric: "5", label: "Self-service features released" },
+              { metric: "1", label: "Centralized app replacing spreadsheets & WhatsApp" },
+              { metric: "↓", label: "HR manual workload" },
             ].map((item) => (
               <div key={item.label} className="bg-card rounded-xl p-4 text-center border border-border">
                 <p className="text-3xl font-display font-bold text-accent">{item.metric}</p>
@@ -232,19 +232,19 @@ const ProjectStaffApp = () => {
         </SectionBlock>
 
         {/* Reflection */}
-        <SectionBlock label="Refleksi" index={7}>
+        <SectionBlock label="Reflection" index={7}>
           <p className="text-sm text-muted-foreground mb-4">
-            Internal tool mudah dianggap kurang prioritas — biaya friksinya tidak terlihat sampai
-            menumpuk: waktu HR yang terbuang, karyawan yang frustrasi, dan sinyal diam-diam bahwa
-            perusahaan tidak berinvestasi pada orang-orangnya sendiri.
+            Internal tools are easy to deprioritize — their cost of friction stays invisible until
+            it piles up: wasted HR time, frustrated employees, and a quiet signal that the
+            company isn't investing in its own people.
           </p>
           <div className="bg-card rounded-xl p-5 border border-border">
             <p className="font-display font-semibold text-sm text-foreground mb-2">Key Takeaway</p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Merancang untuk pengguna internal adalah disiplin yang berbeda — tidak ada metrik konversi,
-              tidak ada kompetitor untuk dibandingkan. Satu-satunya ukuran keberhasilan adalah apakah
-              aplikasi ini membuat hari kerja seseorang sedikit lebih ringan. Untuk bakery yang sedang
-              tumbuh dan menjalankan HR lewat WhatsApp, standar itu sederhana sekaligus bermakna.
+              Designing for internal users is a different discipline — there are no conversion metrics,
+              no competitors to benchmark against. The only measure of success is whether the app
+              makes someone's workday a little lighter. For a growing bakery running HR over
+              WhatsApp, that standard is both simple and meaningful.
             </p>
           </div>
         </SectionBlock>

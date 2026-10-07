@@ -1,14 +1,14 @@
-# Project 02 — Menghadirkan Personal App HR untuk Karyawan Dea Bakery
+# Project 02 — Bringing a Personal HR App to Dea Bakery Employees
 
-**Proyek 02 · Personal App HR — Dea Bakery**
+**Project 02 · HR Personal App — Dea Bakery**
 
-Aplikasi mobile dari perusahaan yang menaruh slip gaji, presensi, dan benefit setiap karyawan langsung di tangan mereka — mengurangi beban kerja repetitif HR sekaligus memberi staf akses langsung dan on-demand ke data kerja pribadi mereka.
+A company mobile app that puts every employee's payslips, attendance, and benefits directly in their hands — reducing HR's repetitive workload while giving staff direct, on-demand access to their own work data.
 
 | | |
 |---|---|
-| **Peran** | Product Designer |
-| **Durasi** | Berjalan |
-| **Tim** | 1 Designer, 1 PM, 2 Developer, 2 Stakeholder |
+| **Role** | Product Designer |
+| **Duration** | Ongoing |
+| **Team** | 1 Designer, 1 PM, 2 Developers, 2 Stakeholders |
 | **Platform** | iOS & Android |
 | **Tags** | Employee Self-Service · Mobile App · HR & People Ops · Internal Tool · Access Design |
 
@@ -16,117 +16,117 @@ Aplikasi mobile dari perusahaan yang menaruh slip gaji, presensi, dan benefit se
 
 ## TL;DR
 
-- **Masalah:** Staf tidak punya tempat terpusat untuk informasi kerja pribadi — slip gaji lewat email, presensi lewat logbook fisik, dan pengajuan benefit lewat WhatsApp atau lisan.
-- **Solusi:** Satu aplikasi mobile khusus karyawan dengan lima fitur self-service: Slip Gaji Digital, Presensi Online, Chat dengan HR, Pengajuan Benefit & cuti, dan Info THR.
-- **Hasil:** 5 fitur self-service dirilis pada Fase 1, 1 aplikasi terpusat menggantikan spreadsheet & WhatsApp, dan beban kerja manual HR menurun (↓).
-- **Pelajaran utama:** Merancang untuk pengguna internal adalah disiplin yang berbeda — satu-satunya ukuran keberhasilan adalah apakah aplikasi ini membuat hari kerja seseorang sedikit lebih ringan.
+- **Problem:** Staff had no central place for their personal work information — payslips by email, attendance in a physical logbook, and benefit requests via WhatsApp or verbally.
+- **Solution:** One employee-only mobile app with five self-service features: Digital Payslips, Online Attendance, Chat with HR, Benefit Requests & leave, and THR Info.
+- **Impact:** 5 self-service features released in Phase 1, 1 centralized app replacing spreadsheets & WhatsApp, and HR's manual workload decreased (↓).
+- **Key takeaway:** Designing for internal users is a different discipline — the only measure of success is whether the app makes someone's workday a little lighter.
 
 ---
 
-## 1. Konteks
+## 1. Context
 
-Seiring Dea Bakery berkembang dari bakery walk-in menjadi operasi berbasis tim, mengelola data karyawan lewat spreadsheet dan WhatsApp menjadi tidak berkelanjutan.
+As Dea Bakery grew from a walk-in bakery into a team-based operation, managing employee data through spreadsheets and WhatsApp became unsustainable.
 
-> Proyek ini adalah aplikasi mobile dari perusahaan yang dibangun khusus untuk karyawan — alat personal untuk mengakses data kerja mereka sendiri, di HP mereka sendiri, tanpa perlu menghubungi HR.
+> This project is a company mobile app built specifically for employees — a personal tool for accessing their own work data, on their own phones, without having to contact HR.
 
 ---
 
-## 2. Masalah
+## 2. Problem
 
-Staf tidak punya tempat terpusat untuk informasi kerja pribadi. Tiga titik friksi yang berulang:
+Staff had no central place for their personal work information. Three recurring friction points:
 
-| | Titik friksi | Kondisi sebelumnya |
+| | Friction point | Previous situation |
 |---|---|---|
-| 📄 | **Akses Slip Gaji** | Dikirim lewat email per periode — tidak ada akses on-demand; bulan-bulan sebelumnya butuh pencarian inbox atau kirim ulang dari HR |
-| 📋 | **Presensi & Cuti** | Dicatat lewat logbook fisik — sulit diverifikasi atau disanggah secara mandiri |
-| 💬 | **Pengajuan Benefit** | Diajukan lewat WhatsApp atau lisan — menyebabkan permintaan hilang dan tidak ada visibilitas status |
+| 📄 | **Payslip Access** | Sent by email each period — no on-demand access; previous months required searching the inbox or asking HR to resend |
+| 📋 | **Attendance & Leave** | Recorded in a physical logbook — hard to verify or dispute independently |
+| 💬 | **Benefit Requests** | Submitted via WhatsApp or verbally — causing requests to get lost with no visibility into their status |
 
 ---
 
-## 3. Scope & Batasan
+## 3. Scope & Constraints
 
-Tersedia di app store publik, tapi secara fungsional khusus karyawan — akses dibatasi lewat login akun karyawan yang sudah terdaftar di sistem HR.
+Available on public app stores, but functionally employee-only — access is restricted to logins from employee accounts already registered in the HR system.
 
-### Fase 1 — Dirilis
+### Phase 1 — Released
 
-- ✓ Slip Gaji Digital
-- ✓ Presensi online — check-in/check-out mandiri
-- ✓ Chat langsung dengan HR untuk pertanyaan
-- ✓ Pengajuan benefit & cuti
-- ✓ Info THR
+- ✓ Digital Payslips
+- ✓ Online attendance — self-service check-in/check-out
+- ✓ Direct chat with HR for questions
+- ✓ Benefit & leave requests
+- ✓ THR Info
 
-### Fase 2 — Ditunda
+### Phase 2 — Postponed
 
-- → Perhitungan payroll otomatis — *Data slip gaji diinput manual oleh HR*
+- → Automated payroll calculation — *Payslip data is entered manually by HR*
 - → Performance review
 
 ---
 
-## 4. Pendekatan Desain
+## 4. Design Approach
 
-**01 — Kejelasan Informasi di Atas Kelengkapan Fitur**
-Dashboard memunculkan slip gaji, presensi, dan benefit lebih dulu — karyawan menemukan yang mereka butuhkan dalam satu tap.
+**01 — Information Clarity Over Feature Completeness**
+The dashboard surfaces payslips, attendance, and benefits first — employees find what they need in one tap.
 
-**02 — Konsolidasi Data Kerja ke Satu Tempat**
-Slip gaji yang dulu lewat email, presensi lewat logbook fisik, dan pengajuan benefit lewat WhatsApp disatukan ke satu aplikasi — karyawan tidak perlu mengingat harus mencari ke mana.
+**02 — Consolidating Work Data in One Place**
+Payslips that used to arrive by email, attendance kept in a physical logbook, and benefit requests sent via WhatsApp are unified in one app — employees no longer need to remember where to look.
 
-**03 — Saluran Tanya Jawab Tanpa Ganti Kanal**
-Chat dengan HR ditempatkan langsung di dalam aplikasi — karyawan bisa bertanya soal gaji, cuti, atau benefit tanpa perlu berpindah ke WhatsApp atau datang langsung ke kantor.
+**03 — A Q&A Channel Without Switching Channels**
+Chat with HR lives directly inside the app — employees can ask about pay, leave, or benefits without switching to WhatsApp or visiting the office in person.
 
 ---
 
-## 5. Tampilan Aplikasi
+## 5. App Screens
 
-Dari walkthrough pengenalan hingga layar inti sehari-hari — presensi, riwayat kehadiran, dan dashboard utama karyawan.
+From the introductory walkthrough to the core everyday screens — attendance, attendance history, and the main employee dashboard.
 
-**Walkthrough — Deteksi Lokasi**
-![Layar Walkthrough — Deteksi Lokasi — Personal App HR Dea Bakery](<../assets/Walkthrought - 1.svg>)
-Absen otomatis terdeteksi begitu karyawan sampai di lokasi outlet.
+**Walkthrough — Location Detection**
+![Walkthrough — Location Detection screen — Dea Bakery HR Personal App](<../assets/Walkthrought - 1.svg>)
+Attendance is detected automatically as soon as an employee arrives at the outlet.
 
-**Walkthrough — Riwayat Akurat**
-![Layar Walkthrough — Riwayat Akurat — Personal App HR Dea Bakery](<../assets/Walkthrought - 2.svg>)
-Jam masuk, pulang, lokasi, dan durasi kerja terekam otomatis.
+**Walkthrough — Accurate History**
+![Walkthrough — Accurate History screen — Dea Bakery HR Personal App](<../assets/Walkthrought - 2.svg>)
+Clock-in and clock-out times, location, and work duration are recorded automatically.
 
 **Home**
-![Layar Home — Personal App HR Dea Bakery](<../assets/[V5] Presensi Online - Home Page.png>)
-Dashboard karyawan — voucher, menu cepat, CTA presensi.
+![Home screen — Dea Bakery HR Personal App](<../assets/[V5] Presensi Online - Home Page.png>)
+Employee dashboard — vouchers, quick menu, attendance CTA.
 
-**Presensi**
-![Layar Presensi — Personal App HR Dea Bakery](<../assets/Dashboard Absen - Checkout.png>)
-Check-in/check-out dengan agenda sesi kerja.
+**Attendance**
+![Attendance screen — Dea Bakery HR Personal App](<../assets/Dashboard Absen - Checkout.png>)
+Check-in/check-out with a work session agenda.
 
-**Riwayat Presensi**
-![Layar Riwayat Presensi — Personal App HR Dea Bakery](<../assets/Dashboard Absen - History.png>)
-Histori kehadiran dengan durasi & status.
+**Attendance History**
+![Attendance History screen — Dea Bakery HR Personal App](<../assets/Dashboard Absen - History.png>)
+Attendance history with duration & status.
 
 ---
 
-## 6. Fitur Utama
+## 6. Key Features
 
-| Fitur | Deskripsi |
+| Feature | Description |
 |---|---|
-| **Slip Gaji Digital** | Rincian gaji bulanan, on-demand, di HP |
-| **Presensi Online** | Check-in/check-out mandiri lewat aplikasi — menggantikan logbook fisik |
-| **Chat dengan HR** | Tanya langsung ke HR untuk pertanyaan seputar gaji, cuti, atau benefit — tanpa perlu WhatsApp atau datang langsung |
-| **Pengajuan Benefit** | Klaim & cuti dalam aplikasi dengan status persetujuan yang bisa dilacak |
-| **Info THR** | Detail tunjangan hari raya, self-serve sebelum Lebaran |
+| **Digital Payslips** | Monthly pay breakdown, on-demand, on their phone |
+| **Online Attendance** | Self-service check-in/check-out through the app — replacing the physical logbook |
+| **Chat with HR** | Ask HR directly about pay, leave, or benefits — no need for WhatsApp or an in-person visit |
+| **Benefit Requests** | Claims & leave requests in the app with a trackable approval status |
+| **THR Info** | Details of the religious holiday allowance (Tunjangan Hari Raya), self-serve ahead of Lebaran |
 
 ---
 
-## 7. Hasil
+## 7. Impact
 
-| Metrik | Arti |
+| Metric | Meaning |
 |---|---|
-| **5** | Fitur self-service yang dirilis |
-| **1** | Aplikasi terpusat menggantikan spreadsheet & WhatsApp |
-| **↓** | Beban kerja manual HR |
+| **5** | Self-service features released |
+| **1** | Centralized app replacing spreadsheets & WhatsApp |
+| **↓** | HR manual workload |
 
 ---
 
-## 8. Refleksi
+## 8. Reflection
 
-Internal tool mudah dianggap kurang prioritas — biaya friksinya tidak terlihat sampai menumpuk: waktu HR yang terbuang, karyawan yang frustrasi, dan sinyal diam-diam bahwa perusahaan tidak berinvestasi pada orang-orangnya sendiri.
+Internal tools are easy to deprioritize — their cost of friction stays invisible until it piles up: wasted HR time, frustrated employees, and a quiet signal that the company isn't investing in its own people.
 
 ### Key Takeaway
 
-Merancang untuk pengguna internal adalah disiplin yang berbeda — tidak ada metrik konversi, tidak ada kompetitor untuk dibandingkan. Satu-satunya ukuran keberhasilan adalah apakah aplikasi ini membuat hari kerja seseorang sedikit lebih ringan. Untuk bakery yang sedang tumbuh dan menjalankan HR lewat WhatsApp, standar itu sederhana sekaligus bermakna.
+Designing for internal users is a different discipline — there are no conversion metrics, no competitors to benchmark against. The only measure of success is whether the app makes someone's workday a little lighter. For a growing bakery running HR over WhatsApp, that standard is both simple and meaningful.

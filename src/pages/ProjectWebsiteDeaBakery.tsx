@@ -14,15 +14,15 @@ const GoalsGrid = () => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
     <div className="bg-card rounded-xl p-5 border border-border">
       <p className="text-xs font-display font-semibold tracking-widest uppercase text-accent mb-3">
-        Tujuan Bisnis
+        Business Goals
       </p>
       <ul className="space-y-2">
         {[
-          "Menampilkan brand yang lebih profesional & modern",
-          "Meningkatkan kepercayaan customer terhadap kualitas produk",
-          "Menyediakan website yang mudah di-update oleh tim Marketing",
-          "Mengurangi ketergantungan Developer untuk update harian",
-          "Mendukung campaign & promo yang sedang berjalan",
+          "Present a more professional & modern brand",
+          "Increase customer trust in product quality",
+          "Provide a website the Marketing team can update easily",
+          "Reduce reliance on Developers for daily updates",
+          "Support ongoing campaigns & promos",
         ].map((item) => (
           <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
             <span className="text-accent font-bold mt-0.5 shrink-0">✓</span>
@@ -33,15 +33,15 @@ const GoalsGrid = () => (
     </div>
     <div className="bg-card rounded-xl p-5 border border-border">
       <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">
-        Tujuan UX
+        UX Goals
       </p>
       <ul className="space-y-2">
         {[
-          "Menemukan informasi dalam max 2 klik",
-          "Hierarki konten yang jelas dan mudah dibaca",
-          "Readability & konsistensi visual di seluruh halaman",
-          "Mobile-first — mayoritas user dari mobile",
-          "Struktur scalable untuk penambahan konten masa depan",
+          "Find information within 2 clicks max",
+          "Clear, easy-to-read content hierarchy",
+          "Readability & visual consistency across all pages",
+          "Mobile-first — most users come from mobile",
+          "Scalable structure for future content additions",
         ].map((item) => (
           <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
             <span className="text-muted-foreground/50 font-bold mt-0.5 shrink-0">→</span>
@@ -62,11 +62,11 @@ const ResponsibilityTable = () => (
         role: "UI/UX Designer",
         icon: "🎨",
         items: [
-          "Audit visual & UX desain existing",
-          "Menyusun ulang layout utama setiap halaman",
-          "Membuat wireframe low-fi & high-fi",
-          "Membangun style guide (color, type, spacing)",
-          "Membuat komponen reusable di Figma",
+          "Audit the existing visual & UX design",
+          "Rework the main layout of every page",
+          "Create low-fi & high-fi wireframes",
+          "Build the style guide (color, type, spacing)",
+          "Create reusable components in Figma",
         ],
         accent: true,
       },
@@ -74,10 +74,10 @@ const ResponsibilityTable = () => (
         role: "Information Architect",
         icon: "🗂️",
         items: [
-          "Memetakan sitemap & navigasi lama",
-          "Menyusun ulang struktur navigasi",
-          "Menyatukan halaman duplikat",
-          "Membuat kategori konten yang jelas",
+          "Map the old sitemap & navigation",
+          "Restructure the navigation",
+          "Merge duplicate pages",
+          "Define clear content categories",
         ],
         accent: false,
       },
@@ -85,10 +85,10 @@ const ResponsibilityTable = () => (
         role: "UX Writer",
         icon: "✍️",
         items: [
-          "Menulis ulang heading & tagline",
-          "Menyederhanakan microcopy di seluruh halaman",
-          "Menyesuaikan tone of voice brand",
-          "Membuat CTA yang actionable & spesifik",
+          "Rewrite headings & taglines",
+          "Simplify microcopy across all pages",
+          "Align the brand tone of voice",
+          "Write actionable & specific CTAs",
         ],
         accent: false,
       },
@@ -118,10 +118,10 @@ const ResponsibilityTable = () => (
 const ProblemAdvantageList = () => (
   <div className="space-y-2.5 mt-2">
     {[
-      { icon: "🎨", problem: "Brand tidak konsisten antar halaman", advantage: "Sistem visual terpadu — brand terasa lebih kredibel & terpercaya" },
-      { icon: "🧭", problem: "Informasi sulit ditemukan (3+ klik)", advantage: "Navigasi baru memangkas pencarian jadi maks. 2 klik" },
-      { icon: "📑", problem: "Konten tersebar tanpa hierarki", advantage: "Struktur jelas — user langsung menemukan yang relevan" },
-      { icon: "🔧", problem: "Update kecil selalu butuh Developer", advantage: "Struktur modular — Marketing mandiri kelola konten" },
+      { icon: "🎨", problem: "Brand is inconsistent across pages", advantage: "Unified visual system — the brand feels more credible & trustworthy" },
+      { icon: "🧭", problem: "Information is hard to find (3+ clicks)", advantage: "New navigation cuts discovery down to 2 clicks max" },
+      { icon: "📑", problem: "Content is scattered with no hierarchy", advantage: "Clear structure — users immediately find what is relevant" },
+      { icon: "🔧", problem: "Even small updates always need a Developer", advantage: "Modular structure — Marketing manages content independently" },
     ].map((item) => (
       <div key={item.problem} className="flex items-center gap-3 bg-card rounded-xl p-3.5 border border-border">
         <span className="text-base shrink-0">{item.icon}</span>
@@ -140,39 +140,39 @@ const ProcessFlow = () => (
     {[
       {
         step: "01",
-        phase: "Riset & Audit",
-        desc: "Memeriksa struktur navigasi, kategori konten, performance & loading time, dan UX flow existing",
-        output: "Laporan audit + daftar pain point",
+        phase: "Research & Audit",
+        desc: "Reviewing the navigation structure, content categories, performance & loading time, and the existing UX flow",
+        output: "Audit report + pain point list",
       },
       {
         step: "02",
         phase: "Information Architecture",
-        desc: "Menyusun ulang sitemap berbasis 3 prinsip: Clarity, Findability, Scalability",
-        output: "Sitemap baru + struktur navigasi",
+        desc: "Rebuilding the sitemap around 3 principles: Clarity, Findability, Scalability",
+        output: "New sitemap + navigation structure",
       },
       {
         step: "03",
         phase: "Wireframing",
-        desc: "Membuat wireframe layout untuk halaman utama — hero, product page, promo, blog",
-        output: "Wireframe low-fidelity per halaman",
+        desc: "Creating layout wireframes for the key pages — hero, product page, promo, blog",
+        output: "Low-fidelity wireframes per page",
       },
       {
         step: "04",
         phase: "UI Design & Style Guide",
-        desc: "Membangun sistem visual baru: color, typography, spacing, components reusable",
+        desc: "Building a new visual system: color, typography, spacing, reusable components",
         output: "UI high-fidelity + Style guide",
       },
       {
         step: "05",
         phase: "Prototype & Handoff",
-        desc: "Menyusun prototype interaktif di Figma & menyiapkan handoff notes untuk developer",
-        output: "Prototype clickable + dokumen handoff",
+        desc: "Building an interactive prototype in Figma & preparing handoff notes for developers",
+        output: "Clickable prototype + handoff document",
       },
       {
         step: "06",
-        phase: "Dukungan Implementasi",
-        desc: "Mendampingi developer di Elementor, custom CSS ringan, review mobile responsif",
-        output: "Website live sesuai jadwal",
+        phase: "Implementation Support",
+        desc: "Supporting developers in Elementor, light custom CSS, responsive mobile review",
+        output: "Website live on schedule",
       },
     ].map((item, i, arr) => (
       <div key={item.step} className="flex items-start gap-3">
@@ -207,64 +207,64 @@ const UIExplorationCards = () => (
   <div className="space-y-5">
     {[
       {
-        area: "Sistem Warna",
+        area: "Color System",
         thinking:
-          "Warna existing tidak mencerminkan brand bakery — terlalu generik dan tidak membangkitkan appetite. Pertanyaannya: warna apa yang bisa secara visual menyampaikan 'artisanal, warm, trustworthy' tanpa terasa klise?",
+          "The existing colors didn't reflect a bakery brand — too generic and not appetite-inducing. The question: which color could visually convey 'artisanal, warm, trustworthy' without feeling cliché?",
         exploration:
-          "Diuji beberapa arah warna primary sebelum menetapkan satu yang paling konsisten dengan brand mark Dea Bakery yang sudah ada — bukan warna baru yang lepas dari identitas lama.",
+          "I tested several primary color directions before settling on the one most consistent with the existing Dea Bakery brand mark — not a new color detached from the old identity.",
         decision:
-          "Dipilih merah maroon sebagai primary (navbar, CTA, badge diskon) dipasangkan dengan latar krem hangat — mempertahankan kesan hangat khas bakery sambil tetap terasa lebih solid dan branded dibanding versi lama.",
+          "Maroon red was chosen as the primary (navbar, CTA, discount badge), paired with a warm cream background — keeping the warm, bakery feel while looking more solid and branded than the old version.",
         visual: <ScreenCrop src={homeScreenshot} heightClass="h-44" />,
       },
       {
-        area: "Struktur Navigasi",
+        area: "Navigation Structure",
         thinking:
-          "Navigasi lama punya banyak item tanpa hierarki. Saya perlu memahami: item mana yang paling sering diakses user? Apa yang bisa dikonsolidasikan tanpa kehilangan konten penting?",
+          "The old navigation had many items with no hierarchy. I needed to understand: which items do users access most often? What can be consolidated without losing important content?",
         exploration:
-          "Struktur disederhanakan ke item-item inti yang mencerminkan kebutuhan utama pengunjung — mengenal brand, melihat menu, menemukan lokasi, dan membaca update — dengan dropdown ringan untuk sub-kategori yang masih dibutuhkan.",
+          "The structure was simplified to the core items that reflect visitors' main needs — getting to know the brand, viewing the menu, finding a location, and reading updates — with lightweight dropdowns for the sub-categories still needed.",
         decision:
-          "Final: About (dropdown) · Our Menu (dropdown) · Our Service · Our Store · Career · Blog. Navbar sticky dengan warna primary solid agar selalu accessible dan langsung dikenali di setiap halaman.",
+          "Final: About (dropdown) · Our Menu (dropdown) · Our Service · Our Store · Career · Blog. A sticky navbar in solid primary color so it is always accessible and instantly recognizable on every page.",
         visual: <ScreenCrop src={homeScreenshot} heightClass="h-16" />,
       },
       {
         area: "Hero Layout",
         thinking:
-          "Hero adalah first impression — di website lama, hero tidak memiliki satu pesan yang jelas. Bagaimana hero bisa langsung menyampaikan value proposition dan karakter brand dalam hitungan detik?",
+          "The hero is the first impression — on the old website, the hero had no single clear message. How can the hero convey the value proposition and brand character within seconds?",
         exploration:
-          "Setiap halaman diberi hero yang disesuaikan dengan tujuannya — hero produk dengan fotografi appetizing di halaman Menu, hero naratif di halaman About & CSR — bukan satu template hero generik dipakai ulang di semua halaman.",
+          "Each page got a hero tailored to its purpose — a product hero with appetizing photography on the Menu page, a narrative hero on the About & CSR pages — rather than one generic hero template reused everywhere.",
         decision:
-          "Halaman Menu memakai hero fotografi produk close-up dengan tagline yang lebih personal ('Kenalan Yuk Sama Rasa Baru!') dan CTA filter kategori langsung di bawahnya.",
+          "The Menu page uses a close-up product photography hero with a more personal tagline ('Kenalan Yuk Sama Rasa Baru!' — \"Come meet our new flavors!\") and category filter CTAs directly beneath it.",
         visual: <ScreenCrop src={ourMenuScreenshot} heightClass="h-48" />,
       },
       {
-        area: "Komponen Product Card",
+        area: "Product Card Component",
         thinking:
-          "Card produk perlu menyampaikan 3 hal cepat: gambar yang appetizing, badge diskon yang menonjol, dan nama produk yang jelas — dan harus bisa diduplikasi tim Marketing tanpa developer.",
+          "The product card needs to communicate 3 things quickly: an appetizing image, a prominent discount badge, and a clear product name — and it must be duplicable by the Marketing team without a developer.",
         exploration:
-          "Iterasi mengarah ke card grid dengan foto produk asli berukuran besar sebagai fokus utama, dibanding layout list atau card padat berisi banyak elemen teks.",
+          "Iterations converged on a card grid with large, real product photos as the main focus, rather than a list layout or dense cards packed with text elements.",
         decision:
-          "Grid 4-kolom (desktop) dengan foto produk penuh, badge diskon merah di pojok, dan nama produk di bawah — filter kategori sebagai pill di atas grid untuk navigasi cepat antar varian.",
+          "A 4-column grid (desktop) with full product photos, a red discount badge in the corner, and the product name below — category filters as pills above the grid for quick navigation between variants.",
         visual: <ScreenCrop src={ourMenuScreenshot} heightClass="h-52" />,
       },
     ].map((item, i) => (
       <div key={item.area} className="rounded-xl border border-border overflow-hidden">
         <div className="bg-secondary px-5 py-3 flex items-center gap-3">
           <span className="text-xs font-display font-semibold text-accent tracking-widest uppercase">
-            Eksplorasi {String(i + 1).padStart(2, "0")}
+            Exploration {String(i + 1).padStart(2, "0")}
           </span>
           <span className="text-sm font-display font-bold text-foreground">{item.area}</span>
         </div>
         <div className="p-5 space-y-3">
           <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Cara Berpikir</p>
+            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Thinking</p>
             <p className="text-sm text-secondary-foreground leading-relaxed">{item.thinking}</p>
           </div>
           <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Eksplorasi</p>
+            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Exploration</p>
             <p className="text-sm text-secondary-foreground leading-relaxed">{item.exploration}</p>
           </div>
           <div className="bg-accent/5 border border-accent/20 rounded-lg px-4 py-3">
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-accent mb-1">Keputusan Final</p>
+            <p className="text-xs font-display font-semibold tracking-widest uppercase text-accent mb-1">Final Decision</p>
             <p className="text-sm text-muted-foreground">{item.decision}</p>
           </div>
           {item.visual}
@@ -279,16 +279,16 @@ const UIExplorationCards = () => (
 const FinalPagesGallery = () => (
   <div className="space-y-6">
     {[
-      { src: homeScreenshot, label: "Homepage", desc: "Hero carousel, Awal Mula Kami, Our Latest Blogs, Dea Promo, Our Popular After Meal, Order From App, Dea Friends, Our Social Media" },
+      { src: homeScreenshot, label: "Homepage", desc: "Hero carousel, \"Awal Mula Kami\" (Our Beginning), Our Latest Blogs, Dea Promo, Our Popular After Meal, Order From App, Dea Friends, Our Social Media" },
       { src: aboutUsScreenshot, label: "About Us", desc: "Discover Who We Are, We Are Dea Family, Certification & Achievement (Halal, BPOM, MURI), Our Commitment" },
-      { src: ourStoryScreenshot, label: "Our Story — Company Timeline", desc: "Perjalanan brand dari 2001 hingga ekspansi nasional 2025" },
-      { src: ourMenuScreenshot, label: "Our Menu", desc: "Hero produk, filter kategori, dan grid produk dengan badge diskon" },
-      { src: ourStoreScreenshot, label: "Our Store", desc: "Pencarian lokasi toko dengan kartu alamat & jam buka" },
-      { src: csrProgramScreenshot, label: "CSR Program", desc: "Tiga pilar kontribusi sosial dan pencapaian rekor MURI" },
+      { src: ourStoryScreenshot, label: "Our Story — Company Timeline", desc: "The brand's journey from 2001 to national expansion in 2025" },
+      { src: ourMenuScreenshot, label: "Our Menu", desc: "Product hero, category filters, and a product grid with discount badges" },
+      { src: ourStoreScreenshot, label: "Our Store", desc: "Store location search with address & opening-hours cards" },
+      { src: csrProgramScreenshot, label: "CSR Program", desc: "Three pillars of social contribution and the MURI record achievement" },
     ].map((page) => (
       <figure key={page.label} className="space-y-2">
         <div className="rounded-xl overflow-hidden border border-border bg-card">
-          <img src={page.src} alt={`Halaman ${page.label} — website Dea Bakery`} className="w-full h-auto block" loading="lazy" />
+          <img src={page.src} alt={`${page.label} page — Dea Bakery website`} className="w-full h-auto block" loading="lazy" />
         </div>
         <figcaption>
           <p className="font-display font-semibold text-sm text-foreground">{page.label}</p>
@@ -306,16 +306,16 @@ const FinalDeliverables = () => (
     {/* Style Guide */}
     <div>
       <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">
-        Deliverable 1 — Sistem Visual
+        Deliverable 1 — Visual System
       </p>
       <div className="bg-card rounded-xl border border-border p-5 space-y-3">
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Merah maroon sebagai warna primary — dipakai konsisten di navbar, CTA, dan badge diskon
-          di seluruh halaman — dipasangkan dengan latar krem hangat dan fotografi produk asli
-          sebagai elemen visual utama, menggantikan placeholder generik di versi lama.
+          Maroon red as the primary color — used consistently across the navbar, CTAs, and discount
+          badges on every page — paired with a warm cream background and real product photography
+          as the main visual element, replacing the generic placeholders of the old version.
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
-          {["Navbar & CTA konsisten", "Fotografi produk asli", "Badge diskon standar", "Card component reusable"].map((s) => (
+          {["Consistent navbar & CTA", "Real product photography", "Standardized discount badge", "Reusable card component"].map((s) => (
             <span key={s} className="text-[10px] px-2.5 py-1 rounded-full bg-secondary text-muted-foreground border border-border">
               {s}
             </span>
@@ -333,33 +333,33 @@ const FinalDeliverables = () => (
         {[
           {
             page: "Homepage",
-            sections: ["Hero carousel", "Awal Mula Kami", "Our Latest Blogs", "Dea Promo", "Our Popular After Meal", "Order From App", "Dea Friends", "Our Social Media"],
-            status: "Dirilis",
+            sections: ["Hero carousel", "Awal Mula Kami (Our Beginning)", "Our Latest Blogs", "Dea Promo", "Our Popular After Meal", "Order From App", "Dea Friends", "Our Social Media"],
+            status: "Released",
           },
           {
             page: "About Us",
             sections: ["Our Mission", "We Are Dea Family", "Certification & Achievement", "Our Commitment"],
-            status: "Dirilis",
+            status: "Released",
           },
           {
             page: "Our Story",
             sections: ["Company Timeline 2001–2025"],
-            status: "Dirilis",
+            status: "Released",
           },
           {
             page: "Our Menu",
-            sections: ["Hero produk", "Filter kategori", "Product grid dengan badge diskon"],
-            status: "Dirilis",
+            sections: ["Product hero", "Category filters", "Product grid with discount badges"],
+            status: "Released",
           },
           {
             page: "Our Store",
-            sections: ["Pencarian lokasi", "Kartu toko (alamat, jam buka)"],
-            status: "Dirilis",
+            sections: ["Location search", "Store cards (address, opening hours)"],
+            status: "Released",
           },
           {
             page: "CSR Program",
-            sections: ["3 Dasar Kontribusi Sosial", "Pencapaian Rekor MURI"],
-            status: "Dirilis",
+            sections: ["3 Pillars of Social Contribution", "MURI Record Achievement"],
+            status: "Released",
           },
         ].map((item) => (
           <div key={item.page} className="flex gap-4 bg-card rounded-xl p-4 border border-border">
@@ -390,24 +390,24 @@ const FinalDeliverables = () => (
       </p>
       <div className="bg-card rounded-xl border border-border p-5 space-y-3">
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Prototype interaktif dibuat di Figma untuk mensimulasikan navigasi antar halaman dan
-          validasi user flow sebelum handoff ke developer.
+          An interactive prototype built in Figma to simulate navigation between pages and
+          validate the user flow before handoff to developers.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {[
             {
-              title: "Alur Navigasi",
-              desc: "Simulasi navigasi dari Homepage → Our Menu → Our Store → About Us",
+              title: "Navigation Flow",
+              desc: "Simulated navigation from Homepage → Our Menu → Our Store → About Us",
               icon: "🔗",
             },
             {
-              title: "Responsivitas Mobile",
-              desc: "Prototype mobile view untuk validasi layout di layar kecil",
+              title: "Mobile Responsiveness",
+              desc: "Mobile-view prototype to validate the layout on small screens",
               icon: "📱",
             },
             {
-              title: "Catatan Handoff",
-              desc: "Anotasi spacing, color tokens, dan component behavior untuk developer",
+              title: "Handoff Notes",
+              desc: "Annotations for spacing, color tokens, and component behavior for developers",
               icon: "📋",
             },
           ].map((item) => (
@@ -422,7 +422,7 @@ const FinalDeliverables = () => (
         </div>
         <div className="bg-accent/5 border border-accent/20 rounded-lg px-4 py-3">
           <p className="text-xs text-muted-foreground">
-            <span className="font-semibold text-foreground">Cakupan prototipe:</span> Fokus pada user flow utama — menemukan produk, mengakses promo, dan menghubungi toko. Interaksi micro-animation tidak diprototype karena constraint Elementor.
+            <span className="font-semibold text-foreground">Prototype scope:</span> Focused on the main user flows — finding products, accessing promos, and contacting a store. Micro-animation interactions were not prototyped because of Elementor constraints.
           </p>
         </div>
       </div>
@@ -437,31 +437,31 @@ const ChallengeCards = () => (
     {[
       {
         num: "01",
-        challenge: "Keterbatasan Grid Elementor",
-        context: "Elementor tidak mendukung CSS grid presisi seperti Figma. Layout multi-kolom yang kompleks tidak bisa dibuat native.",
-        solution: "Desain disederhanakan ke kolom standar (1/2/3 kolom). Custom CSS ringan ditambahkan hanya untuk spacing dan alignment yang tidak bisa dicapai native.",
-        learning: "Designing 'buildable' adalah skill tersendiri. Saya belajar mendesain dalam constraint tools, bukan melawan mereka.",
+        challenge: "Elementor Grid Limitations",
+        context: "Elementor does not support precise CSS grid like Figma does. Complex multi-column layouts can't be built natively.",
+        solution: "The design was simplified to standard columns (1/2/3 columns). Light custom CSS was added only for spacing and alignment that couldn't be achieved natively.",
+        learning: "Designing 'buildable' is a skill of its own. I learned to design within the tool's constraints rather than fight them.",
       },
       {
         num: "02",
-        challenge: "Responsivitas Mobile Tidak Stabil",
-        context: "Elemen berubah presisi di mobile view Elementor — spacing dan font size sering tidak konsisten antar device.",
-        solution: "Pendekatan mobile-first diterapkan dari awal. Setiap section di-review di 3 breakpoint (mobile, tablet, desktop). Manual override di beberapa elemen kritis.",
-        learning: "Mobile-first bukan hanya filosofi UX — di Elementor, ini juga strategi implementasi untuk menghindari rework.",
+        challenge: "Unstable Mobile Responsiveness",
+        context: "Elements shifted unpredictably in Elementor's mobile view — spacing and font size were often inconsistent across devices.",
+        solution: "A mobile-first approach was applied from the start. Every section was reviewed at 3 breakpoints (mobile, tablet, desktop), with manual overrides on a few critical elements.",
+        learning: "Mobile-first isn't just a UX philosophy — in Elementor, it's also an implementation strategy for avoiding rework.",
       },
       {
         num: "03",
-        challenge: "Timeline Cepat vs. Kualitas Desain",
-        context: "Project berjalan paralel dengan beberapa project internal lain. Marketing butuh rilis cepat, tapi saya tidak mau mengorbankan konsistensi sistem.",
-        solution: "Prioritas dikerjakan berdasarkan dampak: navigasi & homepage terlebih dahulu (high-traffic), halaman dalam (lower priority). Style guide dibuat di awal agar semua page konsisten tanpa review per-elemen.",
-        learning: "Style guide adalah force multiplier. Dengan sistem yang solid di awal, kecepatan eksekusi di halaman berikutnya meningkat signifikan.",
+        challenge: "Fast Timeline vs. Design Quality",
+        context: "The project ran in parallel with several other internal projects. Marketing needed a fast release, but I didn't want to sacrifice system consistency.",
+        solution: "Work was prioritized by impact: navigation & homepage first (high-traffic), inner pages later (lower priority). The style guide was created up front so all pages stayed consistent without per-element review.",
+        learning: "A style guide is a force multiplier. With a solid system in place early, execution speed on subsequent pages increased significantly.",
       },
       {
         num: "04",
-        challenge: "Otonomi Tim Marketing",
-        context: "Salah satu goal project adalah Marketing bisa update konten mandiri. Tapi setiap komponen yang 'terlalu custom' sulit diduplikasi tanpa developer.",
-        solution: "Setiap section dirancang sebagai 'block' yang bisa diduplikasi di Elementor. Internal guide singkat dibuat untuk Marketing — cara update promo, tambah produk, dan edit blog tanpa sentuh kode.",
-        learning: "Designing for the maintainer adalah bagian dari design deliverable — bukan afterthought.",
+        challenge: "Marketing Team Autonomy",
+        context: "One of the project goals was for Marketing to update content independently. But any component that was 'too custom' was hard to duplicate without a developer.",
+        solution: "Every section was designed as a 'block' that can be duplicated in Elementor. A short internal guide was written for Marketing — how to update promos, add products, and edit blogs without touching code.",
+        learning: "Designing for the maintainer is part of the design deliverable — not an afterthought.",
       },
     ].map((item) => (
       <div key={item.num} className="bg-card rounded-xl border border-border overflow-hidden">
@@ -471,15 +471,15 @@ const ChallengeCards = () => (
         </div>
         <div className="p-5 space-y-3">
           <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Konteks</p>
+            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Context</p>
             <p className="text-sm text-muted-foreground">{item.context}</p>
           </div>
           <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Solusi</p>
+            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Solution</p>
             <p className="text-sm text-secondary-foreground">{item.solution}</p>
           </div>
           <div className="bg-accent/5 border border-accent/20 rounded-lg px-4 py-2.5">
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-accent mb-0.5">Pembelajaran Kunci</p>
+            <p className="text-xs font-display font-semibold tracking-widest uppercase text-accent mb-0.5">Key Learning</p>
             <p className="text-sm text-muted-foreground italic">{item.learning}</p>
           </div>
         </div>
@@ -493,12 +493,12 @@ const ChallengeCards = () => (
 const ImpactGrid = () => (
   <div className="space-y-6">
     <div>
-      <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">Dampak UX</p>
+      <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">UX Impact</p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {[
-          { metric: "≤ 2 klik", label: "Informasi penting ditemukan dalam max 2 klik — dari sebelumnya 3+ klik" },
-          { metric: "↑ Konsistensi", label: "Brand terasa lebih modern & terpercaya — navigasi jadi intuitif" },
-          { metric: "↑ Mobile", label: "Layout responsif stabil di semua device — mobile-first approach berhasil" },
+          { metric: "≤ 2 clicks", label: "Key information found within 2 clicks max — down from 3+ clicks before" },
+          { metric: "↑ Consistency", label: "The brand feels more modern & trustworthy — navigation became intuitive" },
+          { metric: "↑ Mobile", label: "Responsive layout is stable on all devices — the mobile-first approach worked" },
         ].map((item) => (
           <div key={item.label} className="bg-card rounded-xl p-4 border border-border text-center">
             <p className="text-xl font-display font-bold text-accent mb-1">{item.metric}</p>
@@ -508,12 +508,12 @@ const ImpactGrid = () => (
       </div>
     </div>
     <div>
-      <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">Dampak Bisnis</p>
+      <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">Business Impact</p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {[
-          { metric: "On-time", label: "Website rilis sesuai deadline — kejar tayang terpenuhi" },
-          { metric: "Self-serve", label: "Marketing dapat update promo & konten tanpa Developer" },
-          { metric: "↑ Campaign", label: "Konten campaign dapat dipublikasikan tepat waktu" },
+          { metric: "On-time", label: "Website released on deadline — the tight release schedule was met" },
+          { metric: "Self-serve", label: "Marketing can update promos & content without a Developer" },
+          { metric: "↑ Campaign", label: "Campaign content can be published on time" },
         ].map((item) => (
           <div key={item.label} className="bg-card rounded-xl p-4 border border-border text-center">
             <p className="text-xl font-display font-bold text-foreground mb-1">{item.metric}</p>
@@ -524,12 +524,12 @@ const ImpactGrid = () => (
     </div>
 
     <div>
-      <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">Dampak Teknis</p>
+      <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">Technical Impact</p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {[
-          { metric: "↓ Load time", label: "Page load lebih ringan dengan optimasi gambar WebP & minimalisasi plugin" },
-          { metric: "Modular", label: "Struktur modular memudahkan maintenance tanpa sentuh kode" },
-          { metric: "↑ Responsif", label: "Layout responsif lebih stabil di semua breakpoint device" },
+          { metric: "↓ Load time", label: "Lighter page load through WebP image optimization & minimal plugins" },
+          { metric: "Modular", label: "Modular structure makes maintenance easy without touching code" },
+          { metric: "↑ Responsive", label: "Responsive layout is more stable across all device breakpoints" },
         ].map((item) => (
           <div key={item.label} className="bg-card rounded-xl p-4 border border-border text-center">
             <p className="text-xl font-display font-bold text-accent/70 mb-1">{item.metric}</p>
@@ -548,153 +548,153 @@ const ProjectWebsiteDeaBakery = () => {
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
-          projectNumber="Proyek 03"
-          title="Menata Ulang Website Resmi Brand Bakery Lokal"
-          subtitle="Redesign website Dea Bakery dari yang tidak konsisten dan sulit dinavigasi menjadi sistem visual yang kohesif, mudah di-maintain, dan langsung menyampaikan brand value kepada user."
+          projectNumber="Project 03"
+          title="Redesigning the Official Website of a Local Bakery Brand"
+          subtitle="Redesigning the Dea Bakery website from an inconsistent, hard-to-navigate site into a cohesive, maintainable visual system that communicates brand value to users right away."
           tags={["UI Design", "Web Redesign", "Information Architecture", "UX Writing", "Design System"]}
         />
 
         <MetaRow
           items={[
-            { label: "Durasi", value: "4 Minggu" },
-            { label: "Tim", value: "1 Designer, 2 Developer" },
-            { label: "Peran", value: "UI/UX Designer · UX Writer" },
+            { label: "Duration", value: "4 Weeks" },
+            { label: "Team", value: "1 Designer, 2 Developers" },
+            { label: "Role", value: "UI/UX Designer · UX Writer" },
             { label: "Tools", value: "Figma · Elementor · Jira" },
           ]}
         />
 
         {/* 01 — Overview */}
-        <SectionBlock label="01 — Ringkasan Proyek" index={0}>
+        <SectionBlock label="01 — Project Overview" index={0}>
           <p>
-            Website Dea Bakery tumbuh secara incremental selama beberapa tahun tanpa design oversight.
-            Setiap update menambahkan section, menu, dan halaman baru — tanpa struktur yang kohesif.
-            Hasilnya: website yang terasa berantakan, sulit dinavigasi, dan tidak mencerminkan kualitas
-            produk yang sebenarnya ditawarkan brand.
+            The Dea Bakery website grew incrementally over several years without design oversight.
+            Every update added new sections, menus, and pages — without a cohesive structure.
+            The result: a website that felt cluttered, was hard to navigate, and did not reflect the
+            quality of the products the brand actually offers.
           </p>
           <p>
-            Redesign ini bukan sekadar "bikin lebih bagus" — tapi tentang <strong>memecahkan masalah nyata</strong>:
-            navigasi yang membingungkan user, konten yang tersebar tanpa hierarki, dan struktur yang membuat
-            tim Marketing selalu bergantung pada Developer untuk update kecil sekalipun.
+            This redesign wasn't just about "making it look nicer" — it was about <strong>solving real problems</strong>:
+            navigation that confused users, content scattered without hierarchy, and a structure that kept
+            the Marketing team dependent on Developers even for small updates.
           </p>
           <div className="bg-accent/5 border border-accent/20 rounded-xl p-5 mt-2">
             <p className="font-display font-semibold text-sm text-foreground mb-1">Project Brief</p>
             <p className="text-sm text-muted-foreground italic leading-relaxed">
-              "Redesign website agar mencerminkan brand secara profesional, membuat informasi mudah
-              ditemukan dalam maks. 2 klik, dan memberi tim Marketing kemandirian mengelola konten
-              tanpa bergantung pada developer setiap saat."
+              "Redesign the website to reflect the brand professionally, make information easy to
+              find within 2 clicks max, and give the Marketing team the independence to manage content
+              without depending on developers every time."
             </p>
           </div>
         </SectionBlock>
 
         {/* 02 — Goals & Objectives */}
-        <SectionBlock label="02 — Tujuan" index={1}>
+        <SectionBlock label="02 — Goals" index={1}>
           <p>
-            Dua perspektif tujuan yang harus diseimbangkan: apa yang bisnis butuhkan dari website ini,
-            dan bagaimana experience yang seharusnya dirasakan oleh user.
+            Two sets of goals had to be balanced: what the business needs from this website,
+            and what experience users should have.
           </p>
           <GoalsGrid />
         </SectionBlock>
 
         {/* 03 — My Responsibilities */}
-        <SectionBlock label="03 — Tanggung Jawab Saya" index={2}>
+        <SectionBlock label="03 — My Responsibilities" index={2}>
           <p>
-            Di project ini saya mengerjakan tiga peran sekaligus — bukan karena pilihan, tapi karena
-            ketiganya saling terhubung erat dan tidak bisa dipisahkan. Keputusan di satu area langsung
-            mempengaruhi yang lain.
+            On this project I worked in three roles at once — not by choice, but because
+            the three are tightly interconnected and can't be separated. A decision in one area
+            immediately affects the others.
           </p>
           <ResponsibilityTable />
         </SectionBlock>
 
         {/* 04 — Problem → Advantage */}
-        <SectionBlock label="04 — Masalah & Peluang" index={3}>
+        <SectionBlock label="04 — Problem & Opportunity" index={3}>
           <p>
-            Audit desain existing mengungkap empat masalah struktural — masing-masing juga membuka
-            peluang perbaikan yang konkret:
+            The audit of the existing design revealed four structural problems — each also opening up
+            a concrete opportunity for improvement:
           </p>
           <ProblemAdvantageList />
           <div className="bg-secondary rounded-xl p-4 border border-border mt-4">
             <p className="text-sm font-display font-semibold text-foreground leading-snug">
-              "Bagaimana website bisa mencerminkan brand secara konsisten, mudah ditemukan dalam 2 klik,
-              dan mandiri dikelola tim non-teknis — dalam constraints Elementor?"
+              "How can the website reflect the brand consistently, keep information findable within 2 clicks,
+              and be managed independently by a non-technical team — within Elementor's constraints?"
             </p>
           </div>
         </SectionBlock>
 
         {/* 05 — Design Process */}
-        <SectionBlock label="05 — Proses Desain" index={4}>
+        <SectionBlock label="05 — Design Process" index={4}>
           <p>
-            Proses desain ini berlangsung dalam 4 minggu dengan timeline ketat — berjalan paralel
-            dengan project internal lain. Struktur proses dibuat agar setiap fase menghasilkan
-            output yang langsung digunakan di fase berikutnya, bukan dead end.
+            This design process ran over 4 weeks on a tight timeline — in parallel
+            with other internal projects. The process was structured so that every phase produces
+            output that is used directly in the next phase, not a dead end.
           </p>
           <ProcessFlow />
         </SectionBlock>
 
         {/* 06 — UI Exploration */}
-        <SectionBlock label="06 — Eksplorasi UI" index={5}>
+        <SectionBlock label="06 — UI Exploration" index={5}>
           <p>
-            Tidak ada keputusan desain yang dibuat tanpa alasan. Di setiap area kritis, saya
-            menjalankan iterasi kecil sebelum menetapkan arah final — memastikan setiap pilihan
-            bisa dipertanggungjawabkan secara UX maupun feasibility implementasi.
+            No design decision was made without a reason. In every critical area, I
+            ran small iterations before settling on a final direction — making sure every choice
+            could be justified in terms of both UX and implementation feasibility.
           </p>
           <UIExplorationCards />
         </SectionBlock>
 
         {/* 07 — Final Pages */}
-        <SectionBlock label="07 — Halaman Final" index={6}>
+        <SectionBlock label="07 — Final Pages" index={6}>
           <p>
-            Enam halaman inti yang dirilis — dari homepage hingga program CSR — masing-masing
-            dengan hero dan struktur konten yang disesuaikan dengan tujuannya sendiri.
+            Six core pages were released — from the homepage to the CSR program — each
+            with a hero and content structure tailored to its own purpose.
           </p>
           <FinalPagesGallery />
         </SectionBlock>
 
         {/* 08 — Deliverables */}
-        <SectionBlock label="08 — Deliverable" index={7}>
+        <SectionBlock label="08 — Deliverables" index={7}>
           <p>
-            Tiga deliverable utama yang dihasilkan dari project ini — masing-masing punya tujuan
-            yang berbeda dalam lifecycle project.
+            Three main deliverables came out of this project — each serving a different
+            purpose in the project lifecycle.
           </p>
           <FinalDeliverables />
         </SectionBlock>
 
         {/* 09 — Challenges */}
-        <SectionBlock label="09 — Tantangan" index={8}>
+        <SectionBlock label="09 — Challenges" index={8}>
           <p>
-            Setiap project punya hambatan — yang membedakan adalah bagaimana hambatan itu direspons.
-            Berikut empat challenge terbesar di project ini, dan cara saya mengatasinya.
+            Every project has obstacles — what sets them apart is how those obstacles are handled.
+            Here are the four biggest challenges on this project, and how I tackled them.
           </p>
           <ChallengeCards />
         </SectionBlock>
 
         {/* 10 — Impact */}
-        <SectionBlock label="10 — Dampak" index={9}>
+        <SectionBlock label="10 — Impact" index={9}>
           <p>
-            Website berhasil rilis sesuai deadline. Dampak yang dirasakan mencakup tiga dimensi:
-            user experience, operasional bisnis, dan efisiensi maintenance.
+            The website was released on deadline. The impact spans three dimensions:
+            user experience, business operations, and maintenance efficiency.
           </p>
           <ImpactGrid />
         </SectionBlock>
 
         {/* 11 — Reflection */}
-        <SectionBlock label="11 — Refleksi" index={10}>
+        <SectionBlock label="11 — Reflection" index={10}>
           <p>
-            Yang paling berkesan dari project ini bukan hasil akhirnya — tapi cara berpikir
-            yang harus digunakan selama prosesnya.
+            What stood out most about this project wasn't the final result — but the way of thinking
+            I had to use throughout the process.
           </p>
           <div className="space-y-3">
             {[
               {
-                label: "Constraint sebagai alat berpikir",
-                value: "Elementor bukan musuh — dia adalah constraint yang memaksa saya berpikir lebih disiplin tentang apa yang benar-benar perlu. Desain yang 'buildable' sama pentingnya dengan desain yang 'beautiful'.",
+                label: "Constraints as a thinking tool",
+                value: "Elementor wasn't the enemy — it was a constraint that forced me to think more rigorously about what is truly needed. A 'buildable' design is just as important as a 'beautiful' one.",
               },
               {
-                label: "IA sebelum UI",
-                value: "Perubahan paling berdampak di project ini bukan visual — tapi struktural. Merapikan navigasi dan menyatukan halaman duplikat memberikan UX value yang lebih besar dari warna atau font manapun.",
+                label: "IA before UI",
+                value: "The most impactful change on this project wasn't visual — it was structural. Tidying up the navigation and merging duplicate pages delivered more UX value than any color or font ever could.",
               },
               {
-                label: "Desain untuk maintainer",
-                value: "Membangun komponen modular dan panduan internal untuk Marketing adalah bagian dari design deliverable yang sama pentingnya dengan Figma file. Website yang bagus tapi tidak bisa di-maintain adalah aset yang akan cepat jadi liabilitas.",
+                label: "Designing for the maintainer",
+                value: "Building modular components and an internal guide for Marketing is part of the design deliverable, just as important as the Figma file. A great-looking website that can't be maintained is an asset that quickly becomes a liability.",
               },
             ].map((item) => (
               <div key={item.label} className="flex gap-3 bg-card rounded-xl p-4 border border-border">
@@ -706,11 +706,11 @@ const ProjectWebsiteDeaBakery = () => {
           <div className="bg-card rounded-xl p-5 border border-border mt-2">
             <p className="font-display font-semibold text-sm text-foreground mb-2">Key Takeaway</p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Redesign yang baik bukan tentang membuat sesuatu terlihat lebih bagus —
-              tapi tentang memecahkan masalah yang tepat dengan cara yang bisa dipertahankan.
-              Memahami konteks bisnis, bekerja dalam constraint nyata, dan mendesain untuk orang
-              yang akan maintain produk jauh setelah project selesai: itulah yang membuat
-              redesign ini benar-benar berhasil.
+              A good redesign isn't about making something look better —
+              it's about solving the right problem in a way that can be sustained.
+              Understanding the business context, working within real constraints, and designing for the people
+              who will maintain the product long after the project ends: that is what made
+              this redesign truly succeed.
             </p>
           </div>
         </SectionBlock>

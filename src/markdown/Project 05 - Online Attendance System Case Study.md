@@ -1,269 +1,269 @@
-# Project 05 — Menyatukan Presensi GPS Lintas Tiga Sistem agar Bisa Dipercaya sebagai Dasar Penggajian
+# Project 05 — Unifying GPS Attendance Across Three Systems So It Can Be Trusted as the Basis for Payroll
 
-**Proyek 05 · Chocoa Online Attendance**
+**Project 05 · Chocoa Online Attendance**
 
-Kelanjutan dari fitur Presensi Online yang dirilis di Personal App Staff (Proyek 02) — proyek ini membangun sisi manajemen HR untuk data presensi itu: dashboard peninjauan & koreksi, plus perencana jadwal shift outlet, agar presensi 1.000+ karyawan di 56+ outlet bisa dipercaya sebagai dasar penggajian, bukan cuma tercatat.
+A continuation of the Online Attendance feature released in Personal App Staff (Project 02) — this project builds the HR management side for that attendance data: a review & correction dashboard, plus an outlet shift-schedule planner, so that attendance for 1,000+ employees across 56+ outlets can be trusted as the basis for payroll, not just recorded.
 
 **Tags:** Product Design · System Design · Mobile App · HR Tech · Ongoing Project
 
 | | |
 |---|---|
-| **Peran** | Product Designer — 3 sistem |
-| **Durasi** | Jul 2026 — berjalan (Part A live 4 Agu) |
-| **Tim** | PM, Mobile/Flutter, Backend, Integration |
-| **Produk** | Chocoa Online Attendance |
+| **Role** | Product Designer — 3 systems |
+| **Duration** | Jul 2026 — ongoing (Part A live Aug 4) |
+| **Team** | PM, Mobile/Flutter, Backend, Integration |
+| **Product** | Chocoa Online Attendance |
 
 ---
 
 ## TL;DR
 
-- **Masalah:** PA v1 menangkap presensi, tapi tak ada yang bisa menindaklanjutinya. Rekam yang ditandai (GPS palsu, check-out di luar lokasi) menumpuk tanpa peninjau, dan waktu check-in yang salah hanya bisa diperbaiki lewat editan database langsung — tidak terlacak, tidak bisa dibalik, dan berisiko untuk data penggajian.
-- **Skala:** 56+ outlet aktif, 1.000+ karyawan nasional, ≈ 4.000 event check-in/out per hari.
-- **Keputusan kunci:** Layar single-action segment-aware, status yang selalu menjelaskan, penandaan anomali yang sadar peran, dan Perbaikan Presensi sebagai jalur koreksi formal yang mewarisi pola Perbaikan Transaksi dari Bahan Baku.
-- **Status:** Part A (PA, Proyek 02) live; Part B (HRIS) dan Part C (Outlet) masih dalam sprint berjalan.
-- **Pelajaran utama:** Keadilan harus dirancang, bukan diasumsikan; visibilitas mengalahkan pencegahan ketika pencegahan hanya menyembunyikan sinyal; dan sebut "potensi", bukan "proyeksi", sampai gerbangnya benar-benar tertutup.
+- **Problem:** PA v1 captures attendance, but nobody can act on it. Flagged records (fake GPS, check-out outside the location) pile up with no reviewer, and wrong check-in times can only be fixed through direct database edits — untracked, irreversible, and risky for payroll data.
+- **Scale:** 56+ active outlets, 1,000+ employees nationwide, ≈ 4,000 check-in/out events per day.
+- **Key decisions:** A single-action, segment-aware screen, a status that always explains, role-aware anomaly flagging, and Attendance Correction as a formal correction path that inherits the Transaction Correction pattern from Raw Materials.
+- **Status:** Part A (PA, Project 02) is live; Part B (HRIS) and Part C (Outlet) are still in running sprints.
+- **Key takeaway:** Fairness must be designed, not assumed; visibility beats prevention when prevention only hides the signal; and say "potential", not "projection", until the gate is truly closed.
 
 ---
 
-## 1. Konteks Bisnis
+## 1. Business Context
 
-Dea Bakery mengoperasikan Chocoa di lebih dari 56 outlet dengan 1.000+ karyawan nasional. Presensi selama ini bergantung pada mesin fingerprint (BioFinger) yang terpasang tetap di outlet — sistem yang bekerja untuk staf yang setiap hari berada di satu tempat, tapi buntu total untuk kelompok yang justru paling sering berpindah:
+Dea Bakery operates Chocoa across more than 56 outlets with 1,000+ employees nationwide. Attendance has so far depended on fingerprint machines (BioFinger) permanently installed at outlets — a system that works for staff who are in one place every day, but is a complete dead end for the groups who move around the most:
 
-| Persona | Kendala |
+| Persona | Constraint |
 |---|---|
-| **Team Flying** | Berpindah outlet setiap minggu — tidak terdaftar tetap di mesin manapun. |
-| **Area Manager** | Mengunjungi banyak outlet dalam satu hari; presensi berbasis satu mesin tidak masuk akal. |
-| **Auditor** | Kunjungan mendadak ke outlet manapun — jadwal tidak bisa diprediksi mesin. |
-| **Tim Lapangan IT/GS** | Bertugas di lokasi yang bahkan bukan outlet (gudang, kantor cadangan). |
+| **Team Flying** | Rotates between outlets every week — not permanently registered on any machine. |
+| **Area Manager** | Visits multiple outlets in a single day; single-machine attendance makes no sense. |
+| **Auditor** | Surprise visits to any outlet — the schedule can't be predicted by a machine. |
+| **IT/GS Field Team** | Works at locations that aren't even outlets (warehouses, backup offices). |
 
-> 🔗 Fitur **Presensi Online** — check-in/check-out mandiri lewat HP — sudah dirilis sebagai bagian dari [Personal App Staff (Proyek 02)](/project/staff-app-dea-bakery). Yang belum ada saat itu adalah sisi HR-nya: tempat rekam yang mencurigakan ditinjau, waktu yang salah dikoreksi secara tertelusur, dan jadwal shift dikelola sebagai satu sumber kebenaran. Proyek ini membangun ketiganya.
+> 🔗 The **Online Attendance** feature — self-service check-in/check-out from a phone — has already been released as part of [Personal App Staff (Project 02)](/project/staff-app-dea-bakery). What was missing at that point was the HR side: a place where suspicious records are reviewed, wrong times are corrected traceably, and shift schedules are managed as a single source of truth. This project builds all three.
 
 ---
 
-## 2. Masalah
+## 2. Problem
 
-> **Masalah yang dituliskan tim sebelum desain dimulai**
+> **The problem the team wrote down before design began**
 >
-> *"PA v1 menangkap presensi, tapi tak ada yang bisa menindaklanjutinya. Rekam yang ditandai (GPS palsu, check-out di luar lokasi) menumpuk tanpa peninjau, dan waktu check-in yang salah hanya bisa diperbaiki lewat editan database langsung — tidak terlacak, tidak bisa dibalik, dan berisiko untuk data penggajian."*
+> *"PA v1 captures attendance, but nobody can act on it. Flagged records (fake GPS, check-out outside the location) pile up with no reviewer, and wrong check-in times can only be fixed through direct database edits — untracked, irreversible, and risky for payroll data."*
 
-Skala yang harus ditangani desainnya:
+The scale the design had to handle:
 
-| Metrik | Nilai |
+| Metric | Value |
 |---|---|
-| Outlet aktif | 56+ |
-| Karyawan nasional | 1.000+ |
-| Event check-in/out per hari | ≈ 4.000 |
-| Baris presensi per tahun | ≈ 1,5 juta |
-| Volume selfie per tahun | ≈ 85 GB |
+| Active outlets | 56+ |
+| Employees nationwide | 1,000+ |
+| Check-in/out events per day | ≈ 4,000 |
+| Attendance rows per year | ≈ 1.5 million |
+| Selfie volume per year | ≈ 85 GB |
 
 ### How Might We
 
-> *"Bagaimana kami merancang presensi yang bisa dipercaya sebagai dasar penggajian — akurat lokasinya, adil untuk staf lapangan yang tidak terikat satu outlet, dan tidak pernah butuh 'perbaiki langsung di database' ketika ada yang salah?"*
+> *"How might we design attendance that can be trusted as the basis for payroll — accurate in location, fair to field staff who aren't tied to a single outlet, and never needing a 'fix it directly in the database' when something goes wrong?"*
 
 ---
 
-## 3. Arsitektur & Integrasi Sistem
+## 3. Architecture & System Integration
 
-Online Attendance bukan aplikasi tunggal — ia adalah satu domain data yang dipakai bersama oleh tiga sistem berbeda, semuanya dilayani backend Laravel yang sama dan menulis ke satu database MySQL yang sama. Personal Account (PA) — yaitu fitur Presensi Online di Personal App Staff, Proyek 02 — dan HRIS tidak saling memanggil API satu sama lain secara langsung; keduanya terhubung lewat tabel yang sama: PA menulis kenyataan lapangan, HRIS (dibangun di proyek ini) membaca dan mengoreksinya.
+Online Attendance is not a single application — it is one data domain shared by three different systems, all served by the same Laravel backend and writing to the same MySQL database. Personal Account (PA) — that is, the Online Attendance feature in Personal App Staff, Project 02 — and HRIS don't call each other's APIs directly; they connect through the same tables: PA writes the reality on the ground, HRIS (built in this project) reads and corrects it.
 
-### Alur data: PA Mobile → database bersama → HRIS
+### Data flow: PA Mobile → shared database → HRIS
 
 ```mermaid
 flowchart TD
-    A["1. PA Mobile<br/>Karyawan check-in/out GPS"] --> B["2. POST /api/v2/presensi/confirm<br/>Endpoint konfirmasi presensi"]
-    B --> C["3. hrd_presensi_online<br/>Tabel bersama — jantung integrasi PA ↔ HRIS"]
-    C --> D["4. GET /api/v3/presensi<br/>HRIS membaca baris yang sama"]
-    D --> E["5. HRIS<br/>HR meninjau, koreksi, approve cuti"]
+    A["1. PA Mobile<br/>Employee GPS check-in/out"] --> B["2. POST /api/v2/presensi/confirm<br/>Attendance confirmation endpoint"]
+    B --> C["3. hrd_presensi_online<br/>Shared table — the heart of the PA ↔ HRIS integration"]
+    C --> D["4. GET /api/v3/presensi<br/>HRIS reads the same rows"]
+    D --> E["5. HRIS<br/>HR reviews, corrects, approves leave"]
 ```
 
-### Peta tabel & kepemilikan lintas sistem
+### Table map & cross-system ownership
 
-| Tabel | Ditulis oleh | Dibaca oleh | Tujuan |
+| Table | Written by | Read by | Purpose |
 |---|---|---|---|
-| `hrd_presensi_online` | PA (insert) | PA, HRIS (koreksi/void) | Rekam presensi final |
-| `hrd_presensi_perbaikan` | PA (ajukan) | HRIS (putuskan) | Permintaan koreksi karyawan → keputusan HR |
-| `hrd_cuti` | HRIS (approve) | Outlet System (overlay) | Cuti disetujui otomatis mengunci sel jadwal |
-| `hrd_jadwal_shift` | Outlet System | HRIS, PA (akan datang) | Rencana shift bulanan per staf |
-| `sy_outlet` | HRIS (Pengaturan Outlet) | PA (validasi GPS), semua | HR set geofence; PA pakai real-time |
-| `hrd_presensi_auth` | PA (TOFU device) / HRIS | PA, HRIS | Binding perangkat + status staf lapangan |
+| `hrd_presensi_online` | PA (insert) | PA, HRIS (correction/void) | Final attendance record |
+| `hrd_presensi_perbaikan` | PA (submit) | HRIS (decide) | Employee correction request → HR decision |
+| `hrd_cuti` | HRIS (approve) | Outlet System (overlay) | Approved leave automatically locks schedule cells |
+| `hrd_jadwal_shift` | Outlet System | HRIS, PA (upcoming) | Monthly shift plan per staff member |
+| `sy_outlet` | HRIS (Outlet Settings) | PA (GPS validation), all | HR sets the geofence; PA uses it in real time |
+| `hrd_presensi_auth` | PA (device TOFU) / HRIS | PA, HRIS | Device binding + field-staff status |
 
-Karena tiga sistem ini berbagi database yang sama tapi punya model auth berbeda, bagian penting dari desain saya adalah memastikan kontrak setiap endpoint mencerminkan siapa boleh menulis apa — PA tidak pernah bisa langsung mengubah status approve/void; hanya HRIS yang bisa, dan setiap perubahannya lewat HRIS masuk jejak audit yang riwayatnya juga terlihat dari sisi PA (label "Sedang diperbaiki").
+Because these three systems share the same database but have different auth models, an important part of my design was making sure each endpoint's contract reflects who may write what — PA can never directly change approve/void status; only HRIS can, and every change made through HRIS enters an audit trail whose history is also visible from the PA side (the "Sedang diperbaiki" label, meaning "Being corrected").
 
 ---
 
-## 4. Discovery & Riset
+## 4. Discovery & Research
 
-Sebelum saya mulai mendesain, PM menuliskan lebih dulu — Masalah, Kenapa Sekarang, Siapa yang Kena, Batas Keras, dan Di Luar Cakupan, dengan aturan eksplisit: "§0 adalah pagar, saya mendesain bebas di dalamnya tanpa perlu bertanya." Praktik ini memberi kejelasan batas teknis di depan, sehingga ruang eksplorasi desain tidak terbuang untuk opsi yang sudah pasti ditolak.
+Before I started designing, the PM wrote out the Problem, Why Now, Who's Affected, Hard Constraints, and Out of Scope first, with an explicit rule: "§0 is the fence; I design freely inside it without needing to ask." This practice gives clarity on technical boundaries up front, so design exploration isn't wasted on options that would certainly be rejected.
 
-Sama seperti pendekatan saya di modul Bahan Baku, setiap layar diverifikasi dulu terhadap skema produksi yang sebenarnya sebelum didesain — menghindarkan desain dari mengasumsikan data yang ternyata tidak ada, dan menemukan yang sudah bisa dipakai ulang, termasuk PIN karyawan yang sudah ada untuk slip gaji, dipakai ulang untuk presensi alih-alih dibangun baru.
+As in my approach on the Raw Materials module, every screen was first verified against the actual production schema before being designed — keeping the design from assuming data that doesn't exist, and surfacing what could already be reused, including the existing employee PIN used for payslips, reused for attendance instead of building a new one.
 
-Karena tidak ada funnel analytics untuk fitur yang belum ada, validasi riset saya adalah menjalankan alur secara manual melalui tiga tipe pengguna nyata:
+Since there is no funnel analytics for a feature that doesn't exist yet, my research validation was to walk through the flow manually with three types of real users:
 
-| Persona | Yang diuji | Temuan yang mengubah desain |
+| Persona | What was tested | Findings that changed the design |
 |---|---|---|
-| Staf melek teknologi | Kecepatan alur, jumlah tap | Layar segment-aware — satu tombol, bukan menu |
-| Karyawan baru | Onboarding, istilah | Walkthrough 3–4 layar yang bisa dilewati + tombol "?" permanen |
-| Sopir 50+ tahun | Ukuran target sentuh, kontras, kepanikan saat error | Target ≥48dp, kontras WCAG AA, status strip yang selalu menjelaskan |
+| Tech-savvy staff | Flow speed, tap count | Segment-aware screen — one button, not a menu |
+| New employee | Onboarding, terminology | Skippable 3–4 screen walkthrough + permanent "?" button |
+| Driver aged 50+ | Touch target size, contrast, panic when errors occur | Targets ≥48dp, WCAG AA contrast, a status strip that always explains |
 
-Alur koreksi POS yang sudah ada — Perbaikan Transaksi — jadi referensi langsung untuk merancang Perbaikan Presensi: karyawan yang tahu nilai benar, HR sebagai penjaga gerbang, semua tercatat di jejak audit yang tak bisa diedit.
+The existing POS correction flow — Transaction Correction — became the direct reference for designing Attendance Correction: employees who know the right value, HR as gatekeeper, everything recorded in an audit trail that can't be edited.
 
 ---
 
-## 5. Ideasi & Eksplorasi Desain
+## 5. Ideation & Design Exploration
 
-### Dieksplorasi — Form check-in satu layar penuh (ditinggalkan)
+### Explored — Single full-screen check-in form (abandoned)
 
-Menampilkan pilihan outlet, status GPS, tombol check-in, dan check-out sekaligus di satu layar dengan tombol yang aktif/nonaktif tergantung kondisi. Secara teknis mungkin, tapi karyawan (terutama persona sopir 50+) harus membaca ulang seluruh layar setiap kali untuk tahu tombol mana yang berlaku hari ini.
+Shows outlet selection, GPS status, check-in button, and check-out button all at once on a single screen, with buttons enabled/disabled depending on conditions. Technically possible, but employees (especially the 50+ driver persona) have to re-read the whole screen every time to know which button applies today.
 
-### Dipilih — Layar single-action segment-aware
+### Chosen — Single-action, segment-aware screen
 
-Aplikasi memanggil status hari ini lebih dulu, lalu menampilkan tepat satu tombol aksi yang relevan: Check In saja, Check Out saja, atau "Selesai hari ini" tanpa tombol sama sekali.
+The app fetches today's status first, then shows exactly one relevant action button: Check In only, Check Out only, or "Selesai hari ini" ("Done for today") with no button at all.
 
-### Alur dua fase — memisahkan yang murah dari yang mahal
+### Two-phase flow — separating the cheap from the expensive
 
 ```mermaid
 flowchart LR
-    A["initiate — validasi GPS/PIN/shift"] -->|"&lt;400ms"| B["buka kamera"]
-    B --> C["confirm — unggah selfie"]
-    C -->|"&lt;1,5 detik"| D(("selesai"))
+    A["initiate — validate GPS/PIN/shift"] -->|"&lt;400ms"| B["open camera"]
+    B --> C["confirm — upload selfie"]
+    C -->|"&lt;1.5 s"| D(("done"))
 ```
 
-Kamera hanya terbuka setelah semua validasi murah lolos — karyawan tidak pernah mengambil selfie sia-sia karena ternyata PIN salah atau GPS belum masuk radius.
+The camera opens only after all the cheap validations pass — employees never take a wasted selfie because the PIN turned out to be wrong or the GPS wasn't yet within the radius.
 
 ---
 
-## 6. Solusi Desain Kunci
+## 6. Key Design Solutions
 
-Empat keputusan yang paling menentukan pengalaman presensi — masing-masing menjawab kebutuhan spesifik yang muncul dari discovery dan arsitektur sistem, bukan best practice generik.
+Four decisions that most shaped the attendance experience — each answering a specific need that emerged from discovery and the system architecture, not generic best practice.
 
-### Design Decision 01 — Layar Single-Action Segment-Aware
+### Design Decision 01 — Single-Action, Segment-Aware Screen
 
-- **Challenge:** Form check-in satu layar penuh dengan banyak tombol aktif/nonaktif memaksa karyawan membaca ulang seluruh layar setiap kali untuk tahu tombol mana yang berlaku hari ini.
-- **Keputusan:** Aplikasi memanggil status hari ini lebih dulu, lalu menampilkan tepat satu tombol aksi yang relevan — Check In saja, Check Out saja, atau "Selesai hari ini" tanpa tombol sama sekali (maksimal 2 sesi/hari untuk shift terpisah).
-- **Design Rationale:** Disebut eksplisit dalam spesifikasi sebagai satu-satunya keputusan yang paling ramah untuk pengguna awam — dan paling penting untuk dipertahankan di setiap iterasi berikutnya.
+- **Challenge:** A single full-screen check-in form with many enabled/disabled buttons forces employees to re-read the whole screen every time to know which button applies today.
+- **Decision:** The app fetches today's status first, then shows exactly one relevant action button — Check In only, Check Out only, or "Done for today" with no button at all (maximum 2 sessions/day for split shifts).
+- **Design Rationale:** Called out explicitly in the spec as the single most beginner-friendly decision — and the most important to preserve in every subsequent iteration.
 
-### Design Decision 02 — Status yang Selalu Menjelaskan, Tidak Pernah Diam
+### Design Decision 02 — Status That Always Explains, Never Stays Silent
 
-- **Challenge:** Tombol yang nonaktif tanpa penjelasan membuat karyawan bingung kenapa mereka tidak bisa check-in — terutama saat gagal validasi GPS atau PIN.
-- **Keputusan:** Setiap tombol nonaktif disertai alasan hidup dan spesifik: "Kurang ~14 m lagi — tombol nyala otomatis", layar berilustrasi + langkah ke Pengaturan saat lokasi ditolak permanen, dan pesan "Akun kamu sedang terkunci. Hubungi admin atau HR untuk bantuan" dengan nama kontak asli — bukan pesan generik.
-- **Design Rationale:** Status yang menjelaskan mengubah error dari jalan buntu menjadi langkah berikutnya yang jelas.
+- **Challenge:** A disabled button with no explanation leaves employees confused about why they can't check in — especially when GPS or PIN validation fails.
+- **Decision:** Every disabled button comes with a live, specific reason: "~14 m to go — the button turns on automatically", an illustrated screen with steps to Settings when location is permanently denied, and the message "Your account is currently locked. Contact your admin or HR for help" with a real contact name — not a generic message.
+- **Design Rationale:** A status that explains turns an error from a dead end into a clear next step.
 
-### Design Decision 03 — Penandaan Anomali yang Sadar Peran, Bukan Blokir Rata
+### Design Decision 03 — Role-Aware Anomaly Flagging, Not Blanket Blocking
 
-- **Challenge:** Aturan "tandai semua check-out di luar lokasi" yang datar akan menghukum staf lapangan karena menjalankan pekerjaan mereka sendiri.
-- **Keputusan:** Empat alasan penandaan dengan urutan prioritas — `mock_location` (tertinggi) → `remote_checkout` → `field_checkout` (prioritas rendah) → `time_gap`. Staf reguler yang check-out di luar lokasi wajib mengisi catatan; staf lapangan (`IS_FIELD_STAFF`) mendapat catatan opsional dan prioritas rendah.
-- **Design Rationale:** Supaya check-out rutin staf lapangan tidak menenggelamkan anomali yang sungguhan perlu ditinjau HR.
+- **Challenge:** A flat rule of "flag every check-out outside the location" would punish field staff for simply doing their jobs.
+- **Decision:** Four flag reasons in priority order — `mock_location` (highest) → `remote_checkout` → `field_checkout` (low priority) → `time_gap`. Regular staff who check out outside the location must fill in a note; field staff (`IS_FIELD_STAFF`) get an optional note and low priority.
+- **Design Rationale:** So that field staff's routine check-outs don't drown out the anomalies that genuinely need HR review.
 
-### Design Decision 04 — Perbaikan Presensi — Pola dari Bahan Baku, Dipakai Lintas Sistem
+### Design Decision 04 — Attendance Correction — A Pattern from Raw Materials, Reused Across Systems
 
-- **Challenge:** Waktu check-in yang salah sebelumnya hanya bisa diperbaiki lewat edit database langsung — tidak terlacak, tidak bisa dibalik, dan berisiko untuk data penggajian.
-- **Keputusan:** Karyawan mengajukan koreksi (waktu salah, sesi yatim, ganti selfie) dari aplikasi PA; status "Sedang diperbaiki" tampil di riwayat mereka; HR memutuskan Approve atau Reject dari HRIS dengan alasan wajib untuk penolakan. Tidak ada batas jumlah pengajuan — jejak audit yang jadi jaminannya, bukan pembatasan akses.
-- **Design Rationale:** Mewarisi langsung filosofi Perbaikan Transaksi dari modul Bahan Baku: karyawan yang tahu nilai benar, admin sebagai penjaga gerbang.
+- **Challenge:** A wrong check-in time could previously only be fixed through direct database edits — untracked, irreversible, and risky for payroll data.
+- **Decision:** Employees submit a correction (wrong time, orphaned session, selfie replacement) from the PA app; a "Being corrected" status appears in their history; HR decides Approve or Reject from HRIS, with a mandatory reason for rejections. There is no cap on the number of requests — the audit trail is the safeguard, not access restriction.
+- **Design Rationale:** Directly inherits the Transaction Correction philosophy from the Raw Materials module: employees who know the right value, admin as gatekeeper.
 
 ---
 
-## 7. Validasi & Iterasi
+## 7. Validation & Iteration
 
-Tiga keputusan penting berubah setelah ditinjau ulang — masing-masing menyentuh keadilan, keakuratan data, atau kejujuran pelaporan dampak.
+Three important decisions changed after review — each touching on fairness, data accuracy, or honesty in impact reporting.
 
-| Temuan | Risiko | Tindakan / iterasi |
+| Finding | Risk | Action / iteration |
 |---|---|---|
-| Blokir GPS palsu di sisi klien | Memblokir di HP hanya menyembunyikan pelaku dari audit — HR tidak pernah tahu siapa yang mencoba | Blokir dihapus; status dikirim apa adanya ke server sebagai `FLAG_REASON`: `mock_location` prioritas tertinggi |
-| Klasifikasi jenis cuti untuk overlay jadwal | Keterlambatan/Catatan Khusus/Alpha yang ikut ter-overlay akan menandai hari kerja sebagai absen — kesalahan yang berdampak ke penggajian | Filter eksplisit: hanya cuti disetujui, penuh-hari, dan diketahui di muka yang boleh meng-overlay grid |
-| Klaim penghematan biaya lisensi | Angka potensi sempat dilaporkan sebelum check-out & konfigurasi produksi selesai — berisiko dianggap komitmen final | Disepakati selalu disebut sebagai "potensi", bukan proyeksi, sampai seluruh gerbang produksi ditutup |
+| Client-side fake-GPS blocking | Blocking on the phone only hides offenders from audit — HR never learns who tried | Block removed; status sent to the server as-is as `FLAG_REASON`: `mock_location`, highest priority |
+| Leave-type classification for the schedule overlay | Late Arrival/Special Note/Alpha (unexcused absence) types that get overlaid would mark working days as absent — a mistake that affects payroll | Explicit filter: only approved, full-day, advance-notice leave may overlay the grid |
+| License cost savings claim | The potential figure was reported before check-out & production configuration were finished — at risk of being taken as a final commitment | Agreed to always call it "potential", not a projection, until all production gates are closed |
 
-Untuk aksesibilitas, definisi selesai berlaku di semua layar: skala font OS dihormati, target sentuh ≥48dp, kontras WCAG AA, dan warna tidak pernah jadi satu-satunya sinyal status.
-
----
-
-## 8. UI Final & Design System
-
-Tiga sistem, tiga permukaan — didesain hi-fi di Figma dengan penamaan frame yang konsisten dengan ID spesifikasi (mis. `HRIS-02 Detail Presensi v1.0`) agar developer bisa langsung memetakan layar ke endpoint API-nya. Berikut lima layar HRIS yang sudah live — sisi manajemen yang dibangun di proyek ini untuk mengelola data dari Presensi Online (Proyek 02):
-
-### Galeri Layar HRIS
-
-**HRIS-01 · Daftar Presensi — Semua Absensi**
-![HRIS-01 · Daftar Presensi — Semua Absensi — HRIS Chocoa Online Attendance](<../assets/Daftar Presensi.png>)
-Filter per outlet/tanggal/nama; baris bertemuan sistem ditandai (GPS Dipalsukan, GPS Jauh dari Outlet, Jeda Presensi Lama)
-
-**HRIS-01 · Tab "Perlu Diperiksa"**
-![HRIS-01 · Tab "Perlu Diperiksa" — HRIS Chocoa Online Attendance](<../assets/Daftar Presensi-1.png>)
-Hanya menampilkan rekam yang punya temuan sistem — antrean tinjauan HR
-
-**HRIS-02 · Detail Presensi**
-![HRIS-02 · Detail Presensi — HRIS Chocoa Online Attendance](<../assets/Detail Presensi.png>)
-Bukti selfie, jarak & akurasi GPS, rincian per sesi, tindakan Batalkan Absensi / Konfirmasi Data Diperiksa
-
-**HRIS-03/04 · Tinjau Pengajuan Perbaikan**
-![HRIS-03/04 · Tinjau Pengajuan Perbaikan — HRIS Chocoa Online Attendance](<../assets/Antrean Perbaikan - Tinjau Perbaikan.png>)
-Perbandingan data tercatat vs. diminta karyawan, alasan tertulis, Setujui/Tolak
-
-**HRIS-06/07 · Pengaturan Outlet**
-![HRIS-06/07 · Pengaturan Outlet — HRIS Chocoa Online Attendance](<../assets/Pengaturan Outlet.png>)
-Titik koordinat & radius jangkauan absen per outlet — dipakai PA untuk validasi GPS real-time
-
-### Cakupan layar penuh di ketiga sistem
-
-Tabel di bawah melengkapi cakupan layar penuh di ketiga sistem — termasuk Personal Account (Proyek 02) dan Outlet System yang masih berjalan di Part C:
-
-**Personal Account — Presensi Online (Proyek 02)**
-
-| Layar | Fungsi |
-|---|---|
-| Gerbang sesi + onboarding | Menentukan satu aksi yang tampil; walkthrough 3–4 layar bisa dilewati |
-| Pilih outlet & proksimitas | Diurutkan jarak terdekat; status strip jarak hidup real-time |
-| PIN + selfie | Toggle tampilkan/sembunyikan PIN; panduan bingkai wajah + deteksi buram |
-| Check-out jarak jauh | Khusus check-out di luar radius; catatan wajib/opsional sesuai peran |
-| Rekap & riwayat | Durasi kerja harian & bulanan, label "Sedang diperbaiki" |
-
-**HRIS (dashboard web)**
-
-| Layar | Fungsi |
-|---|---|
-| HRIS-01 | Daftar presensi + tab "Ditandai", `mock_location` diurutkan pertama |
-| HRIS-02 | Detail presensi — selfie, GPS, jarak, riwayat perubahan |
-| HRIS-03 / 04 | Antrean & keputusan Perbaikan Presensi |
-| HRIS-06 / 07 | Pengaturan koordinat outlet & status staf lapangan |
-| HRIS-08 | Jam shift per outlet, dengan hint "+1 hari" untuk shift lewat tengah malam |
-
-**Outlet System (perencana shift)**
-
-| Layar | Fungsi |
-|---|---|
-| Grid jadwal shift | Matriks staf × hari, dropdown kode P/S/C/Skt/I/L per sel |
-| Overlay cuti | Sel yang tertutup cuti terkunci otomatis + hint "dari cuti" |
-| Papan Pengganti | Shift kosong karena cuti dikelompokkan >7 hari jadi satu baris ringkas |
+For accessibility, the definition of done applies across all screens: OS font scaling is respected, touch targets are ≥48dp, contrast meets WCAG AA, and color is never the only status signal.
 
 ---
 
-## 9. Dampak & Status Implementasi
+## 8. Final UI & Design System
 
-Status per 23 Agustus 2026 — bertahap: Part A sudah nyata dipakai karyawan, Part B & C masih dalam sprint berjalan.
+Three systems, three surfaces — designed hi-fi in Figma with frame names consistent with the spec IDs (e.g. `HRIS-02 Attendance Detail v1.0`) so developers can map screens directly to their API endpoints. Here are the five HRIS screens that are already live — the management side built in this project to manage data from Online Attendance (Project 02):
+
+### HRIS Screen Gallery
+
+**HRIS-01 · Attendance List ("Daftar Presensi") — All Records**
+![HRIS-01 · Attendance List ("Daftar Presensi") — All Records — HRIS Chocoa Online Attendance](<../assets/Daftar Presensi.png>)
+Filter by outlet/date/name; rows with system findings are flagged ("GPS Dipalsukan" = Spoofed GPS, "GPS Jauh dari Outlet" = GPS Far from Outlet, "Jeda Presensi Lama" = Long Attendance Gap)
+
+**HRIS-01 · "Perlu Diperiksa" (Needs Review) Tab**
+![HRIS-01 · "Perlu Diperiksa" (Needs Review) Tab — HRIS Chocoa Online Attendance](<../assets/Daftar Presensi-1.png>)
+Shows only records that have system findings — the HR review queue
+
+**HRIS-02 · Attendance Detail ("Detail Presensi")**
+![HRIS-02 · Attendance Detail ("Detail Presensi") — HRIS Chocoa Online Attendance](<../assets/Detail Presensi.png>)
+Selfie evidence, GPS distance & accuracy, per-session breakdown, actions "Batalkan Absensi" (Cancel Attendance) / "Konfirmasi Data Diperiksa" (Confirm Data Reviewed)
+
+**HRIS-03/04 · Review Correction Request ("Tinjau Pengajuan Perbaikan")**
+![HRIS-03/04 · Review Correction Request ("Tinjau Pengajuan Perbaikan") — HRIS Chocoa Online Attendance](<../assets/Antrean Perbaikan - Tinjau Perbaikan.png>)
+Comparison of recorded data vs. what the employee requested, written reason, "Setujui"/"Tolak" (Approve/Reject)
+
+**HRIS-06/07 · Outlet Settings ("Pengaturan Outlet")**
+![HRIS-06/07 · Outlet Settings ("Pengaturan Outlet") — HRIS Chocoa Online Attendance](<../assets/Pengaturan Outlet.png>)
+Coordinate point & attendance radius per outlet — used by PA for real-time GPS validation
+
+### Full screen coverage across all three systems
+
+The tables below complete the full screen coverage across all three systems — including Personal Account (Project 02) and the Outlet System, which is still in progress in Part C:
+
+**Personal Account — Online Attendance (Project 02)**
+
+| Screen | Function |
+|---|---|
+| Session gate + onboarding | Determines the single action shown; skippable 3–4 screen walkthrough |
+| Outlet selection & proximity | Sorted by nearest distance; live real-time distance status strip |
+| PIN + selfie | Show/hide PIN toggle; face-framing guide + blur detection |
+| Remote check-out | Only for check-out outside the radius; note mandatory/optional depending on role |
+| Summary & history | Daily & monthly work duration, "Being corrected" label |
+
+**HRIS (web dashboard)**
+
+| Screen | Function |
+|---|---|
+| HRIS-01 | Attendance list + "Flagged" tab, `mock_location` sorted first |
+| HRIS-02 | Attendance detail — selfie, GPS, distance, change history |
+| HRIS-03 / 04 | Attendance Correction queue & decisions |
+| HRIS-06 / 07 | Outlet coordinate settings & field-staff status |
+| HRIS-08 | Shift hours per outlet, with a "+1 day" hint for shifts crossing midnight |
+
+**Outlet System (shift planner)**
+
+| Screen | Function |
+|---|---|
+| Shift schedule grid | Staff × day matrix, P/S/C/Skt/I/L code dropdown per cell |
+| Leave overlay | Cells covered by leave lock automatically + "from leave" hint |
+| Replacement Board | Shifts left empty by leave are grouped into one compact row when >7 days |
+
+---
+
+## 9. Impact & Implementation Status
+
+Status as of August 23, 2026 — phased: Part A is already in real use by employees, while Parts B & C are still in running sprints.
 
 ### Status per Track (153 SP total)
 
-| Track | Progres | Catatan |
+| Track | Progress | Notes |
 |---|---:|---|
-| Part A — PA (Proyek 02) | 100% | 77 SP · live |
+| Part A — PA (Project 02) | 100% | 77 SP · live |
 | Part B — HRIS | 36% | 50 SP · sprint 1/3 |
 | Part C — Outlet | 50% | 26 SP · sprint 1/2 |
 
-**Target selesai penuh:** 22 Sep 2026 (Part B)
+**Target full completion:** 22 Sep 2026 (Part B)
 
-Karyawan di 56+ outlet kini check-in/out lewat GPS + selfie dari HP masing-masing, termasuk staf yang sebelumnya tidak bisa presensi sama sekali. Alur segment-aware, penandaan anomali 4-alasan, dan retensi selfie 24 bulan berjalan di produksi. Target keberhasilan Part B yang ditetapkan sebelum build: rekam `mock_location` ditinjau dalam 1 hari kerja, dan koreksi presensi membutuhkan nol edit database langsung.
+Employees at 56+ outlets now check in/out via GPS + selfie from their own phones, including staff who previously couldn't record attendance at all. The segment-aware flow, 4-reason anomaly flagging, and 24-month selfie retention are running in production. Part B's success targets, set before the build: `mock_location` records reviewed within 1 business day, and attendance corrections requiring zero direct database edits.
 
-> **Potensi dampak biaya (dilaporkan sebagai potensi, bukan proyeksi)**
+> **Potential cost impact (reported as potential, not as a projection)**
 >
-> Bila sistem ini sepenuhnya menggantikan mesin fingerprint BioFinger, estimasi penghematan biaya lisensi mencapai **±Rp16.500.000/tahun** untuk seluruh unit — angka yang sengaja disebut sebagai potensi hingga seluruh gerbang produksi (Part B & C) selesai, bukan komitmen yang sudah dibukukan.
+> If this system fully replaces the BioFinger fingerprint machines, estimated license cost savings reach **±Rp16,500,000/year** across all units — a figure deliberately called potential until all production gates (Parts B & C) are complete, not a commitment that has been booked.
 
 ---
 
-## 10. Refleksi
+## 10. Reflection
 
-**Pola desain yang sudah terbukti layak dipakai ulang lintas produk.** Perbaikan Presensi tidak dirancang dari nol — ia mewarisi langsung filosofi Perbaikan Transaksi dari Bahan Baku: pengguna yang tahu nilai benar, admin sebagai penjaga gerbang. Konsistensi mental model ini mempercepat desain sekaligus membuatnya lebih mudah dipelajari staf yang memakai kedua sistem.
+**A design pattern proven worth reusing across products.** Attendance Correction wasn't designed from scratch — it directly inherits the Transaction Correction philosophy from Raw Materials: users who know the right value, admin as gatekeeper. The consistency of this mental model speeds up design while also making it easier to learn for staff who use both systems.
 
-**Keadilan harus dirancang, bukan diasumsikan.** Aturan "tandai semua check-out di luar lokasi" yang datar akan menghukum staf lapangan karena menjalankan pekerjaan mereka. Penandaan bertingkat berdasarkan peran membuat sistem kepercayaan tetap jujur tanpa jadi punitif ke kelompok yang salah.
+**Fairness must be designed, not assumed.** A flat rule of "flag every check-out outside the location" would punish field staff for doing their jobs. Tiered flagging based on role keeps the trust system honest without becoming punitive toward the wrong group.
 
-**Menyembunyikan pelaku lebih buruk daripada menandainya.** Memblokir GPS palsu di sisi klien terasa seperti fitur keamanan, tapi sebenarnya menyembunyikan pelaku dari audit. Mengirim sinyalnya apa adanya ke server dan menandainya adalah pelajaran desain: visibilitas mengalahkan pencegahan ketika pencegahan hanya menyembunyikan sinyal.
+**Hiding offenders is worse than flagging them.** Blocking fake GPS on the client side feels like a security feature, but it actually hides offenders from audit. Sending the signal to the server as-is and flagging it is the design lesson: visibility beats prevention when prevention only hides the signal.
 
-**Sebut "potensi", bukan "proyeksi", sampai gerbangnya benar-benar tertutup.** Klaim penghematan Rp16,5 juta/tahun sempat beredar sebelum check-out dan konfigurasi produksi selesai. Sejak itu, tim sepakat memisahkan tegas mana yang sudah live dan mana yang masih asumsi — kedisiplinan yang saya bawa juga ke pelaporan status di case study ini.
+**Say "potential", not "projection", until the gate is truly closed.** The claim of Rp16.5 million/year in savings circulated before check-out and production configuration were finished. Since then, the team has agreed to clearly separate what is live from what is still an assumption — a discipline I carry into the status reporting in this case study as well.

@@ -13,10 +13,10 @@ import pengaturanOutlet from "@/assets/Pengaturan Outlet.png";
 const PersonaGrid = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
     {[
-      { who: "Team Flying", body: "Berpindah outlet setiap minggu — tidak terdaftar tetap di mesin manapun." },
-      { who: "Area Manager", body: "Mengunjungi banyak outlet dalam satu hari; presensi berbasis satu mesin tidak masuk akal." },
-      { who: "Auditor", body: "Kunjungan mendadak ke outlet manapun — jadwal tidak bisa diprediksi mesin." },
-      { who: "Tim Lapangan IT/GS", body: "Bertugas di lokasi yang bahkan bukan outlet (gudang, kantor cadangan)." },
+      { who: "Team Flying", body: "Rotates between outlets every week — not permanently registered on any machine." },
+      { who: "Area Manager", body: "Visits multiple outlets in a single day; single-machine attendance makes no sense." },
+      { who: "Auditor", body: "Surprise visits to any outlet — the schedule can't be predicted by a machine." },
+      { who: "IT/GS Field Team", body: "Works at locations that aren't even outlets (warehouses, backup offices)." },
     ].map((p) => (
       <div key={p.who} className="bg-card rounded-xl p-4 border border-border">
         <p className="font-display font-semibold text-xs tracking-widest uppercase text-accent mb-1.5">{p.who}</p>
@@ -32,18 +32,18 @@ const ScaleTable = () => (
       <table className="w-full text-left">
         <thead>
           <tr className="border-b border-border bg-card">
-            {["Metrik", "Nilai"].map((h) => (
+            {["Metric", "Value"].map((h) => (
               <th key={h} className="px-4 py-2.5 font-display font-semibold text-xs text-foreground whitespace-nowrap">{h}</th>
             ))}
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
           {[
-            { m: "Outlet aktif", v: "56+" },
-            { m: "Karyawan nasional", v: "1.000+" },
-            { m: "Event check-in/out per hari", v: "≈ 4.000" },
-            { m: "Baris presensi per tahun", v: "≈ 1,5 juta" },
-            { m: "Volume selfie per tahun", v: "≈ 85 GB" },
+            { m: "Active outlets", v: "56+" },
+            { m: "Employees nationwide", v: "1,000+" },
+            { m: "Check-in/out events per day", v: "≈ 4,000" },
+            { m: "Attendance rows per year", v: "≈ 1.5 million" },
+            { m: "Selfie volume per year", v: "≈ 85 GB" },
           ].map((row) => (
             <tr key={row.m} className="hover:bg-card/60 transition-colors">
               <td className="px-4 py-3 text-foreground">{row.m}</td>
@@ -59,15 +59,15 @@ const ScaleTable = () => (
 const DataFlowDiagram = () => (
   <div className="rounded-xl border border-border bg-card p-5 space-y-4">
     <p className="font-display font-semibold text-xs tracking-widest uppercase text-muted-foreground">
-      Alur data: PA Mobile → database bersama → HRIS
+      Data flow: PA Mobile → shared database → HRIS
     </p>
     <div className="flex flex-col gap-2">
       {[
-        { label: "PA Mobile", note: "Karyawan check-in/out GPS" },
-        { label: "POST /api/v2/presensi/confirm", note: "Endpoint konfirmasi presensi" },
-        { label: "hrd_presensi_online", note: "Tabel bersama — jantung integrasi PA ↔ HRIS" },
-        { label: "GET /api/v3/presensi", note: "HRIS membaca baris yang sama" },
-        { label: "HRIS", note: "HR meninjau, koreksi, approve cuti" },
+        { label: "PA Mobile", note: "Employee GPS check-in/out" },
+        { label: "POST /api/v2/presensi/confirm", note: "Attendance confirmation endpoint" },
+        { label: "hrd_presensi_online", note: "Shared table — the heart of the PA ↔ HRIS integration" },
+        { label: "GET /api/v3/presensi", note: "HRIS reads the same rows" },
+        { label: "HRIS", note: "HR reviews, corrects, approves leave" },
       ].map((item, i, arr) => (
         <div key={item.label} className="flex items-start gap-3">
           <div className="flex flex-col items-center shrink-0">
@@ -90,26 +90,26 @@ const TableOwnershipTable = () => (
   <div className="rounded-xl border border-border overflow-hidden text-sm">
     <div className="bg-secondary px-4 py-2.5">
       <span className="font-display font-semibold text-foreground text-xs tracking-widest uppercase">
-        Peta tabel & kepemilikan lintas sistem
+        Table map & cross-system ownership
       </span>
     </div>
     <div className="overflow-x-auto">
       <table className="w-full text-left">
         <thead>
           <tr className="border-b border-border bg-card">
-            {["Tabel", "Ditulis oleh", "Dibaca oleh", "Tujuan"].map((h) => (
+            {["Table", "Written by", "Read by", "Purpose"].map((h) => (
               <th key={h} className="px-4 py-2.5 font-display font-semibold text-xs text-foreground whitespace-nowrap">{h}</th>
             ))}
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
           {[
-            { t: "hrd_presensi_online", w: "PA (insert)", r: "PA, HRIS (koreksi/void)", p: "Rekam presensi final" },
-            { t: "hrd_presensi_perbaikan", w: "PA (ajukan)", r: "HRIS (putuskan)", p: "Permintaan koreksi karyawan → keputusan HR" },
-            { t: "hrd_cuti", w: "HRIS (approve)", r: "Outlet System (overlay)", p: "Cuti disetujui otomatis mengunci sel jadwal" },
-            { t: "hrd_jadwal_shift", w: "Outlet System", r: "HRIS, PA (akan datang)", p: "Rencana shift bulanan per staf" },
-            { t: "sy_outlet", w: "HRIS (Pengaturan Outlet)", r: "PA (validasi GPS), semua", p: "HR set geofence; PA pakai real-time" },
-            { t: "hrd_presensi_auth", w: "PA (TOFU device) / HRIS", r: "PA, HRIS", p: "Binding perangkat + status staf lapangan" },
+            { t: "hrd_presensi_online", w: "PA (insert)", r: "PA, HRIS (correction/void)", p: "Final attendance record" },
+            { t: "hrd_presensi_perbaikan", w: "PA (submit)", r: "HRIS (decide)", p: "Employee correction request → HR decision" },
+            { t: "hrd_cuti", w: "HRIS (approve)", r: "Outlet System (overlay)", p: "Approved leave automatically locks schedule cells" },
+            { t: "hrd_jadwal_shift", w: "Outlet System", r: "HRIS, PA (upcoming)", p: "Monthly shift plan per staff member" },
+            { t: "sy_outlet", w: "HRIS (Outlet Settings)", r: "PA (GPS validation), all", p: "HR sets the geofence; PA uses it in real time" },
+            { t: "hrd_presensi_auth", w: "PA (device TOFU) / HRIS", r: "PA, HRIS", p: "Device binding + field-staff status" },
           ].map((row) => (
             <tr key={row.t} className="hover:bg-card/60 transition-colors align-top">
               <td className="px-4 py-3 font-mono text-xs text-foreground whitespace-nowrap">{row.t}</td>
@@ -130,16 +130,16 @@ const PersonaWalkthroughTable = () => (
       <table className="w-full text-left">
         <thead>
           <tr className="border-b border-border bg-card">
-            {["Persona", "Yang diuji", "Temuan yang mengubah desain"].map((h) => (
+            {["Persona", "What was tested", "Findings that changed the design"].map((h) => (
               <th key={h} className="px-4 py-2.5 font-display font-semibold text-xs text-foreground whitespace-nowrap">{h}</th>
             ))}
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
           {[
-            { p: "Staf melek teknologi", u: "Kecepatan alur, jumlah tap", f: "Layar segment-aware — satu tombol, bukan menu" },
-            { p: "Karyawan baru", u: "Onboarding, istilah", f: "Walkthrough 3–4 layar yang bisa dilewati + tombol \"?\" permanen" },
-            { p: "Sopir 50+ tahun", u: "Ukuran target sentuh, kontras, kepanikan saat error", f: "Target ≥48dp, kontras WCAG AA, status strip yang selalu menjelaskan" },
+            { p: "Tech-savvy staff", u: "Flow speed, tap count", f: "Segment-aware screen — one button, not a menu" },
+            { p: "New employee", u: "Onboarding, terminology", f: "Skippable 3–4 screen walkthrough + permanent \"?\" button" },
+            { p: "Driver aged 50+", u: "Touch target size, contrast, panic when errors occur", f: "Targets ≥48dp, WCAG AA contrast, a status strip that always explains" },
           ].map((row) => (
             <tr key={row.p} className="hover:bg-card/60 transition-colors align-top">
               <td className="px-4 py-3 font-display font-medium text-foreground whitespace-nowrap">{row.p}</td>
@@ -156,19 +156,19 @@ const PersonaWalkthroughTable = () => (
 const TwoPhaseFlow = () => (
   <div className="rounded-xl border border-border bg-card p-5 space-y-3">
     <p className="font-display font-semibold text-xs tracking-widest uppercase text-muted-foreground">
-      Alur dua fase — memisahkan yang murah dari yang mahal
+      Two-phase flow — separating the cheap from the expensive
     </p>
     <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-      <span className="px-3 py-1.5 rounded border border-border bg-secondary text-foreground">initiate — validasi GPS/PIN/shift</span>
+      <span className="px-3 py-1.5 rounded border border-border bg-secondary text-foreground">initiate — validate GPS/PIN/shift</span>
       <span className="text-muted-foreground">→ &lt;400ms →</span>
-      <span className="px-3 py-1.5 rounded border border-accent/30 bg-accent/10 text-accent">buka kamera</span>
+      <span className="px-3 py-1.5 rounded border border-accent/30 bg-accent/10 text-accent">open camera</span>
       <span className="text-muted-foreground">→</span>
-      <span className="px-3 py-1.5 rounded border border-border bg-secondary text-foreground">confirm — unggah selfie</span>
-      <span className="text-muted-foreground">→ &lt;1,5 detik</span>
+      <span className="px-3 py-1.5 rounded border border-border bg-secondary text-foreground">confirm — upload selfie</span>
+      <span className="text-muted-foreground">→ &lt;1.5 s</span>
     </div>
     <p className="text-sm text-muted-foreground">
-      Kamera hanya terbuka setelah semua validasi murah lolos — karyawan tidak pernah mengambil selfie sia-sia
-      karena ternyata PIN salah atau GPS belum masuk radius.
+      The camera opens only after all the cheap validations pass — employees never take a wasted selfie
+      because the PIN turned out to be wrong or the GPS wasn't yet within the radius.
     </p>
   </div>
 );
@@ -177,28 +177,28 @@ const DesignSolutionCards = () => (
   <div className="space-y-5">
     {[
       {
-        area: "Layar Single-Action Segment-Aware",
-        challenge: "Form check-in satu layar penuh dengan banyak tombol aktif/nonaktif memaksa karyawan membaca ulang seluruh layar setiap kali untuk tahu tombol mana yang berlaku hari ini.",
-        decision: "Aplikasi memanggil status hari ini lebih dulu, lalu menampilkan tepat satu tombol aksi yang relevan — Check In saja, Check Out saja, atau \"Selesai hari ini\" tanpa tombol sama sekali (maksimal 2 sesi/hari untuk shift terpisah).",
-        rationale: "Disebut eksplisit dalam spesifikasi sebagai satu-satunya keputusan yang paling ramah untuk pengguna awam — dan paling penting untuk dipertahankan di setiap iterasi berikutnya.",
+        area: "Single-Action, Segment-Aware Screen",
+        challenge: "A single full-screen check-in form with many enabled/disabled buttons forces employees to re-read the whole screen every time to know which button applies today.",
+        decision: "The app fetches today's status first, then shows exactly one relevant action button — Check In only, Check Out only, or \"Done for today\" with no button at all (maximum 2 sessions/day for split shifts).",
+        rationale: "Called out explicitly in the spec as the single most beginner-friendly decision — and the most important to preserve in every subsequent iteration.",
       },
       {
-        area: "Status yang Selalu Menjelaskan, Tidak Pernah Diam",
-        challenge: "Tombol yang nonaktif tanpa penjelasan membuat karyawan bingung kenapa mereka tidak bisa check-in — terutama saat gagal validasi GPS atau PIN.",
-        decision: "Setiap tombol nonaktif disertai alasan hidup dan spesifik: \"Kurang ~14 m lagi — tombol nyala otomatis\", layar berilustrasi + langkah ke Pengaturan saat lokasi ditolak permanen, dan pesan \"Akun kamu sedang terkunci. Hubungi admin atau HR untuk bantuan\" dengan nama kontak asli — bukan pesan generik.",
-        rationale: "Status yang menjelaskan mengubah error dari jalan buntu menjadi langkah berikutnya yang jelas.",
+        area: "Status That Always Explains, Never Stays Silent",
+        challenge: "A disabled button with no explanation leaves employees confused about why they can't check in — especially when GPS or PIN validation fails.",
+        decision: "Every disabled button comes with a live, specific reason: \"~14 m to go — the button turns on automatically\", an illustrated screen with steps to Settings when location is permanently denied, and the message \"Your account is currently locked. Contact your admin or HR for help\" with a real contact name — not a generic message.",
+        rationale: "A status that explains turns an error from a dead end into a clear next step.",
       },
       {
-        area: "Penandaan Anomali yang Sadar Peran, Bukan Blokir Rata",
-        challenge: "Aturan \"tandai semua check-out di luar lokasi\" yang datar akan menghukum staf lapangan karena menjalankan pekerjaan mereka sendiri.",
-        decision: "Empat alasan penandaan dengan urutan prioritas — mock_location (tertinggi) → remote_checkout → field_checkout (prioritas rendah) → time_gap. Staf reguler yang check-out di luar lokasi wajib mengisi catatan; staf lapangan (IS_FIELD_STAFF) mendapat catatan opsional dan prioritas rendah.",
-        rationale: "Supaya check-out rutin staf lapangan tidak menenggelamkan anomali yang sungguhan perlu ditinjau HR.",
+        area: "Role-Aware Anomaly Flagging, Not Blanket Blocking",
+        challenge: "A flat rule of \"flag every check-out outside the location\" would punish field staff for simply doing their jobs.",
+        decision: "Four flag reasons in priority order — mock_location (highest) → remote_checkout → field_checkout (low priority) → time_gap. Regular staff who check out outside the location must fill in a note; field staff (IS_FIELD_STAFF) get an optional note and low priority.",
+        rationale: "So that field staff's routine check-outs don't drown out the anomalies that genuinely need HR review.",
       },
       {
-        area: "Perbaikan Presensi — Pola dari Bahan Baku, Dipakai Lintas Sistem",
-        challenge: "Waktu check-in yang salah sebelumnya hanya bisa diperbaiki lewat edit database langsung — tidak terlacak, tidak bisa dibalik, dan berisiko untuk data penggajian.",
-        decision: "Karyawan mengajukan koreksi (waktu salah, sesi yatim, ganti selfie) dari aplikasi PA; status \"Sedang diperbaiki\" tampil di riwayat mereka; HR memutuskan Approve atau Reject dari HRIS dengan alasan wajib untuk penolakan. Tidak ada batas jumlah pengajuan — jejak audit yang jadi jaminannya, bukan pembatasan akses.",
-        rationale: "Mewarisi langsung filosofi Perbaikan Transaksi dari modul Bahan Baku: karyawan yang tahu nilai benar, admin sebagai penjaga gerbang.",
+        area: "Attendance Correction — A Pattern from Raw Materials, Reused Across Systems",
+        challenge: "A wrong check-in time could previously only be fixed through direct database edits — untracked, irreversible, and risky for payroll data.",
+        decision: "Employees submit a correction (wrong time, orphaned session, selfie replacement) from the PA app; a \"Being corrected\" status appears in their history; HR decides Approve or Reject from HRIS, with a mandatory reason for rejections. There is no cap on the number of requests — the audit trail is the safeguard, not access restriction.",
+        rationale: "Directly inherits the Transaction Correction philosophy from the Raw Materials module: employees who know the right value, admin as gatekeeper.",
       },
     ].map((item, i) => (
       <div key={item.area} className="rounded-xl border border-border overflow-hidden">
@@ -214,7 +214,7 @@ const DesignSolutionCards = () => (
             <p className="text-sm text-secondary-foreground">{item.challenge}</p>
           </div>
           <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Keputusan</p>
+            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Decision</p>
             <p className="text-sm text-secondary-foreground">{item.decision}</p>
           </div>
           <div>
@@ -233,7 +233,7 @@ const ValidationTable = () => (
       <table className="w-full text-left">
         <thead>
           <tr className="border-b border-border bg-card">
-            {["Temuan", "Risiko", "Tindakan / iterasi"].map((h) => (
+            {["Finding", "Risk", "Action / iteration"].map((h) => (
               <th key={h} className="px-4 py-2.5 font-display font-semibold text-xs text-foreground whitespace-nowrap">{h}</th>
             ))}
           </tr>
@@ -241,19 +241,19 @@ const ValidationTable = () => (
         <tbody className="divide-y divide-border">
           {[
             {
-              f: "Blokir GPS palsu di sisi klien",
-              r: "Memblokir di HP hanya menyembunyikan pelaku dari audit — HR tidak pernah tahu siapa yang mencoba",
-              a: "Blokir dihapus; status dikirim apa adanya ke server sebagai FLAG_REASON: mock_location prioritas tertinggi",
+              f: "Client-side fake-GPS blocking",
+              r: "Blocking on the phone only hides offenders from audit — HR never learns who tried",
+              a: "Block removed; status sent to the server as-is as FLAG_REASON: mock_location, highest priority",
             },
             {
-              f: "Klasifikasi jenis cuti untuk overlay jadwal",
-              r: "Keterlambatan/Catatan Khusus/Alpha yang ikut ter-overlay akan menandai hari kerja sebagai absen — kesalahan yang berdampak ke penggajian",
-              a: "Filter eksplisit: hanya cuti disetujui, penuh-hari, dan diketahui di muka yang boleh meng-overlay grid",
+              f: "Leave-type classification for the schedule overlay",
+              r: "Late Arrival/Special Note/Alpha (unexcused absence) types that get overlaid would mark working days as absent — a mistake that affects payroll",
+              a: "Explicit filter: only approved, full-day, advance-notice leave may overlay the grid",
             },
             {
-              f: "Klaim penghematan biaya lisensi",
-              r: "Angka potensi sempat dilaporkan sebelum check-out & konfigurasi produksi selesai — berisiko dianggap komitmen final",
-              a: "Disepakati selalu disebut sebagai \"potensi\", bukan proyeksi, sampai seluruh gerbang produksi ditutup",
+              f: "License cost savings claim",
+              r: "The potential figure was reported before check-out & production configuration were finished — at risk of being taken as a final commitment",
+              a: "Agreed to always call it \"potential\", not a projection, until all production gates are closed",
             },
           ].map((row) => (
             <tr key={row.f} className="hover:bg-card/60 transition-colors align-top">
@@ -271,11 +271,11 @@ const ValidationTable = () => (
 const HrisScreensGallery = () => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
     {[
-      { src: daftarPresensiSemua, label: "HRIS-01 · Daftar Presensi — Semua Absensi", desc: "Filter per outlet/tanggal/nama; baris bertemuan sistem ditandai (GPS Dipalsukan, GPS Jauh dari Outlet, Jeda Presensi Lama)" },
-      { src: daftarPresensiPerluDiperiksa, label: "HRIS-01 · Tab \"Perlu Diperiksa\"", desc: "Hanya menampilkan rekam yang punya temuan sistem — antrean tinjauan HR" },
-      { src: detailPresensi, label: "HRIS-02 · Detail Presensi", desc: "Bukti selfie, jarak & akurasi GPS, rincian per sesi, tindakan Batalkan Absensi / Konfirmasi Data Diperiksa" },
-      { src: tinjauPerbaikan, label: "HRIS-03/04 · Tinjau Pengajuan Perbaikan", desc: "Perbandingan data tercatat vs. diminta karyawan, alasan tertulis, Setujui/Tolak" },
-      { src: pengaturanOutlet, label: "HRIS-06/07 · Pengaturan Outlet", desc: "Titik koordinat & radius jangkauan absen per outlet — dipakai PA untuk validasi GPS real-time" },
+      { src: daftarPresensiSemua, label: "HRIS-01 · Attendance List (\"Daftar Presensi\") — All Records", desc: "Filter by outlet/date/name; rows with system findings are flagged (\"GPS Dipalsukan\" = Spoofed GPS, \"GPS Jauh dari Outlet\" = GPS Far from Outlet, \"Jeda Presensi Lama\" = Long Attendance Gap)" },
+      { src: daftarPresensiPerluDiperiksa, label: "HRIS-01 · \"Perlu Diperiksa\" (Needs Review) Tab", desc: "Shows only records that have system findings — the HR review queue" },
+      { src: detailPresensi, label: "HRIS-02 · Attendance Detail (\"Detail Presensi\")", desc: "Selfie evidence, GPS distance & accuracy, per-session breakdown, actions \"Batalkan Absensi\" (Cancel Attendance) / \"Konfirmasi Data Diperiksa\" (Confirm Data Reviewed)" },
+      { src: tinjauPerbaikan, label: "HRIS-03/04 · Review Correction Request (\"Tinjau Pengajuan Perbaikan\")", desc: "Comparison of recorded data vs. what the employee requested, written reason, \"Setujui\"/\"Tolak\" (Approve/Reject)" },
+      { src: pengaturanOutlet, label: "HRIS-06/07 · Outlet Settings (\"Pengaturan Outlet\")", desc: "Coordinate point & attendance radius per outlet — used by PA for real-time GPS validation" },
     ].map((screen) => (
       <figure key={screen.label} className="space-y-2">
         <div className="rounded-xl overflow-hidden border border-border bg-card">
@@ -294,31 +294,31 @@ const ScreensTables = () => (
   <div className="space-y-5">
     {[
       {
-        title: "Personal Account — Presensi Online (Proyek 02)",
+        title: "Personal Account — Online Attendance (Project 02)",
         rows: [
-          { a: "Gerbang sesi + onboarding", b: "Menentukan satu aksi yang tampil; walkthrough 3–4 layar bisa dilewati" },
-          { a: "Pilih outlet & proksimitas", b: "Diurutkan jarak terdekat; status strip jarak hidup real-time" },
-          { a: "PIN + selfie", b: "Toggle tampilkan/sembunyikan PIN; panduan bingkai wajah + deteksi buram" },
-          { a: "Check-out jarak jauh", b: "Khusus check-out di luar radius; catatan wajib/opsional sesuai peran" },
-          { a: "Rekap & riwayat", b: "Durasi kerja harian & bulanan, label \"Sedang diperbaiki\"" },
+          { a: "Session gate + onboarding", b: "Determines the single action shown; skippable 3–4 screen walkthrough" },
+          { a: "Outlet selection & proximity", b: "Sorted by nearest distance; live real-time distance status strip" },
+          { a: "PIN + selfie", b: "Show/hide PIN toggle; face-framing guide + blur detection" },
+          { a: "Remote check-out", b: "Only for check-out outside the radius; note mandatory/optional depending on role" },
+          { a: "Summary & history", b: "Daily & monthly work duration, \"Being corrected\" label" },
         ],
       },
       {
-        title: "HRIS (dashboard web)",
+        title: "HRIS (web dashboard)",
         rows: [
-          { a: "HRIS-01", b: "Daftar presensi + tab \"Ditandai\", mock_location diurutkan pertama" },
-          { a: "HRIS-02", b: "Detail presensi — selfie, GPS, jarak, riwayat perubahan" },
-          { a: "HRIS-03 / 04", b: "Antrean & keputusan Perbaikan Presensi" },
-          { a: "HRIS-06 / 07", b: "Pengaturan koordinat outlet & status staf lapangan" },
-          { a: "HRIS-08", b: "Jam shift per outlet, dengan hint \"+1 hari\" untuk shift lewat tengah malam" },
+          { a: "HRIS-01", b: "Attendance list + \"Flagged\" tab, mock_location sorted first" },
+          { a: "HRIS-02", b: "Attendance detail — selfie, GPS, distance, change history" },
+          { a: "HRIS-03 / 04", b: "Attendance Correction queue & decisions" },
+          { a: "HRIS-06 / 07", b: "Outlet coordinate settings & field-staff status" },
+          { a: "HRIS-08", b: "Shift hours per outlet, with a \"+1 day\" hint for shifts crossing midnight" },
         ],
       },
       {
-        title: "Outlet System (perencana shift)",
+        title: "Outlet System (shift planner)",
         rows: [
-          { a: "Grid jadwal shift", b: "Matriks staf × hari, dropdown kode P/S/C/Skt/I/L per sel" },
-          { a: "Overlay cuti", b: "Sel yang tertutup cuti terkunci otomatis + hint \"dari cuti\"" },
-          { a: "Papan Pengganti", b: "Shift kosong karena cuti dikelompokkan >7 hari jadi satu baris ringkas" },
+          { a: "Shift schedule grid", b: "Staff × day matrix, P/S/C/Skt/I/L code dropdown per cell" },
+          { a: "Leave overlay", b: "Cells covered by leave lock automatically + \"from leave\" hint" },
+          { a: "Replacement Board", b: "Shifts left empty by leave are grouped into one compact row when >7 days" },
         ],
       },
     ].map((table) => (
@@ -351,7 +351,7 @@ const TrackProgress = () => (
     </div>
     <div className="space-y-2.5">
       {[
-        { label: "Part A — PA (Proyek 02)", pct: 100, note: "77 SP · live" },
+        { label: "Part A — PA (Project 02)", pct: 100, note: "77 SP · live" },
         { label: "Part B — HRIS", pct: 36, note: "50 SP · sprint 1/3" },
         { label: "Part C — Outlet", pct: 50, note: "26 SP · sprint 1/2" },
       ].map((row) => (
@@ -368,7 +368,7 @@ const TrackProgress = () => (
       ))}
     </div>
     <div className="flex items-center justify-between pt-2 border-t border-border text-xs">
-      <span className="text-muted-foreground">Target selesai penuh</span>
+      <span className="text-muted-foreground">Target full completion</span>
       <span className="font-display font-semibold text-accent">22 Sep 2026 (Part B)</span>
     </div>
   </div>
@@ -381,214 +381,214 @@ const ProjectOnlineAttendance = () => {
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
-          projectNumber="Proyek 05"
-          title="Menyatukan Presensi GPS Lintas Tiga Sistem agar Bisa Dipercaya sebagai Dasar Penggajian"
-          subtitle="Kelanjutan dari fitur Presensi Online yang dirilis di Personal App Staff (Proyek 02) — proyek ini membangun sisi manajemen HR untuk data presensi itu: dashboard peninjauan & koreksi, plus perencana jadwal shift outlet, agar presensi 1.000+ karyawan di 56+ outlet bisa dipercaya sebagai dasar penggajian, bukan cuma tercatat."
+          projectNumber="Project 05"
+          title="Unifying GPS Attendance Across Three Systems So It Can Be Trusted as the Basis for Payroll"
+          subtitle="A continuation of the Online Attendance feature released in Personal App Staff (Project 02) — this project builds the HR management side for that attendance data: a review & correction dashboard, plus an outlet shift-schedule planner, so that attendance for 1,000+ employees across 56+ outlets can be trusted as the basis for payroll, not just recorded."
           tags={["Product Design", "System Design", "Mobile App", "HR Tech", "Ongoing Project"]}
         />
 
         <MetaRow
           items={[
-            { label: "Durasi", value: "Jul 2026 — berjalan (Part A live 4 Agu)" },
-            { label: "Tim", value: "PM, Mobile/Flutter, Backend, Integration" },
-            { label: "Peran", value: "Product Designer — 3 sistem" },
-            { label: "Produk", value: "Chocoa Online Attendance" },
+            { label: "Duration", value: "Jul 2026 — ongoing (Part A live Aug 4)" },
+            { label: "Team", value: "PM, Mobile/Flutter, Backend, Integration" },
+            { label: "Role", value: "Product Designer — 3 systems" },
+            { label: "Product", value: "Chocoa Online Attendance" },
           ]}
         />
 
-        <SectionBlock label="01 — Konteks Bisnis" index={0}>
+        <SectionBlock label="01 — Business Context" index={0}>
           <p>
-            Dea Bakery mengoperasikan Chocoa di lebih dari 56 outlet dengan 1.000+ karyawan nasional. Presensi
-            selama ini bergantung pada mesin fingerprint (BioFinger) yang terpasang tetap di outlet — sistem yang
-            bekerja untuk staf yang setiap hari berada di satu tempat, tapi buntu total untuk kelompok yang justru
-            paling sering berpindah:
+            Dea Bakery operates Chocoa across more than 56 outlets with 1,000+ employees nationwide. Attendance
+            has so far depended on fingerprint machines (BioFinger) permanently installed at outlets — a system that
+            works for staff who are in one place every day, but is a complete dead end for the groups who move
+            around the most:
           </p>
           <PersonaGrid />
           <div className="flex items-start gap-3 bg-card rounded-xl p-4 border border-border mt-2">
             <span className="text-xl mt-0.5 shrink-0">🔗</span>
             <p className="text-sm text-muted-foreground">
-              Fitur <strong className="text-foreground">Presensi Online</strong> — check-in/check-out mandiri lewat
-              HP — sudah dirilis sebagai bagian dari{" "}
+              The <strong className="text-foreground">Online Attendance</strong> feature — self-service check-in/check-out
+              from a phone — has already been released as part of{" "}
               <Link to="/project/staff-app-dea-bakery" className="text-accent underline underline-offset-2 hover:text-accent/80">
-                Personal App Staff (Proyek 02)
+                Personal App Staff (Project 02)
               </Link>
-              . Yang belum ada saat itu adalah sisi HR-nya: tempat rekam yang mencurigakan ditinjau, waktu yang
-              salah dikoreksi secara tertelusur, dan jadwal shift dikelola sebagai satu sumber kebenaran. Proyek
-              ini membangun ketiganya.
+              . What was missing at that point was the HR side: a place where suspicious records are reviewed, wrong
+              times are corrected traceably, and shift schedules are managed as a single source of truth. This
+              project builds all three.
             </p>
           </div>
         </SectionBlock>
 
-        <SectionBlock label="02 — Masalah" index={1}>
+        <SectionBlock label="02 — Problem" index={1}>
           <div className="bg-accent/5 border border-accent/20 rounded-xl p-5">
-            <p className="font-display font-semibold text-sm text-foreground mb-1">Masalah yang dituliskan tim sebelum desain dimulai</p>
+            <p className="font-display font-semibold text-sm text-foreground mb-1">The problem the team wrote down before design began</p>
             <p className="text-sm text-muted-foreground italic">
-              "PA v1 menangkap presensi, tapi tak ada yang bisa menindaklanjutinya. Rekam yang ditandai (GPS
-              palsu, check-out di luar lokasi) menumpuk tanpa peninjau, dan waktu check-in yang salah hanya bisa
-              diperbaiki lewat editan database langsung — tidak terlacak, tidak bisa dibalik, dan berisiko untuk
-              data penggajian."
+              "PA v1 captures attendance, but nobody can act on it. Flagged records (fake GPS, check-out outside
+              the location) pile up with no reviewer, and wrong check-in times can only be fixed through direct
+              database edits — untracked, irreversible, and risky for payroll data."
             </p>
           </div>
-          <p>Skala yang harus ditangani desainnya:</p>
+          <p>The scale the design had to handle:</p>
           <ScaleTable />
           <div className="bg-accent/5 border border-accent/20 rounded-xl p-5 mt-2">
             <p className="font-display font-semibold text-sm text-foreground mb-1">How Might We</p>
             <p className="text-sm text-muted-foreground italic">
-              "Bagaimana kami merancang presensi yang bisa dipercaya sebagai dasar penggajian — akurat lokasinya,
-              adil untuk staf lapangan yang tidak terikat satu outlet, dan tidak pernah butuh 'perbaiki langsung
-              di database' ketika ada yang salah?"
+              "How might we design attendance that can be trusted as the basis for payroll — accurate in location,
+              fair to field staff who aren't tied to a single outlet, and never needing a 'fix it directly in the
+              database' when something goes wrong?"
             </p>
           </div>
         </SectionBlock>
 
-        <SectionBlock label="03 — Arsitektur & Integrasi Sistem" index={2}>
+        <SectionBlock label="03 — Architecture & System Integration" index={2}>
           <p>
-            Online Attendance bukan aplikasi tunggal — ia adalah satu domain data yang dipakai bersama oleh tiga
-            sistem berbeda, semuanya dilayani backend Laravel yang sama dan menulis ke satu database MySQL yang
-            sama. Personal Account (PA) — yaitu fitur Presensi Online di Personal App Staff, Proyek 02 — dan HRIS
-            tidak saling memanggil API satu sama lain secara langsung; keduanya terhubung lewat tabel yang sama:
-            PA menulis kenyataan lapangan, HRIS (dibangun di proyek ini) membaca dan mengoreksinya.
+            Online Attendance is not a single application — it is one data domain shared by three different
+            systems, all served by the same Laravel backend and writing to the same MySQL database. Personal
+            Account (PA) — that is, the Online Attendance feature in Personal App Staff, Project 02 — and HRIS
+            don't call each other's APIs directly; they connect through the same tables: PA writes the reality on
+            the ground, HRIS (built in this project) reads and corrects it.
           </p>
           <DataFlowDiagram />
           <TableOwnershipTable />
           <p>
-            Karena tiga sistem ini berbagi database yang sama tapi punya model auth berbeda, bagian penting dari
-            desain saya adalah memastikan kontrak setiap endpoint mencerminkan siapa boleh menulis apa — PA tidak
-            pernah bisa langsung mengubah status approve/void; hanya HRIS yang bisa, dan setiap perubahannya
-            lewat HRIS masuk jejak audit yang riwayatnya juga terlihat dari sisi PA (label "Sedang diperbaiki").
+            Because these three systems share the same database but have different auth models, an important part
+            of my design was making sure each endpoint's contract reflects who may write what — PA can never
+            directly change approve/void status; only HRIS can, and every change made through HRIS enters an audit
+            trail whose history is also visible from the PA side (the "Sedang diperbaiki" label, meaning "Being
+            corrected").
           </p>
         </SectionBlock>
 
-        <SectionBlock label="04 — Discovery & Riset" index={3}>
+        <SectionBlock label="04 — Discovery & Research" index={3}>
           <p>
-            Sebelum saya mulai mendesain, PM menuliskan lebih dulu — Masalah, Kenapa Sekarang, Siapa yang Kena,
-            Batas Keras, dan Di Luar Cakupan, dengan aturan eksplisit: "§0 adalah pagar, saya mendesain bebas di
-            dalamnya tanpa perlu bertanya." Praktik ini memberi kejelasan batas teknis di depan, sehingga ruang
-            eksplorasi desain tidak terbuang untuk opsi yang sudah pasti ditolak.
+            Before I started designing, the PM wrote out the Problem, Why Now, Who's Affected, Hard Constraints,
+            and Out of Scope first, with an explicit rule: "§0 is the fence; I design freely inside it without
+            needing to ask." This practice gives clarity on technical boundaries up front, so design exploration
+            isn't wasted on options that would certainly be rejected.
           </p>
           <p>
-            Sama seperti pendekatan saya di modul Bahan Baku, setiap layar diverifikasi dulu terhadap skema
-            produksi yang sebenarnya sebelum didesain — menghindarkan desain dari mengasumsikan data yang ternyata
-            tidak ada, dan menemukan yang sudah bisa dipakai ulang, termasuk PIN karyawan yang sudah ada untuk
-            slip gaji, dipakai ulang untuk presensi alih-alih dibangun baru.
+            As in my approach on the Raw Materials module, every screen was first verified against the actual
+            production schema before being designed — keeping the design from assuming data that doesn't exist,
+            and surfacing what could already be reused, including the existing employee PIN used for payslips,
+            reused for attendance instead of building a new one.
           </p>
           <p>
-            Karena tidak ada funnel analytics untuk fitur yang belum ada, validasi riset saya adalah menjalankan
-            alur secara manual melalui tiga tipe pengguna nyata:
+            Since there is no funnel analytics for a feature that doesn't exist yet, my research validation was to
+            walk through the flow manually with three types of real users:
           </p>
           <PersonaWalkthroughTable />
           <p>
-            Alur koreksi POS yang sudah ada — Perbaikan Transaksi — jadi referensi langsung untuk merancang
-            Perbaikan Presensi: karyawan yang tahu nilai benar, HR sebagai penjaga gerbang, semua tercatat di
-            jejak audit yang tak bisa diedit.
+            The existing POS correction flow — Transaction Correction — became the direct reference for designing
+            Attendance Correction: employees who know the right value, HR as gatekeeper, everything recorded in
+            an audit trail that can't be edited.
           </p>
         </SectionBlock>
 
-        <SectionBlock label="05 — Ideasi & Eksplorasi Desain" index={4}>
+        <SectionBlock label="05 — Ideation & Design Exploration" index={4}>
           <div className="space-y-3">
             <div className="bg-card rounded-xl p-4 border border-border">
-              <p className="font-display font-semibold text-sm text-foreground mb-1">Dieksplorasi — Form check-in satu layar penuh (ditinggalkan)</p>
+              <p className="font-display font-semibold text-sm text-foreground mb-1">Explored — Single full-screen check-in form (abandoned)</p>
               <p className="text-sm text-muted-foreground">
-                Menampilkan pilihan outlet, status GPS, tombol check-in, dan check-out sekaligus di satu layar
-                dengan tombol yang aktif/nonaktif tergantung kondisi. Secara teknis mungkin, tapi karyawan
-                (terutama persona sopir 50+) harus membaca ulang seluruh layar setiap kali untuk tahu tombol mana
-                yang berlaku hari ini.
+                Shows outlet selection, GPS status, check-in button, and check-out button all at once on a single
+                screen, with buttons enabled/disabled depending on conditions. Technically possible, but employees
+                (especially the 50+ driver persona) have to re-read the whole screen every time to know which
+                button applies today.
               </p>
             </div>
             <div className="bg-card rounded-xl p-4 border border-border">
-              <p className="font-display font-semibold text-sm text-foreground mb-1">Dipilih — Layar single-action segment-aware</p>
+              <p className="font-display font-semibold text-sm text-foreground mb-1">Chosen — Single-action, segment-aware screen</p>
               <p className="text-sm text-muted-foreground">
-                Aplikasi memanggil status hari ini lebih dulu, lalu menampilkan tepat satu tombol aksi yang
-                relevan: Check In saja, Check Out saja, atau "Selesai hari ini" tanpa tombol sama sekali.
+                The app fetches today's status first, then shows exactly one relevant action button: Check In only,
+                Check Out only, or "Selesai hari ini" ("Done for today") with no button at all.
               </p>
             </div>
           </div>
           <TwoPhaseFlow />
         </SectionBlock>
 
-        <SectionBlock label="06 — Solusi Desain Kunci" index={5}>
+        <SectionBlock label="06 — Key Design Solutions" index={5}>
           <p>
-            Empat keputusan yang paling menentukan pengalaman presensi — masing-masing menjawab kebutuhan
-            spesifik yang muncul dari discovery dan arsitektur sistem, bukan best practice generik.
+            Four decisions that most shaped the attendance experience — each answering a specific need that
+            emerged from discovery and the system architecture, not generic best practice.
           </p>
           <DesignSolutionCards />
         </SectionBlock>
 
-        <SectionBlock label="07 — Validasi & Iterasi" index={6}>
+        <SectionBlock label="07 — Validation & Iteration" index={6}>
           <p>
-            Tiga keputusan penting berubah setelah ditinjau ulang — masing-masing menyentuh keadilan,
-            keakuratan data, atau kejujuran pelaporan dampak.
+            Three important decisions changed after review — each touching on fairness, data accuracy, or
+            honesty in impact reporting.
           </p>
           <ValidationTable />
           <p>
-            Untuk aksesibilitas, definisi selesai berlaku di semua layar: skala font OS dihormati, target sentuh
-            ≥48dp, kontras WCAG AA, dan warna tidak pernah jadi satu-satunya sinyal status.
+            For accessibility, the definition of done applies across all screens: OS font scaling is respected,
+            touch targets are ≥48dp, contrast meets WCAG AA, and color is never the only status signal.
           </p>
         </SectionBlock>
 
-        <SectionBlock label="08 — UI Final & Design System" index={7}>
+        <SectionBlock label="08 — Final UI & Design System" index={7}>
           <p>
-            Tiga sistem, tiga permukaan — didesain hi-fi di Figma dengan penamaan frame yang konsisten dengan ID
-            spesifikasi (mis. <code className="text-xs bg-secondary px-1.5 py-0.5 rounded">HRIS-02 Detail Presensi v1.0</code>)
-            agar developer bisa langsung memetakan layar ke endpoint API-nya. Berikut lima layar HRIS yang sudah
-            live — sisi manajemen yang dibangun di proyek ini untuk mengelola data dari Presensi Online (Proyek 02):
+            Three systems, three surfaces — designed hi-fi in Figma with frame names consistent with the spec IDs
+            (e.g. <code className="text-xs bg-secondary px-1.5 py-0.5 rounded">HRIS-02 Attendance Detail v1.0</code>)
+            so developers can map screens directly to their API endpoints. Here are the five HRIS screens that are
+            already live — the management side built in this project to manage data from Online Attendance
+            (Project 02):
           </p>
           <HrisScreensGallery />
           <p className="mt-2">
-            Tabel di bawah melengkapi cakupan layar penuh di ketiga sistem — termasuk Personal Account (Proyek 02)
-            dan Outlet System yang masih berjalan di Part C:
+            The tables below complete the full screen coverage across all three systems — including Personal
+            Account (Project 02) and the Outlet System, which is still in progress in Part C:
           </p>
           <ScreensTables />
         </SectionBlock>
 
-        <SectionBlock label="09 — Dampak & Status Implementasi" index={8}>
+        <SectionBlock label="09 — Impact & Implementation Status" index={8}>
           <p>
-            Status per 23 Agustus 2026 — bertahap: Part A sudah nyata dipakai karyawan, Part B & C masih dalam
-            sprint berjalan.
+            Status as of August 23, 2026 — phased: Part A is already in real use by employees, while Parts B & C
+            are still in running sprints.
           </p>
           <TrackProgress />
           <p>
-            Karyawan di 56+ outlet kini check-in/out lewat GPS + selfie dari HP masing-masing, termasuk staf yang
-            sebelumnya tidak bisa presensi sama sekali. Alur segment-aware, penandaan anomali 4-alasan, dan
-            retensi selfie 24 bulan berjalan di produksi. Target keberhasilan Part B yang ditetapkan sebelum
-            build: rekam <code className="text-xs bg-secondary px-1.5 py-0.5 rounded">mock_location</code> ditinjau
-            dalam 1 hari kerja, dan koreksi presensi membutuhkan nol edit database langsung.
+            Employees at 56+ outlets now check in/out via GPS + selfie from their own phones, including staff who
+            previously couldn't record attendance at all. The segment-aware flow, 4-reason anomaly flagging, and
+            24-month selfie retention are running in production. Part B's success targets, set before the build:
+            <code className="text-xs bg-secondary px-1.5 py-0.5 rounded">mock_location</code> records reviewed
+            within 1 business day, and attendance corrections requiring zero direct database edits.
           </p>
           <div className="bg-card rounded-xl p-4 border border-border">
-            <p className="font-display font-semibold text-sm text-foreground mb-1">Potensi dampak biaya (dilaporkan sebagai potensi, bukan proyeksi)</p>
+            <p className="font-display font-semibold text-sm text-foreground mb-1">Potential cost impact (reported as potential, not as a projection)</p>
             <p className="text-sm text-muted-foreground">
-              Bila sistem ini sepenuhnya menggantikan mesin fingerprint BioFinger, estimasi penghematan biaya
-              lisensi mencapai <strong className="text-accent">±Rp16.500.000/tahun</strong> untuk seluruh unit —
-              angka yang sengaja disebut sebagai potensi hingga seluruh gerbang produksi (Part B & C) selesai,
-              bukan komitmen yang sudah dibukukan.
+              If this system fully replaces the BioFinger fingerprint machines, estimated license cost savings
+              reach <strong className="text-accent">±Rp16,500,000/year</strong> across all units — a figure
+              deliberately called potential until all production gates (Parts B & C) are complete, not a
+              commitment that has been booked.
             </p>
           </div>
         </SectionBlock>
 
-        <SectionBlock label="10 — Refleksi" index={9}>
+        <SectionBlock label="10 — Reflection" index={9}>
           <p>
-            <strong>Pola desain yang sudah terbukti layak dipakai ulang lintas produk.</strong> Perbaikan
-            Presensi tidak dirancang dari nol — ia mewarisi langsung filosofi Perbaikan Transaksi dari Bahan
-            Baku: pengguna yang tahu nilai benar, admin sebagai penjaga gerbang. Konsistensi mental model ini
-            mempercepat desain sekaligus membuatnya lebih mudah dipelajari staf yang memakai kedua sistem.
+            <strong>A design pattern proven worth reusing across products.</strong> Attendance Correction
+            wasn't designed from scratch — it directly inherits the Transaction Correction philosophy from Raw
+            Materials: users who know the right value, admin as gatekeeper. The consistency of this mental model
+            speeds up design while also making it easier to learn for staff who use both systems.
           </p>
           <p>
-            <strong>Keadilan harus dirancang, bukan diasumsikan.</strong> Aturan "tandai semua check-out di luar
-            lokasi" yang datar akan menghukum staf lapangan karena menjalankan pekerjaan mereka. Penandaan
-            bertingkat berdasarkan peran membuat sistem kepercayaan tetap jujur tanpa jadi punitif ke kelompok
-            yang salah.
+            <strong>Fairness must be designed, not assumed.</strong> A flat rule of "flag every check-out outside
+            the location" would punish field staff for doing their jobs. Tiered flagging based on role keeps the
+            trust system honest without becoming punitive toward the wrong group.
           </p>
           <p>
-            <strong>Menyembunyikan pelaku lebih buruk daripada menandainya.</strong> Memblokir GPS palsu di sisi
-            klien terasa seperti fitur keamanan, tapi sebenarnya menyembunyikan pelaku dari audit. Mengirim
-            sinyalnya apa adanya ke server dan menandainya adalah pelajaran desain: visibilitas mengalahkan
-            pencegahan ketika pencegahan hanya menyembunyikan sinyal.
+            <strong>Hiding offenders is worse than flagging them.</strong> Blocking fake GPS on the client side
+            feels like a security feature, but it actually hides offenders from audit. Sending the signal to the
+            server as-is and flagging it is the design lesson: visibility beats prevention when prevention only
+            hides the signal.
           </p>
           <p>
-            <strong>Sebut "potensi", bukan "proyeksi", sampai gerbangnya benar-benar tertutup.</strong> Klaim
-            penghematan Rp16,5 juta/tahun sempat beredar sebelum check-out dan konfigurasi produksi selesai.
-            Sejak itu, tim sepakat memisahkan tegas mana yang sudah live dan mana yang masih asumsi — kedisiplinan
-            yang saya bawa juga ke pelaporan status di case study ini.
+            <strong>Say "potential", not "projection", until the gate is truly closed.</strong> The claim of
+            Rp16.5 million/year in savings circulated before check-out and production configuration were
+            finished. Since then, the team has agreed to clearly separate what is live from what is still an
+            assumption — a discipline I carry into the status reporting in this case study as well.
           </p>
         </SectionBlock>
       </div>

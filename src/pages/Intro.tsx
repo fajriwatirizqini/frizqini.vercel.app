@@ -26,7 +26,7 @@ const DeaBakeryHeroThumbnail = () => (
 
     {/* Headline */}
     <p className="absolute top-2 left-2.5 z-20 font-display font-bold text-white text-[11px] md:text-xs leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] max-w-[70%]">
-      Reputasi.<br />Loyalty. Satu App.
+      Reputation.<br />Loyalty. One App.
     </p>
 
     {/* Tilted phone frames */}
@@ -49,10 +49,10 @@ const DeaBakeryHeroThumbnail = () => (
     {/* Floating badges */}
     <div className="absolute top-2 right-2 z-20 bg-white/95 rounded-full px-2 py-0.5 shadow-sm flex items-center gap-1">
       <span className="text-[9px]">🏆</span>
-      <span className="text-[8px] font-display font-bold text-foreground">135 Poin</span>
+      <span className="text-[8px] font-display font-bold text-foreground">135 Points</span>
     </div>
     <div className="absolute bottom-2 left-2 z-20 bg-white/95 rounded-full px-2 py-0.5 shadow-sm">
-      <span className="text-[8px] font-display font-bold text-foreground">📱 Media Sosial</span>
+      <span className="text-[8px] font-display font-bold text-foreground">📱 Social Media</span>
     </div>
   </div>
 );
@@ -74,14 +74,14 @@ const StaffAppHeroThumbnail = () => (
 
     {/* Tiny wordmark + tag, like the reference's logo + URL row */}
     <span className="absolute top-1.5 left-2 z-20 font-display font-black text-[7px] text-neutral-900">Staf!</span>
-    <span className="absolute top-1.5 right-2 z-20 text-[5.5px] text-neutral-400 tracking-wide">HR Chocoa</span>
+    <span className="absolute top-1.5 right-2 z-20 text-[5.5px] text-neutral-400 tracking-wide">Chocoa HR</span>
 
     {/* Giant brand wordmark */}
     <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 text-center">
       <p className="font-display font-black text-indigo-600 text-xl md:text-2xl leading-[0.85] tracking-tight">
         STAF!
       </p>
-      <p className="font-display font-bold text-neutral-800 text-[8px] md:text-[9px] mt-0.5">Nunjukin Semua</p>
+      <p className="font-display font-bold text-neutral-800 text-[8px] md:text-[9px] mt-0.5">Show It All</p>
     </div>
 
     {/* Centered phone mockup */}
@@ -92,13 +92,13 @@ const StaffAppHeroThumbnail = () => (
 
     {/* Rotated checklist sticky badges around the phone */}
     <div className="absolute top-10 left-1.5 z-20 rotate-[-10deg] bg-emerald-200 border border-emerald-400 rounded px-1 py-0.5 shadow-md">
-      <span className="text-[6px] font-display font-bold text-emerald-900">✓ Gaji</span>
+      <span className="text-[6px] font-display font-bold text-emerald-900">✓ Payroll</span>
     </div>
     <div className="absolute top-14 right-1.5 z-20 rotate-[8deg] bg-violet-200 border border-violet-400 rounded px-1 py-0.5 shadow-md">
-      <span className="text-[6px] font-display font-bold text-violet-900">✓ Cuti</span>
+      <span className="text-[6px] font-display font-bold text-violet-900">✓ Leave</span>
     </div>
     <div className="absolute bottom-8 left-2 z-20 rotate-[6deg] bg-sky-200 border border-sky-400 rounded px-1 py-0.5 shadow-md">
-      <span className="text-[6px] font-display font-bold text-sky-900">✓ Presensi</span>
+      <span className="text-[6px] font-display font-bold text-sky-900">✓ Attendance</span>
     </div>
   </div>
 );
@@ -113,11 +113,11 @@ const WebsiteHeroThumbnail = () => (
     {/* Two-tone headline: plain word + gradient word with dashed selection + badge */}
     <div className="absolute top-2 left-2.5 z-20">
       <p className="font-display font-black text-[#241C2E] text-sm md:text-base leading-[0.9] tracking-tight">
-        Lihat
+        See Our
       </p>
       <div className="relative inline-block mt-1">
         <span className="font-display font-black text-sm md:text-base leading-[0.9] tracking-tight bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500 bg-clip-text text-transparent">
-          Websitenya
+          Website
         </span>
         <span className="absolute -inset-1 border border-dashed border-purple-400/60 rounded-[3px] pointer-events-none" />
         <span className="absolute -right-2.5 -bottom-2.5 w-3.5 h-3.5 bg-white rounded-md shadow-sm flex items-center justify-center text-[7px]">
@@ -158,10 +158,10 @@ const AttendanceHeroThumbnail = () => (
     {/* Headline */}
     <div className="absolute top-2.5 left-2.5 z-20 max-w-[55%]">
       <p className="font-display font-black text-[#2B2620] text-[11px] md:text-xs leading-[1.05]">
-        Presensi yang
+        Attendance You
         <br />
         <span className="relative inline-block">
-          Bisa Dipercaya
+          Can Trust
           <svg className="absolute -inset-1 w-[calc(100%+8px)] h-[calc(100%+8px)]" viewBox="0 0 100 30" preserveAspectRatio="none">
             <ellipse cx="50" cy="15" rx="48" ry="13" fill="none" stroke="#C0392B" strokeWidth="2.5" />
           </svg>
@@ -205,10 +205,10 @@ const BahanBakuHeroThumbnail = () => (
     {/* Serif headline + italic accent line */}
     <div className="absolute top-2.5 left-2.5 z-20 max-w-[62%]">
       <p className="font-serif font-bold text-[#241C14] text-sm md:text-base leading-[1.05]">
-        Stok yang
+        Stock that
       </p>
       <p className="font-serif italic font-semibold text-accent text-base md:text-lg leading-[1.05] -mt-0.5">
-        gak bohong.
+        doesn't lie.
       </p>
       <div className="w-4 h-[2px] bg-accent mt-1.5" />
     </div>
@@ -289,10 +289,10 @@ const projects = [
   {
     id: "dea-bakery-mobile-app",
     number: "01",
-    title: "Transformasi Reputasi Dea Bakery Lewat Digitalisasi Pengalaman Pelanggan",
+    title: "Transforming Dea Bakery's Reputation Through a Digital Customer Experience",
     type: "Product Strategy",
     description:
-      "Merancang aplikasi loyalty dan order untuk bakery lokal yang reputasinya dibangun secara organik lewat walk-in, mulut ke mulut, dan media sosial — namun caranya beradaptasi ke kanal digital masih tertinggal.",
+      "Designing a loyalty and ordering app for a local bakery whose reputation was built organically through walk-ins, word of mouth, and social media — but whose adaptation to digital channels had fallen behind.",
     tags: ["Product Strategy", "Loyalty System", "Digital Transformation"],
     section: "uiux",
     image: deaBakeryAppMockup,
@@ -302,10 +302,10 @@ const projects = [
   {
     id: "staff-app-dea-bakery",
     number: "02",
-    title: "Menghadirkan Personal App HR untuk Karyawan Dea Bakery",
+    title: "Bringing a Personal HR App to Dea Bakery Employees",
     type: "Operational Design",
     description:
-      "Aplikasi mobile internal untuk karyawan Dea Bakery — akses self-service ke slip gaji digital, presensi, pengajuan benefit, dan info HR.",
+      "An internal mobile app for Dea Bakery employees — self-service access to digital payslips, attendance, benefit requests, and HR info.",
     tags: ["Access Design", "Mobile App", "HR & People Ops"],
     section: "uiux",
     image: staffAppMockup,
@@ -314,10 +314,10 @@ const projects = [
   {
     id: "website-dea-bakery-redesign",
     number: "03",
-    title: "Menata Ulang Website Resmi Brand Bakery Lokal",
+    title: "Restructuring the Official Website of a Local Bakery Brand",
     type: "Web Redesign",
     description:
-      "Redesign website yang berfokus menyelesaikan masalah nyata — navigasi tidak jelas, konten berantakan, dan sistem visual yang rusak — dalam batasan Elementor dan timeline bisnis yang cepat.",
+      "A website redesign focused on solving real problems — unclear navigation, messy content, and a broken visual system — within the constraints of Elementor and a fast business timeline.",
     tags: ["UI Design", "Information Architecture", "UX Writing"],
     section: "uiux",
     image: websiteDeaBakeryMockup,
@@ -326,10 +326,10 @@ const projects = [
   {
     id: "bahan-baku-inventory-system",
     number: "04",
-    title: "Membenahi Sistem Pencatatan Bahan Baku untuk Chocoa POS",
+    title: "Fixing Raw Material Tracking for Chocoa POS",
     type: "Data Model UX",
     description:
-      "Merancang modul Bahan Baku untuk back-office POS Dea Bakery dari nol — merombak spec dua kali sebelum implementasi untuk menghapus satu langkah konversi manual dan menutup celah audit formal di balik ~33% kasus operasional bulanan.",
+      "Designing the Raw Materials module for the Dea Bakery POS back office from scratch — reworking the spec twice before implementation to remove one manual conversion step and close the formal audit gap behind ~33% of monthly operational cases.",
     tags: ["Product Design", "Asst. PM", "Internal Tool", "Ongoing"],
     section: "uiux",
     thumbnailStyle: "hero-collage-bahanbaku",
@@ -337,10 +337,10 @@ const projects = [
   {
     id: "online-attendance-system",
     number: "05",
-    title: "Menyatukan Presensi GPS Lintas Tiga Sistem untuk Chocoa HR Suite",
+    title: "Unifying GPS Attendance Across Three Systems for Chocoa HR Suite",
     type: "System Design",
     description:
-      "Merancang ulang presensi 1.000+ karyawan di 56+ outlet dari mesin fingerprint tetap menjadi tiga sistem terhubung — aplikasi mobile, dashboard HR, dan perencana jadwal shift — yang berbagi satu domain data agar bisa dipercaya sebagai dasar penggajian.",
+      "Redesigning attendance for 1,000+ employees across 56+ outlets, moving from fixed fingerprint machines to three connected systems — a mobile app, an HR dashboard, and a shift schedule planner — that share one data domain so it can be trusted as the basis for payroll.",
     tags: ["Product Design", "System Design", "Mobile App", "Ongoing"],
     section: "uiux",
     thumbnailStyle: "hero-collage-attendance",
