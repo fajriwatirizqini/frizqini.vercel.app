@@ -226,6 +226,99 @@ const ImpactGrid = () => (
   </div>
 );
 
+
+const SubHeading = ({ children }: { children: React.ReactNode }) => (
+  <h4 className="font-display font-semibold text-base text-foreground pt-4">{children}</h4>
+);
+
+const FrictionCards = () => (
+  <div className="space-y-3">
+    {[
+      {
+        title: "Reputasi yang Sulit Dilacak",
+        body: "Kepercayaan yang dibangun lewat walk-in dan mulut ke mulut tidak meninggalkan jejak digital — tidak ada riwayat yang bisa dirujuk ulang pelanggan maupun pemilik bisnis.",
+      },
+      {
+        title: "Loyalitas Tanpa Sistem",
+        body: "Pelanggan setia dihargai secara informal, tapi tidak ada insentif atau progres yang benar-benar terlihat — loyalitas terasa satu arah.",
+      },
+      {
+        title: "Kanal yang Terpisah-pisah",
+        body: "Order lewat WhatsApp, promo di media sosial, komplain harus datang langsung — pelanggan harus mengingat kanal mana untuk kebutuhan apa.",
+      },
+      {
+        title: "Ekspektasi Sudah Bergeser",
+        body: "Pelanggan membandingkan dengan GrabFood, Shopee Food, dan Tokopedia. Toleransi mereka terhadap pengalaman yang tidak terstruktur sudah terkalibrasi tinggi.",
+      },
+    ].map((item) => (
+      <div key={item.title} className="bg-card rounded-xl p-4 border border-border">
+        <p className="font-display font-semibold text-sm text-foreground mb-1">{item.title}</p>
+        <p className="text-sm text-muted-foreground">{item.body}</p>
+      </div>
+    ))}
+  </div>
+);
+
+const DesignPrinciples = () => (
+  <div className="space-y-4">
+    {[
+      {
+        num: "1",
+        title: "Kepercayaan yang Bisa Dilacak",
+        body: "Setiap interaksi — transaksi, poin, status pesanan — harus meninggalkan jejak yang bisa dirujuk ulang. Kepercayaan digital dibangun dari bukti, bukan janji lisan.",
+      },
+      {
+        num: "2",
+        title: "Satu Pintu untuk Semua Kanal",
+        body: "Pelanggan tidak boleh perlu mengingat harus lewat mana untuk apa. Loyalty, transaksi, dan media sosial disatukan di satu aplikasi, bukan dipisah per fungsi.",
+      },
+      {
+        num: "3",
+        title: "Konsisten dari Walk-in ke Digital",
+        body: "Kehangatan personal yang jadi ciri khas Dea Bakery secara offline harus tetap terasa di pengalaman digital — lewat sapaan personal, transparansi, dan respons yang cepat.",
+      },
+    ].map((p) => (
+      <div key={p.num} className="flex gap-4 bg-card rounded-xl p-5 border border-border">
+        <div className="w-8 h-8 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5">
+          <span className="font-display font-bold text-xs text-accent">{p.num}</span>
+        </div>
+        <div>
+          <p className="font-display font-semibold text-sm text-foreground mb-1">{p.title}</p>
+          <p className="text-sm text-muted-foreground">{p.body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const SolutionFeatures = () => (
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {[
+      {
+        title: "Home Dashboard Loyalty-First",
+        desc: "Home dibuka dengan sapaan personal dan saldo poin real-time — membuat loyalty terlihat sejak aplikasi dibuka. Banner promo dan scan-to-earn memberi alasan untuk terlibat bahkan tanpa niat beli langsung.",
+      },
+      {
+        title: "Katalog & Detail Produk",
+        desc: "Tab Menu mengorganisir produk berdasarkan kategori dengan pencarian dan filter lokasi, lengkap dengan detail varian dan checkout ringkas langsung di layar yang sama.",
+      },
+      {
+        title: "Poin & Rewards yang Terlihat",
+        desc: "Tab Poin menampilkan rank member, kode member, progres menuju tier berikutnya, dan kode referral untuk berbagi — menjadikan loyalitas sesuatu yang terlihat, bukan hanya dijanjikan.",
+      },
+      {
+        title: "Riwayat & Akun Terhubung",
+        desc: "Tab Belanja mencatat setiap transaksi dengan status yang transparan. Tab Akun menyatukan layanan pelanggan, alamat tersimpan, dan tautan Media Sosial dalam satu tempat.",
+      },
+    ].map((item) => (
+      <div key={item.title} className="bg-card rounded-xl p-4 border border-border">
+        <p className="font-display font-semibold text-sm text-foreground mb-1.5">{item.title}</p>
+        <p className="text-sm text-muted-foreground">{item.desc}</p>
+      </div>
+    ))}
+  </div>
+);
+
 // ─── Page Component ──────────────────────────────────────────────────────────
 
 const ProjectDeaBakery = () => {
@@ -241,15 +334,19 @@ const ProjectDeaBakery = () => {
 
         <MetaRow
           items={[
-            { label: "Durasi", value: "6 Minggu (Riset & Desain)" },
-            { label: "Tim", value: "1 Designer, 1 PM, 2 Engineer, 2 Stakeholder" },
+            { label: "Klien", value: "Dea Bakery" },
+            { label: "Kategori", value: "Mobile App, Loyalty System" },
             { label: "Peran", value: "Product Designer" },
-            { label: "Platform", value: "iOS & Android" },
+            { label: "Tools", value: "Figma" },
           ]}
         />
 
-        {/* 01 — Business Context */}
-        <SectionBlock label="01 — Konteks Bisnis" index={0}>
+        {/* 01 — Introduction */}
+        <SectionBlock
+          label="01 — Pengantar"
+          title="Memberi rumah digital bagi reputasi yang sudah dipercaya secara organik."
+          index={0}
+        >
           <p>
             Dea Bakery membangun reputasinya dengan cara klasik — lewat pelanggan walk-in, mulut ke
             mulut, dan broadcast WhatsApp. Cara ini berhasil membangun kedekatan personal dengan
@@ -281,38 +378,27 @@ const ProjectDeaBakery = () => {
           </p>
         </SectionBlock>
 
-        {/* 02 — The Problem */}
-        <SectionBlock label="02 — Masalah" index={1}>
+        {/* 02 — Scope */}
+        <SectionBlock label="02 — Lingkup Proyek" index={1}>
+          <p>
+            Proyek desain aplikasi mobile order & loyalty untuk iOS dan Android. Saya bekerja sebagai
+            Product Designer selama 6 minggu (riset dan desain), bersama 1 PM, 2 engineer, dan 2
+            stakeholder dari sisi bisnis.
+          </p>
+        </SectionBlock>
+
+        {/* 03 — Challenge */}
+        <SectionBlock
+          label="03 — Tantangan"
+          title="Membawa reputasi yang sudah dipercaya ke dalam sistem digital yang terstruktur."
+          index={2}
+        >
           <p>
             Audit terhadap kanal yang berjalan mengungkap empat titik friksi yang membuat proses
             digitalisasi terasa lambat, meski produk dan reputasinya sendiri sudah kuat:
           </p>
-          <div className="space-y-3 mt-2">
-            {[
-              {
-                title: "Reputasi yang Sulit Dilacak",
-                body: "Kepercayaan yang dibangun lewat walk-in dan mulut ke mulut tidak meninggalkan jejak digital — tidak ada riwayat yang bisa dirujuk ulang pelanggan maupun pemilik bisnis.",
-              },
-              {
-                title: "Loyalitas Tanpa Sistem",
-                body: "Pelanggan setia dihargai secara informal, tapi tidak ada insentif atau progres yang benar-benar terlihat — loyalitas terasa satu arah.",
-              },
-              {
-                title: "Kanal yang Terpisah-pisah",
-                body: "Order lewat WhatsApp, promo di media sosial, komplain harus datang langsung — pelanggan harus mengingat kanal mana untuk kebutuhan apa.",
-              },
-              {
-                title: "Ekspektasi Sudah Bergeser",
-                body: "Pelanggan membandingkan dengan GrabFood, Shopee Food, dan Tokopedia. Toleransi mereka terhadap pengalaman yang tidak terstruktur sudah terkalibrasi tinggi.",
-              },
-            ].map((item) => (
-              <div key={item.title} className="bg-card rounded-xl p-4 border border-border">
-                <p className="font-display font-semibold text-sm text-foreground mb-1">{item.title}</p>
-                <p className="text-sm text-muted-foreground">{item.body}</p>
-              </div>
-            ))}
-          </div>
-          <div className="bg-accent/5 border border-accent/20 rounded-xl p-5 mt-2">
+          <FrictionCards />
+          <div className="bg-accent/5 border border-accent/20 rounded-xl p-5">
             <p className="font-display font-semibold text-sm text-foreground mb-1">Tantangan Desain</p>
             <p className="text-sm text-muted-foreground italic">
               "Bagaimana kami bisa membawa reputasi yang sudah dipercaya secara organik ke dalam
@@ -322,32 +408,38 @@ const ProjectDeaBakery = () => {
           </div>
         </SectionBlock>
 
-        {/* 03 — Research & Discovery */}
-        <SectionBlock label="03 — Riset & Discovery" index={2}>
+        {/* 04 — Design Approach */}
+        <SectionBlock
+          label="04 — Pendekatan Desain"
+          title="Merancang lewat riset kanal, prinsip yang jelas, dan keputusan dengan trade-off yang disadari."
+          index={3}
+        >
+          <SubHeading>Memahami Kanal & Perilaku Pelanggan</SubHeading>
           <p>
             Fase riset menggabungkan benchmarking kompetitif lintas aplikasi F&B (GrabFood, Tokopedia,
             Kopi Kenangan), audit kanal reputasi yang sudah berjalan (walk-in, WhatsApp, media sosial),
-            dan wawancara stakeholder bersama pemilik bakery.
-          </p>
-          <p>
-            Tujuannya bukan mengumpulkan segunung data — tapi mengidentifikasi kumpulan insight
-            terkecil yang paling langsung membentuk keputusan desain.
+            dan wawancara stakeholder bersama pemilik bakery. Tujuannya bukan mengumpulkan segunung
+            data — tapi mengidentifikasi kumpulan insight terkecil yang paling langsung membentuk
+            keputusan desain.
           </p>
           <ResearchInsights />
-        </SectionBlock>
 
-        {/* 04 — Channel Audit */}
-        <SectionBlock label="04 — Audit Kanal Reputasi" index={3}>
+          <SubHeading>Memetakan Audit Kanal Reputasi</SubHeading>
           <p>
             Sebelum merancang solusi, kondisi setiap kanal yang berjalan dipetakan per aspek — untuk
             menyamakan pemahaman dengan pemilik bisnis tentang apa yang sebenarnya membuat proses
             digitalisasi terasa "lambat beradaptasi", bukan sekadar kesan samar.
           </p>
           <ChannelAuditTable />
-        </SectionBlock>
 
-        {/* 05 — Design Exploration */}
-        <SectionBlock label="05 — Eksplorasi Desain" index={4}>
+          <SubHeading>Menetapkan Prinsip Desain</SubHeading>
+          <p>
+            Tiga prinsip ditetapkan di awal dan dipakai sebagai filter untuk setiap keputusan desain
+            sepanjang proyek. Ketika ide baru muncul, ia harus lolos ketiganya.
+          </p>
+          <DesignPrinciples />
+
+          <SubHeading>Eksplorasi & Keputusan Desain</SubHeading>
           <p>
             Fase eksplorasi ini bukan soal menghasilkan opsi demi opsi. Setiap keputusan desain
             dikaitkan dengan perilaku pelanggan atau batasan bisnis yang spesifik — dan masing-masing
@@ -356,8 +448,12 @@ const ProjectDeaBakery = () => {
           <DesignExplorationCards />
         </SectionBlock>
 
-        {/* 06 — Before / After */}
-        <SectionBlock label="06 — Sebelum & Sesudah" index={5}>
+        {/* 05 — Final Solution */}
+        <SectionBlock
+          label="05 — Solusi Final"
+          title="Satu rumah digital untuk loyalty, transaksi, dan kanal sosial."
+          index={4}
+        >
           <p>
             Sebelum aplikasi ini ada, reputasi Dea Bakery hidup di tempat yang tersebar — ingatan
             pelanggan setia, riwayat chat WhatsApp yang mudah hilang, dan akun media sosial yang
@@ -365,81 +461,14 @@ const ProjectDeaBakery = () => {
             riwayat transaksi, dan tautan media sosial yang saling terhubung dalam lima layar inti.
           </p>
           <AppScreens />
-        </SectionBlock>
-
-        {/* 07 — Design Principles */}
-        <SectionBlock label="07 — Prinsip Desain" index={6}>
-          <p>
-            Tiga prinsip ditetapkan di awal dan dipakai sebagai filter untuk setiap keputusan desain
-            sepanjang proyek. Ketika ide baru muncul, ia harus lolos ketiganya.
-          </p>
-          <div className="space-y-4">
-            {[
-              {
-                num: "1",
-                title: "Kepercayaan yang Bisa Dilacak",
-                body: "Setiap interaksi — transaksi, poin, status pesanan — harus meninggalkan jejak yang bisa dirujuk ulang. Kepercayaan digital dibangun dari bukti, bukan janji lisan.",
-              },
-              {
-                num: "2",
-                title: "Satu Pintu untuk Semua Kanal",
-                body: "Pelanggan tidak boleh perlu mengingat harus lewat mana untuk apa. Loyalty, transaksi, dan media sosial disatukan di satu aplikasi, bukan dipisah per fungsi.",
-              },
-              {
-                num: "3",
-                title: "Konsisten dari Walk-in ke Digital",
-                body: "Kehangatan personal yang jadi ciri khas Dea Bakery secara offline harus tetap terasa di pengalaman digital — lewat sapaan personal, transparansi, dan respons yang cepat.",
-              },
-            ].map((p) => (
-              <div key={p.num} className="flex gap-4 bg-card rounded-xl p-5 border border-border">
-                <div className="w-8 h-8 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5">
-                  <span className="font-display font-bold text-xs text-accent">{p.num}</span>
-                </div>
-                <div>
-                  <p className="font-display font-semibold text-sm text-foreground mb-1">{p.title}</p>
-                  <p className="text-sm text-muted-foreground">{p.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </SectionBlock>
-
-        {/* 08 — Final Solution */}
-        <SectionBlock label="08 — Solusi Final" index={7}>
           <p>
             Desain final menghadirkan pengalaman mobile 5-tab — Home, Menu, Poin, Belanja, dan Akun —
             yang menyatukan loyalty, transaksi, dan kehadiran media sosial yang sebelumnya berjalan
             terpisah:
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {[
-              {
-                title: "Home Dashboard Loyalty-First",
-                desc: "Home dibuka dengan sapaan personal dan saldo poin real-time — membuat loyalty terlihat sejak aplikasi dibuka. Banner promo dan scan-to-earn memberi alasan untuk terlibat bahkan tanpa niat beli langsung.",
-              },
-              {
-                title: "Katalog & Detail Produk",
-                desc: "Tab Menu mengorganisir produk berdasarkan kategori dengan pencarian dan filter lokasi, lengkap dengan detail varian dan checkout ringkas langsung di layar yang sama.",
-              },
-              {
-                title: "Poin & Rewards yang Terlihat",
-                desc: "Tab Poin menampilkan rank member, kode member, progres menuju tier berikutnya, dan kode referral untuk berbagi — menjadikan loyalitas sesuatu yang terlihat, bukan hanya dijanjikan.",
-              },
-              {
-                title: "Riwayat & Akun Terhubung",
-                desc: "Tab Belanja mencatat setiap transaksi dengan status yang transparan. Tab Akun menyatukan layanan pelanggan, alamat tersimpan, dan tautan Media Sosial dalam satu tempat.",
-              },
-            ].map((item) => (
-              <div key={item.title} className="bg-card rounded-xl p-4 border border-border">
-                <p className="font-display font-semibold text-sm text-foreground mb-1.5">{item.title}</p>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </SectionBlock>
+          <SolutionFeatures />
 
-        {/* 09 — Impact */}
-        <SectionBlock label="09 — Perkiraan Dampak" index={8}>
+          <SubHeading>Perkiraan Dampak</SubHeading>
           <p>
             Aplikasi ini sudah berjalan di fase awal penerapan. Rationale desainnya memetakan langsung
             ke hasil yang bisa diukur seiring adopsi pelanggan bertambah:
@@ -447,8 +476,12 @@ const ProjectDeaBakery = () => {
           <ImpactGrid />
         </SectionBlock>
 
-        {/* 10 — Reflection */}
-        <SectionBlock label="10 — Refleksi" index={9}>
+        {/* 06 — Reflection */}
+        <SectionBlock
+          label="06 — Refleksi"
+          title="Merancang rumah digital untuk reputasi yang sudah ada, bukan membangun dari nol."
+          index={5}
+        >
           <p>
             Tantangan terbesar di proyek ini bukan soal fitur — melainkan soal menerjemahkan sesuatu
             yang tidak berwujud: reputasi yang sudah dipercaya secara organik, ke dalam sistem digital
