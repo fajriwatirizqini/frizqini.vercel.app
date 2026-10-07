@@ -12,9 +12,9 @@ const TrackProgress = () => (
     </div>
     <div className="space-y-2.5">
       {[
-        { label: "Part A — Aplikasi Mobile", pct: 100, note: "77 SP · live" },
-        { label: "Part B — Dashboard HR", pct: 36, note: "50 SP · sprint 1/3" },
-        { label: "Part C — Perencana Outlet", pct: 50, note: "26 SP · sprint 1/2" },
+        { label: "Part A — Mobile App", pct: 100, note: "77 SP · live" },
+        { label: "Part B — HR Dashboard", pct: 36, note: "50 SP · sprint 1/3" },
+        { label: "Part C — Outlet Planner", pct: 50, note: "26 SP · sprint 1/2" },
       ].map((row) => (
         <div key={row.label} className="flex items-center gap-3">
           <div className="w-36 shrink-0 text-xs font-mono text-muted-foreground">{row.label}</div>
@@ -37,59 +37,59 @@ const ProjectPMOnlineAttendance = () => {
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
           projectNumber="APM — 04"
-          title="Mengoordinasikan Rollout Presensi GPS 3 Track Lintas Sistem Mobile, HR, dan Outlet"
-          subtitle="Assistant PM untuk rollout Online Attendance Dea Bakery — menyusun urutan 153 story point lintas tiga sistem yang saling bergantung, menulis batasan cakupan yang membuat tim desain dan engineering bisa bergerak tanpa berdebat ulang soal batasan, serta menegakkan garis tegas antara status live dan berjalan di setiap laporan."
+          title="Coordinating a 3-Track GPS Attendance Rollout Across Mobile, HR, and Outlet Systems"
+          subtitle="Assistant PM for the Dea Bakery Online Attendance rollout — sequencing 153 story points across three interdependent systems, writing the scope boundaries that let the design and engineering teams move without re-litigating limits, and enforcing a hard line between live and in-progress status in every report."
           tags={["Assistant PM", "Cross-team Coordination", "Scope Management", "Sprint Sequencing", "Ongoing Project"]}
           backHref="/?tab=work&role=pm"
         />
 
         <MetaRow
           items={[
-            { label: "Durasi", value: "Jul 2026 – Berjalan (Part A live 4 Agu)" },
-            { label: "Tim", value: "PM, Mobile/Flutter, Backend, Integration" },
-            { label: "Peran", value: "Assistant Project Manager" },
-            { label: "Produk", value: "Chocoa Online Attendance" },
+            { label: "Duration", value: "Jul 2026 – Ongoing (Part A live Aug 4)" },
+            { label: "Team", value: "PM, Mobile/Flutter, Backend, Integration" },
+            { label: "Role", value: "Assistant Project Manager" },
+            { label: "Product", value: "Chocoa Online Attendance" },
           ]}
         />
 
-        {/* 01 — Konteks */}
-        <SectionBlock label="01 — Konteks" index={0}>
+        {/* 01 — Context */}
+        <SectionBlock label="01 — Context" index={0}>
           <p>
-            1.000+ karyawan Dea Bakery di 56+ outlet bergantung pada mesin fingerprint yang
-            terikat lokasi untuk presensi — sistem yang buntu untuk siapa pun yang tidak duduk
-            di satu tempat sepanjang hari: tim flying, area manager, auditor, tim lapangan IT/GS.
+            1,000+ Dea Bakery employees across 56+ outlets depend on location-bound fingerprint
+            machines for attendance — a system that dead-ends for anyone who doesn't sit in
+            one place all day: the flying team, area managers, auditors, and the IT/GS field team.
           </p>
           <div className="bg-accent/5 border border-accent/20 rounded-lg px-4 py-3 mt-2">
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Peran saya adalah mengoordinasikan rollout lintas tiga sistem yang dibangun oleh
-              empat tim — menyusun urutan pekerjaan, menjaga cakupan agar tidak melebar
-              di tengah build, dan memastikan setiap status report membedakan dengan jelas mana
-              yang sudah live dan mana yang masih dalam sprint.
+              My role is to coordinate a rollout across three systems built by four teams —
+              sequencing the work, keeping scope from creeping mid-build, and making sure every
+              status report clearly distinguishes what is already live from what is still in
+              sprint.
             </p>
           </div>
         </SectionBlock>
 
-        {/* 02 — Masalah */}
-        <SectionBlock label="02 — Masalah" index={1}>
+        {/* 02 — Problem */}
+        <SectionBlock label="02 — Problem" index={1}>
           <p className="text-sm text-muted-foreground mb-4">
-            Tiga risiko koordinasi berdiri di antara desain yang baik dan sistem yang bisa dipercaya leadership:
+            Three coordination risks stand between a good design and a system leadership can trust:
           </p>
           <div className="space-y-3">
             {[
               {
                 icon: "📋",
-                label: "Tidak Ada Batasan Cakupan Tertulis",
-                desc: "Setiap pertanyaan baru soal radius GPS, aturan cuti, atau pengecualian staf lapangan membuka ulang debat desain yang sama — tidak ada garis yang sudah disepakati soal mana yang sudah diputuskan dan mana yang masih terbuka",
+                label: "No Written Scope Boundaries",
+                desc: "Every new question about GPS radius, leave rules, or field-staff exceptions reopens the same design debate — there is no agreed line on what has been decided and what is still open",
               },
               {
                 icon: "🔗",
-                label: "Tiga Track, Satu Database Bersama",
-                desc: "Aplikasi mobile, dashboard HR, dan perencana outlet semuanya menulis ke tabel yang sama — perubahan skema atau keterlambatan di satu track bisa diam-diam memblokir pekerjaan sprint di track lain",
+                label: "Three Tracks, One Shared Database",
+                desc: "The mobile app, HR dashboard, and outlet planner all write to the same tables — a schema change or delay in one track can quietly block sprint work in another",
               },
               {
                 icon: "💰",
-                label: "Presensi Jadi Dasar Penggajian",
-                desc: "Kesalahan langkah di rollout ini bukan cuma merusak satu layar — ia berisiko ke akurasi penggajian, sehingga update status harus akurat, tidak boleh optimis berlebihan",
+                label: "Attendance Feeds Payroll",
+                desc: "A misstep in this rollout doesn't just break a screen — it puts payroll accuracy at risk, so status updates must be accurate, never overly optimistic",
               },
             ].map((item) => (
               <div key={item.label} className="flex gap-4 bg-card rounded-xl p-4 border border-border">
@@ -103,27 +103,27 @@ const ProjectPMOnlineAttendance = () => {
           </div>
         </SectionBlock>
 
-        {/* 03 — Yang Saya Koordinasikan */}
-        <SectionBlock label="03 — Yang Saya Koordinasikan" index={2}>
+        {/* 03 — What I Coordinated */}
+        <SectionBlock label="03 — What I Coordinated" index={2}>
           <p className="text-sm text-muted-foreground mb-4">
-            Tiga mekanisme koordinasi yang menjaga rollout multi-tim dan multi-sistem ini tetap berjalan tanpa kehilangan kendali atas cakupan maupun akurasi:
+            Three coordination mechanisms that kept this multi-team, multi-system rollout moving without losing control of either scope or accuracy:
           </p>
           <div className="space-y-3">
             {[
               {
                 num: "01",
-                title: "Dokumen Batasan Cakupan (§0)",
-                desc: "Sebelum desain dimulai, menuliskan lebih dulu Masalah, Kenapa Sekarang, Siapa yang Kena, Batas Keras, dan Di Luar Cakupan — dengan aturan eksplisit bahwa begitu §0 disepakati, tim bisa mendesain bebas di dalamnya tanpa perlu mengecek ulang batasan di setiap keputusan.",
+                title: "Scope Boundary Document (§0)",
+                desc: "Before design began, writing down the Problem, Why Now, Who's Affected, Hard Boundaries, and Out of Scope first — with an explicit rule that once §0 is agreed, the team can design freely within it without rechecking the boundaries on every decision.",
               },
               {
                 num: "02",
-                title: "Menyusun Urutan 153 Story Point Lintas 3 Track",
-                desc: "Membagi rollout jadi track yang diurutkan berdasarkan dependensi: Part A — penangkapan presensi mobile (77 SP), Part B — dashboard HR (50 SP), Part C — perencana shift outlet (26 SP). Mobile dirilis lebih dulu karena review HR dan perencanaan shift sama-sama bergantung pada baris presensi yang dihasilkannya.",
+                title: "Sequencing 153 Story Points Across 3 Tracks",
+                desc: "Splitting the rollout into tracks ordered by dependency: Part A — mobile attendance capture (77 SP), Part B — HR dashboard (50 SP), Part C — outlet shift planner (26 SP). Mobile shipped first because both HR review and shift planning depend on the attendance rows it produces.",
               },
               {
                 num: "03",
-                title: "Disiplin Pelaporan Live vs. Berjalan",
-                desc: "Setiap update ke stakeholder menarik garis tegas antara yang sudah ada di produksi dan yang masih dalam sprint — termasuk menahan estimasi penghematan biaya ±Rp16,5 juta/tahun sebagai \"potensi\", bukan \"proyeksi\", sampai seluruh gerbang produksi di ketiga track tertutup.",
+                title: "Live vs. In-Progress Reporting Discipline",
+                desc: "Every stakeholder update draws a hard line between what is in production and what is still in sprint — including holding the estimated cost saving of ±Rp16.5 million/year as \"potential,\" not \"projected,\" until all production gates across the three tracks have closed.",
               },
             ].map((item) => (
               <div key={item.num} className="flex gap-4 bg-card rounded-xl p-4 border border-border">
@@ -139,14 +139,14 @@ const ProjectPMOnlineAttendance = () => {
           </div>
         </SectionBlock>
 
-        {/* 04 — Ritme Koordinasi */}
-        <SectionBlock label="04 — Ritme Koordinasi" index={3}>
+        {/* 04 — Coordination Rhythm */}
+        <SectionBlock label="04 — Coordination Rhythm" index={3}>
           <div className="space-y-3">
             {[
-              { day: "Senin", action: "Sync lintas track — Mobile, Backend, dan Integration melaporkan status sprint terhadap rencana 153 SP" },
-              { day: "Rabu", action: "Cek dependensi — flag apa pun di satu track yang berpotensi memblokir track lain sebelum benar-benar terjadi" },
-              { day: "Jumat", action: "Update status ke stakeholder — pemisahan tegas \"live\" vs. \"berjalan\" per track, tanpa membulatkan ke atas" },
-              { day: "Per gerbang", action: "Review checklist go-live sebelum track mana pun berpindah dari sprint ke produksi" },
+              { day: "Monday", action: "Cross-track sync — Mobile, Backend, and Integration report sprint status against the 153 SP plan" },
+              { day: "Wednesday", action: "Dependency check — flag anything in one track that could block another before it actually happens" },
+              { day: "Friday", action: "Stakeholder status update — a hard split of \"live\" vs. \"in progress\" per track, with no rounding up" },
+              { day: "Per gate", action: "Review the go-live checklist before any track moves from sprint to production" },
             ].map((item) => (
               <div key={item.day} className="flex items-start gap-4 bg-card rounded-xl px-4 py-3 border border-border">
                 <span className="font-display font-semibold text-xs text-accent whitespace-nowrap w-20 mt-0.5">{item.day}</span>
@@ -156,20 +156,20 @@ const ProjectPMOnlineAttendance = () => {
           </div>
         </SectionBlock>
 
-        {/* 05 — Cakupan */}
-        <SectionBlock label="05 — Cakupan" index={4}>
+        {/* 05 — Scope */}
+        <SectionBlock label="05 — Scope" index={4}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-card rounded-xl p-4 border border-border">
               <p className="font-display font-semibold text-xs tracking-widest uppercase text-accent mb-3">
-                Masuk Cakupan
+                In Scope
               </p>
               <ul className="space-y-2">
                 {[
-                  "Dokumen batasan cakupan (§0)",
-                  "Peta dependensi lintas 3 sistem",
-                  "Penyusunan urutan sprint (153 SP total)",
-                  "Checklist gerbang go-live untuk Part A",
-                  "Pelaporan status ke stakeholder",
+                  "Scope boundary document (§0)",
+                  "Dependency map across 3 systems",
+                  "Sprint sequencing (153 SP total)",
+                  "Go-live gate checklist for Part A",
+                  "Stakeholder status reporting",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
                     <span className="text-accent font-bold mt-0.5">✓</span>
@@ -180,13 +180,13 @@ const ProjectPMOnlineAttendance = () => {
             </div>
             <div className="bg-card rounded-xl p-4 border border-border">
               <p className="font-display font-semibold text-xs tracking-widest uppercase text-muted-foreground mb-3">
-                Di Luar Cakupan
+                Out of Scope
               </p>
               <ul className="space-y-2">
                 {[
-                  { item: "Desain UI/UX di ketiga sistem", note: "Dipegang terpisah sebagai design track" },
-                  { item: "Penonaktifan mesin fingerprint", note: "Terhambat sampai Part B & C go-live" },
-                  { item: "Implementasi backend/API", note: "Dipegang tim engineering" },
+                  { item: "UI/UX design across all three systems", note: "Handled separately as the design track" },
+                  { item: "Fingerprint machine decommissioning", note: "Blocked until Part B & C go live" },
+                  { item: "Backend/API implementation", note: "Owned by the engineering team" },
                 ].map(({ item, note }) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
                     <span className="text-muted-foreground font-bold mt-0.5">→</span>
@@ -204,18 +204,18 @@ const ProjectPMOnlineAttendance = () => {
         {/* 06 — Status */}
         <SectionBlock label="06 — Status" index={5}>
           <p className="text-sm text-muted-foreground mb-4">
-            Status per siklus pelaporan terakhir — dirilis bertahap, bukan sekaligus:
+            Status as of the latest reporting cycle — released in stages, not all at once:
           </p>
           <TrackProgress />
         </SectionBlock>
 
         {/* Dampak */}
-        <SectionBlock label="Dampak" index={6}>
+        <SectionBlock label="Impact" index={6}>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
             {[
-              { metric: "56+", label: "Outlet live dengan presensi mobile Part A" },
-              { metric: "153", label: "Story point tersusun lintas 3 track" },
-              { metric: "0", label: "Edit database tanpa audit sejak go-live" },
+              { metric: "56+", label: "Outlets live on Part A mobile attendance" },
+              { metric: "153", label: "Story points sequenced across 3 tracks" },
+              { metric: "0", label: "Unaudited database edits since go-live" },
             ].map((item) => (
               <div key={item.label} className="bg-card rounded-xl p-4 text-center border border-border">
                 <p className="text-3xl font-display font-bold text-accent">{item.metric}</p>
@@ -226,23 +226,22 @@ const ProjectPMOnlineAttendance = () => {
         </SectionBlock>
 
         {/* Refleksi */}
-        <SectionBlock label="Refleksi" index={7}>
+        <SectionBlock label="Reflection" index={7}>
           <p className="text-sm text-muted-foreground mb-4">
-            Bagian tersulit dari rollout ini bukan salah satu track-nya — melainkan sambungan
-            di antara ketiganya. Database yang dipakai bersama berarti satu keputusan di aturan
-            cuti HR bisa diam-diam merusak logika overlay perencana outlet beberapa minggu
-            kemudian kalau tidak dicek di titik sambungannya.
+            The hardest part of this rollout wasn't any single track — it was the seams
+            between all three. A shared database means one decision in the HR leave rules
+            can quietly break the outlet planner's overlay logic weeks later if it isn't
+            checked at the point where they connect.
           </p>
           <div className="bg-card rounded-xl p-5 border border-border">
             <p className="font-display font-semibold text-sm text-foreground mb-2">Key Takeaway</p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Batasan cakupan yang tertulis justru makin bernilai ketika proyek melibatkan
-              banyak tim, bukan makin tidak penting — itulah satu-satunya hal yang membuat empat
-              tim bisa bergerak paralel tanpa negosiasi ulang setiap hari soal apa yang sudah
-              diputuskan. Dan disiplin pelaporan itu terus bertambah nilainya: aturan "potensi,
-              bukan proyeksi" yang sama yang saya bawa dari proyek sebelumnya menjaga rollout
-              yang separuh sudah produksi dan separuh masih sprint tetap jujur ke leadership
-              sepanjang jalan.
+              Written scope boundaries become more valuable, not less, as a project involves
+              more teams — they were the only thing that let four teams move in parallel without
+              renegotiating what had already been decided every single day. And reporting
+              discipline keeps compounding in value: the same "potential, not projected" rule I
+              carried over from my previous project kept a rollout that was half in production
+              and half still in sprint honest with leadership all the way through.
             </p>
           </div>
         </SectionBlock>

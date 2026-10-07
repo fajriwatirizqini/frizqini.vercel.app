@@ -1,93 +1,93 @@
-# PM Project 02 — Optimasi Alur Kerja Produksi
+# PM Project 02 — Production Workflow Optimization
 
-**Proyek 05 · Assistant PM — Alur Kerja Produksi Bakery**
+**Project 05 · Assistant PM — Bakery Production Workflow**
 
-Merapikan penjadwalan produksi bakery dan koordinasi tim untuk meningkatkan ketepatan waktu pengiriman serta mengurangi miskomunikasi.
+Streamlining bakery production scheduling and team coordination to improve on-time delivery and reduce miscommunication.
 
 | | |
 |---|---|
-| **Peran** | Assistant Project Manager |
-| **Durasi** | 6–8 minggu |
-| **Tim** | PM, 1 asisten PM, ops lead, engineer, stakeholder |
-| **Produk** | Alur Kerja Produksi Bakery |
-| **Tag** | Assistant PM · Workflow Optimization · Scheduling · Cross-functional Coordination |
+| **Role** | Assistant Project Manager |
+| **Duration** | 6–8 weeks |
+| **Team** | PM, 1 assistant PM, ops lead, engineer, stakeholders |
+| **Product** | Bakery Production Workflow |
+| **Tags** | Assistant PM · Workflow Optimization · Scheduling · Cross-functional Coordination |
 
 ---
 
 ## TL;DR
 
-- **Masalah:** Penjadwalan dan koordinasi produksi sangat bergantung pada chat ad-hoc dan pencatatan manual. Seiring volume order meningkat, tim kehilangan visibilitas atas prioritas dan dependensi.
-- **Pendekatan:** Ritme kerja dan sistem tracking yang lebih terstruktur — pekerjaan disusun dalam hierarki bergaya Jira dengan tipe issue, penamaan, dan workflow yang konsisten.
-- **Peran saya:** Memegang lapisan eksekusi koordinasi untuk mendukung Project Manager — timeline, tracking tugas, notulen rapat, dan komunikasi lintas desainer, developer, dan stakeholder.
-- **Pelajaran utama:** Pengungkit terbesarnya bukan menambah rapat, melainkan membuat pekerjaan terlihat dan tidak ambigu.
+- **Problem:** Production scheduling and coordination relied heavily on ad-hoc chats and manual record-keeping. As order volume grew, the team lost visibility into priorities and dependencies.
+- **Approach:** A more structured working rhythm and tracking system — work organized in a Jira-style hierarchy with consistent issue types, naming, and workflows.
+- **My role:** Owned the coordination execution layer to support the Project Manager — timeline, task tracking, meeting notes, and communication across designers, developers, and stakeholders.
+- **Key lesson:** The biggest lever wasn't adding more meetings, but making the work visible and unambiguous.
 
 ---
 
-## 1. Ringkasan
+## 1. Summary
 
-Proyek ini berfokus mengoptimalkan alur kerja produksi untuk operasional bakery dengan meningkatkan visibilitas penjadwalan, tracking tugas, dan koordinasi lintas tim. Tujuannya membuat perencanaan produksi predictable dan lebih mudah dieksekusi sehari-hari.
-
----
-
-## 2. Peran Saya (Assistant PM)
-
-Saya mendukung Project Manager dengan memegang lapisan eksekusi koordinasi:
-
-- Mengoordinasikan timeline proyek dan tracking tugas agar milestone tetap sesuai jadwal
-- Menyimpan notulen rapat dan action item agar status proyek tetap terlihat jelas
-- Memfasilitasi komunikasi antara desainer, developer, dan stakeholder
-- Membantu mengurangi miskomunikasi dan mempercepat penyelesaian isu selama eksekusi
-- Meningkatkan efisiensi alur kerja tim lewat rutinitas dan tooling yang konsisten
+This project focused on optimizing the production workflow for bakery operations by improving scheduling visibility, task tracking, and cross-team coordination. The goal was to make production planning predictable and easier to execute day to day.
 
 ---
 
-## 3. Masalah
+## 2. My Role (Assistant PM)
 
-Penjadwalan dan koordinasi produksi sangat bergantung pada chat ad-hoc dan pencatatan manual. Seiring volume order meningkat, tim kehilangan visibilitas atas prioritas dan dependensi.
+I supported the Project Manager by owning the coordination execution layer:
 
-Masalah yang umum terjadi:
-
-- Prioritas produksi harian tidak jelas dan sering berubah mendadak
-- Tugas "macet" karena kepemilikan dan langkah berikutnya tidak eksplisit
-- Hasil rapat tidak konsisten diterjemahkan jadi work item yang bisa dilacak
-- Handoff lintas tim menyebabkan keterlambatan karena konteks atau requirement yang hilang
-
----
-
-## 4. Yang Kami Tingkatkan
-
-Kami memperkenalkan ritme kerja dan sistem tracking yang lebih terstruktur agar semua orang bisa melihat rencana, status, dan blocker sekilas pandang.
-
-- Standardisasi rutinitas perencanaan mingguan dan harian
-- Definisi milestone yang jelas dan checkpoint tracking
-- Satu sumber kebenaran untuk tugas, pemilik, dan due date
-- Jalur eskalasi yang lebih cepat untuk blocker dan perubahan prioritas
+- Coordinated the project timeline and task tracking to keep milestones on schedule
+- Kept meeting notes and action items so project status stayed clearly visible
+- Facilitated communication between designers, developers, and stakeholders
+- Helped reduce miscommunication and speed up issue resolution during execution
+- Improved team workflow efficiency through consistent routines and tooling
 
 ---
 
-## 5. Cara Saya Mengelolanya (Format Jira)
+## 3. Problem
 
-Untuk mengelola perencanaan dan eksekusi, saya membantu menyusun pekerjaan dalam hierarki bergaya Jira, dengan tipe issue, penamaan, dan workflow yang konsisten.
+Production scheduling and coordination relied heavily on ad-hoc chats and manual record-keeping. As order volume grew, the team lost visibility into priorities and dependencies.
 
-### Hierarki issue
+Common problems:
 
-Epic → Story → Task/Sub-task (dengan pemilik, due date, dan acceptance criteria yang jelas).
+- Daily production priorities were unclear and often changed abruptly
+- Tasks got "stuck" because ownership and next steps weren't explicit
+- Meeting outcomes weren't consistently translated into trackable work items
+- Cross-team handoffs caused delays because context or requirements were lost
 
-| Tipe | Contoh |
+---
+
+## 4. What We Improved
+
+We introduced a more structured working rhythm and tracking system so everyone could see the plan, status, and blockers at a glance.
+
+- Standardized weekly and daily planning routines
+- Clear milestone definitions and tracking checkpoints
+- A single source of truth for tasks, owners, and due dates
+- A faster escalation path for blockers and priority changes
+
+---
+
+## 5. How I Managed It (Jira Format)
+
+To manage planning and execution, I helped structure the work in a Jira-style hierarchy, with consistent issue types, naming, and workflows.
+
+### Issue hierarchy
+
+Epic → Story → Task/Sub-task (with a clear owner, due date, and acceptance criteria).
+
+| Type | Example |
 |---|---|
-| **Epic** | Penjadwalan Produksi & Perencanaan Kapasitas |
-| **Story** | Membuat template rencana produksi mingguan |
-| **Task** | Menentukan aturan kapasitas shift per lini produk |
-| **Sub-task** | Validasi aturan bersama ops lead dan perbarui dokumentasi |
+| **Epic** | Production Scheduling & Capacity Planning |
+| **Story** | Create a weekly production plan template |
+| **Task** | Define shift capacity rules per product line |
+| **Sub-task** | Validate the rules with the ops lead and update the documentation |
 
 ```mermaid
 flowchart TD
-    E[Epic<br/>Penjadwalan Produksi & Perencanaan Kapasitas] --> S[Story<br/>Membuat template rencana produksi mingguan]
-    S --> T[Task<br/>Menentukan aturan kapasitas shift per lini produk]
-    T --> ST[Sub-task<br/>Validasi aturan bersama ops lead dan perbarui dokumentasi]
+    E[Epic<br/>Production Scheduling & Capacity Planning] --> S[Story<br/>Create a weekly production plan template]
+    S --> T[Task<br/>Define shift capacity rules per product line]
+    T --> ST[Sub-task<br/>Validate the rules with the ops lead and update the documentation]
 ```
 
-### Alur board (kolom)
+### Board flow (columns)
 
 Backlog → Ready → In Progress → Blocked → In Review → Done
 
@@ -96,47 +96,47 @@ flowchart LR
     A[Backlog] --> B[Ready] --> C[In Progress] --> D[Blocked] --> E[In Review] --> F[Done]
 ```
 
-| Kolom | Ketentuan |
+| Column | Criteria |
 |---|---|
-| **Ready** | Sudah discope, pemilik ditentukan, due date ditetapkan |
-| **Blocked** | Alasan blocker dicatat + langkah berikutnya + ETA |
-| **In Review** | Review dan sign-off dari stakeholder/PM |
+| **Ready** | Scoped, owner assigned, due date set |
+| **Blocked** | Blocker reason logged + next step + ETA |
+| **In Review** | Review and sign-off from stakeholders/PM |
 
-### Sprint / ritme kerja
+### Sprint / working rhythm
 
-- **Perencanaan mingguan:** mengonfirmasi prioritas, kapasitas, dan target milestone
-- **Check-in harian:** meninjau "In Progress / Blocked" dan menugaskan ulang bila perlu
-- **Review mingguan:** demo/ringkasan apa yang selesai, apa yang meleset, dan kenapa
+- **Weekly planning:** confirm priorities, capacity, and milestone targets
+- **Daily check-in:** review "In Progress / Blocked" and reassign when needed
+- **Weekly review:** demo/summary of what was completed, what slipped, and why
 
-### Format ticket (template)
+### Ticket format (template)
 
-Memakai struktur yang konsisten agar tugas actionable dan mengurangi bolak-balik.
+Using a consistent structure to keep tasks actionable and cut down on back-and-forth.
 
-| Field | Isi |
+| Field | Content |
 |---|---|
-| **Summary** | Kata kerja + hasil (mis. "Tentukan aturan jadwal bake harian") |
-| **Description** | Konteks + batasan + tautan ke notulen |
-| **Acceptance criteria** | Daftar poin "selesai berarti…" |
-| **Owner** | Satu DRI + kolaborator |
-| **Due date** | Terikat ke milestone, bukan "kalau sempat" |
+| **Summary** | Verb + outcome (e.g. "Define daily bake schedule rules") |
+| **Description** | Context + constraints + link to meeting notes |
+| **Acceptance criteria** | A list of "done means…" points |
+| **Owner** | One DRI + collaborators |
+| **Due date** | Tied to a milestone, not "whenever we get to it" |
 
-### Notulen rapat → aksi di Jira
+### Meeting notes → actions in Jira
 
-Setelah setiap rapat, saya mencatat keputusan dan mengonversinya jadi ticket dengan pemilik dan tanggal. Ini memberi stakeholder visibilitas status yang jelas tanpa perlu follow-up tambahan.
+After every meeting, I recorded the decisions and converted them into tickets with an owner and a date. This gave stakeholders clear visibility into status without needing extra follow-ups.
 
 ---
 
-## 6. Dampak
+## 6. Impact
 
-Hasil yang kami dorong lewat perencanaan dan koordinasi yang lebih jelas:
+Outcomes we drove through clearer planning and coordination:
 
-- Milestone proyek selesai sesuai jadwal lewat tracking dan follow-up yang terstruktur
-- Miskomunikasi berkurang lewat satu sumber kebenaran dan kepemilikan yang eksplisit
-- Penyelesaian isu lebih cepat lewat blocker yang terlihat dan rutinitas eskalasi
-- Efisiensi alur kerja tim meningkat lewat perencanaan dan dokumentasi yang berulang
+- Project milestones were completed on schedule through structured tracking and follow-up
+- Miscommunication decreased through a single source of truth and explicit ownership
+- Issues were resolved faster through visible blockers and escalation routines
+- Team workflow efficiency improved through repeatable planning and documentation
 
 ---
 
-## 7. Refleksi
+## 7. Reflection
 
-Pengungkit terbesarnya bukan menambah rapat — melainkan membuat pekerjaan terlihat dan tidak ambigu. Struktur Jira yang konsisten, kepemilikan yang jelas, dan follow-up yang disiplin menciptakan eksekusi yang lebih lancar dan alignment yang lebih baik lintas tim.
+The biggest lever wasn't adding more meetings — it was making the work visible and unambiguous. A consistent Jira structure, clear ownership, and disciplined follow-up created smoother execution and better alignment across teams.

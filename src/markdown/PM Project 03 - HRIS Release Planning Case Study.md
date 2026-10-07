@@ -1,88 +1,88 @@
-# PM Project 03 — Menyusun Proposal Kedua: Rilis Bertahap Fitur HRIS Personal Account
+# PM Project 03 — Writing the Second Proposal: Phased Release of the HRIS Personal Account Feature
 
-**Proyek APM — 01 · Dea Bakery HRIS — Personal Account**
+**APM Project — 01 · Dea Bakery HRIS — Personal Account**
 
-Proyek pertama saya sebagai Assistant Project Manager di Dea Bakery — mengubah proposal full release yang tidak realistis jadi rencana partial release yang bisa dieksekusi tim kecil lintas Figma, frontend, backend, dan QA dari September hingga Desember 2024.
+My first project as an Assistant Project Manager at Dea Bakery — turning an unrealistic full-release proposal into a partial-release plan that a small cross-functional team across Figma, frontend, backend, and QA could execute from September to December 2024.
 
 | | |
 |---|---|
-| **Durasi** | Sep – Des 2024 (proyek Assistant PM pertama) |
-| **Tim** | 5 orang — Figma, Frontend, Backend, QA |
-| **Peran** | Assistant Project Manager |
-| **Produk** | Dea Bakery HRIS — Personal Account |
-| **Tag** | Assistant PM · Release Planning · Figma · Cross-functional Coordination · HR Tech |
+| **Duration** | Sep – Dec 2024 (my first Assistant PM project) |
+| **Team** | 5 people — Figma, Frontend, Backend, QA |
+| **Role** | Assistant Project Manager |
+| **Product** | Dea Bakery HRIS — Personal Account |
+| **Tags** | Assistant PM · Release Planning · Figma · Cross-functional Coordination · HR Tech |
 
 ---
 
 ## TL;DR
 
-- **Masalah:** Proposal pertama HRIS Personal Account mengusulkan merilis seluruh fitur sekaligus — tidak sesuai kapasitas tim, tanpa prioritas rilis, dan tanpa rencana eksekusi bulanan.
-- **Solusi:** Proposal kedua berupa **partial release** — sepuluh fitur dipecah jadi dua kelompok, dengan satu PIC per tahap kerja per bulan dan rentang persentase progres per orang.
-- **Dampak:** **6** fitur live di rilis pertama (bukan sepuluh sekaligus) dan **4** fitur dipetakan rapi untuk rilis berikutnya.
-- **Pelajaran utama:** Keberanian menulis ulang proposal yang sudah disetujui begitu jelas tidak sesuai kapasitas tim — partial release terasa seperti mundur, tapi itu yang membuat rilis pertama benar-benar terjadi.
+- **Problem:** The first HRIS Personal Account proposal suggested releasing all features at once — it did not fit team capacity, had no release priority, and had no monthly execution plan.
+- **Solution:** A second proposal built around a **partial release** — ten features split into two groups, with one PIC per work stage per month and a progress percentage range per person.
+- **Impact:** **6** features live in the first release (not ten at once) and **4** features neatly mapped out for the next release.
+- **Key lesson:** The courage to rewrite an already-approved proposal once it was clear it did not fit the team's capacity — a partial release felt like a step backward, but it is what made the first release actually happen.
 
 ---
 
-## 1. Konteks
+## 1. Context
 
-September 2024 adalah pertama kalinya saya memegang peran Assistant Project Manager di Dea Bakery. Proposal pertama untuk sistem HRIS (Personal Account) — payslip, cuti, SPKL, voucher, hingga data karyawan — mengusulkan merilis seluruh fitur sekaligus.
+September 2024 was the first time I held the Assistant Project Manager role at Dea Bakery. The first proposal for the HRIS system (Personal Account) — payslips, leave, SPKL (overtime work orders), vouchers, and employee data — proposed releasing all features at once.
 
-> Peran saya adalah menulis ulang rencana itu jadi proposal kedua: rilis bertahap yang benar-benar bisa dieksekusi lima orang, lalu mengoordinasikan siapa mengerjakan apa dari bulan ke bulan sampai rilis pertama tercapai.
+> My role was to rewrite that plan into a second proposal: a phased release that five people could actually execute, and then to coordinate who worked on what from month to month until the first release was reached.
 
 ---
 
-## 2. Masalah
+## 2. Problem
 
-Tiga celah yang membuat proposal pertama sulit dieksekusi:
+Three gaps that made the first proposal hard to execute:
 
-| | Celah | Deskripsi |
+| | Gap | Description |
 |---|---|---|
-| 📦 | **Full Release Tidak Sesuai Kapasitas Tim** | Proposal pertama mencakup sepuluh fitur sekaligus — payslip & BPJS, cuti, SPKL, voucher, Quran, data karyawan, chat, penilaian karyawan, Dea Woman — padahal tim frontend dan backend hanya diisi 2–3 orang dengan porsi kerja yang harus dibagi |
-| 🎯 | **Tidak Ada Prioritas Rilis** | Tanpa garis pemisah, tim berisiko mengerjakan sepuluh fitur paralel tanpa arah — memperlambat semuanya alih-alih menuntaskan yang paling dibutuhkan karyawan lebih dulu |
-| 🗓️ | **Rencana Eksekusi Bulanan Belum Ada** | Proposal pertama cuma daftar fitur — belum memetakan siapa mengerjakan prototyping, siapa verifikasi, siapa build, siapa testing, atau kapan masing-masing harus selesai |
+| 📦 | **Full Release Did Not Fit Team Capacity** | The first proposal covered ten features at once — payslips & BPJS (national health and employment insurance), leave, SPKL, vouchers, Quran, employee data, chat, employee evaluation, Dea Woman — even though the frontend and backend teams had only 2–3 people each, with workloads that had to be shared |
+| 🎯 | **No Release Priority** | Without a dividing line, the team risked working on ten features in parallel with no direction — slowing everything down instead of finishing what employees needed most first |
+| 🗓️ | **No Monthly Execution Plan** | The first proposal was just a list of features — it did not map out who would do prototyping, who would handle verification, who would build, who would test, or when each had to be done |
 
 ---
 
-## 3. Yang Saya Susun
+## 3. What I Put Together
 
-Tiga hal yang saya susun untuk mengubah proposal jadi rencana yang bisa dieksekusi:
+Three things I put together to turn the proposal into an executable plan:
 
-### 01 — Proposal Kedua: Partial Release
+### 01 — Second Proposal: Partial Release
 
-Memecah sepuluh fitur jadi dua kelompok: **Released Features** (Slip Gaji & BPJS, Izin Cuti, SPKL, Voucher/Beras/Saudara Asuh, Quran tanpa dashboard, Data Karyawan) sebagai prioritas rilis pertama, dan **Immediate Release Features** (Chats, Al-Quran Full Feature, Penilaian Karyawan, Dea Woman) yang disusun untuk rilis berikutnya.
+Splitting the ten features into two groups: **Released Features** (Payslip & BPJS, Leave Requests, SPKL, Vouchers/Rice/Saudara Asuh (foster sibling program), Quran without dashboard, Employee Data) as the first-release priority, and **Immediate Release Features** (Chats, Al-Quran Full Feature, Employee Evaluation, Dea Woman) planned for the next release.
 
-### 02 — Person-in-Charge per Bulan
+### 02 — Person-in-Charge per Month
 
-Memetakan satu pemilik yang jelas untuk setiap tahap kerja per bulan — dari Figma prototyping di Oktober, build frontend/backend di November, sampai testing dan finishing di Desember — sehingga tidak ada fitur yang berjalan tanpa penanggung jawab.
+Mapping one clear owner to each work stage per month — from Figma prototyping in October, frontend/backend build in November, to testing and finishing in December — so that no feature moves forward without someone accountable.
 
-### 03 — Progress Percentage per Orang
+### 03 — Progress Percentage per Person
 
-Setiap PIC diberi rentang persentase kerjanya sendiri (mis. 1%–30%, 40%–100%) sehingga saya bisa melihat siapa yang mepet target dan siapa yang masih di tahap awal, tanpa menunggu laporan status manual.
+Each PIC was given their own percentage range of work (e.g. 1%–30%, 40%–100%) so I could see who was close to their target and who was still at an early stage, without waiting for a manual status report.
 
 ---
 
-## 4. Rencana Eksekusi per Bulan
+## 4. Monthly Execution Plan
 
-Dari proposal ke eksekusi — setiap bulan punya PIC dan tahap kerja yang jelas:
+From proposal to execution — each month had a clear PIC and work stage:
 
-**Oktober 2024**
+**October 2024**
 
-| Nama | Tugas |
+| Name | Task |
 |---|---|
 | Fajriwati Qoyyum Rizqini | Figma Prototyping |
 | Ilham Muhammad Waspada | Personal Account Verification |
 
 **November 2024**
 
-| Nama | Tugas |
+| Name | Task |
 |---|---|
 | Nurrahmah Juniar Djazuli | Frontend Template (40% – 100%) |
 | Gilby Dhilega Yodiaz | Frontend (1% – 30%) |
 | Muhammad Dio Reyhans | Backend (1% – 30%) |
 
-**Desember 2024**
+**December 2024**
 
-| Nama | Tugas |
+| Name | Task |
 |---|---|
 | Nurrahmah Juniar Djazuli | Testing |
 | Gilby Dhilega Yodiaz | Finishing |
@@ -91,45 +91,45 @@ Dari proposal ke eksekusi — setiap bulan punya PIC dan tahap kerja yang jelas:
 
 ---
 
-## 5. Cakupan Rilis
+## 5. Release Scope
 
 ```mermaid
 flowchart LR
-    A[Proposal pertama<br/>full release, sepuluh fitur] --> B[Proposal kedua<br/>partial release]
-    B --> C[Rilis Pertama<br/>Released Features]
-    B --> D[Rilis Berikutnya<br/>Immediate Release Features]
+    A[First proposal<br/>full release, ten features] --> B[Second proposal<br/>partial release]
+    B --> C[First Release<br/>Released Features]
+    B --> D[Next Release<br/>Immediate Release Features]
 ```
 
-### Rilis Pertama (Released Features)
+### First Release (Released Features)
 
-- ✓ Slip Gaji & BPJS
-- ✓ Izin Cuti
+- ✓ Payslip & BPJS
+- ✓ Leave Requests
 - ✓ SPKL
-- ✓ Voucher, Beras, dan Saudara Asuh
+- ✓ Vouchers, Rice, and Saudara Asuh
 - ✓ Quran (No Dashboard)
-- ✓ Data Karyawan
+- ✓ Employee Data
 
-### Rilis Berikutnya (Immediate Release Features)
+### Next Release (Immediate Release Features)
 
-- → Chats — Menyusul di rilis kedua
-- → Al-Quran Full Feature — Menyusul di rilis kedua
-- → Penilaian Karyawan — Menyusul di rilis kedua
-- → Dea Woman — Menyusul di rilis kedua
+- → Chats — Follows in the second release
+- → Al-Quran Full Feature — Follows in the second release
+- → Employee Evaluation — Follows in the second release
+- → Dea Woman — Follows in the second release
 
 ---
 
-## 6. Dampak
+## 6. Impact
 
-| Metrik | Arti |
+| Metric | Meaning |
 |---|---|
-| **6** | Fitur live di rilis pertama, bukan sepuluh sekaligus |
-| **4** | Fitur dipetakan rapi untuk rilis berikutnya |
-| **Sep 2024** | Titik awal karier saya sebagai Assistant PM |
+| **6** | Features live in the first release, not ten at once |
+| **4** | Features neatly mapped out for the next release |
+| **Sep 2024** | Where my Assistant PM career began |
 
 ---
 
-## 7. Refleksi
+## 7. Reflection
 
-Pelajaran pertama saya sebagai Assistant PM bukan soal tool atau template — melainkan keberanian menulis ulang proposal yang sudah disetujui begitu jelas tidak sesuai kapasitas tim. Partial release terasa seperti mundur, tapi itu yang membuat rilis pertama benar-benar terjadi.
+My first lesson as an Assistant PM was not about tools or templates — it was about having the courage to rewrite an already-approved proposal once it was clear it did not fit the team's capacity. A partial release felt like a step backward, but it is what made the first release actually happen.
 
-**Key Takeaway:** Memisahkan "harus rilis sekarang" dari "boleh menyusul" adalah bentuk paling sederhana dari batasan cakupan — pola yang sama yang kemudian saya tulis lebih formal sebagai dokumen §0 di proyek Online Attendance. Prinsipnya sudah ada sejak proyek pertama ini, hanya belum punya nama.
+**Key Takeaway:** Separating "must ship now" from "can follow later" is the simplest form of scope boundary — the same pattern I later wrote up more formally as the §0 document in the Online Attendance project. The principle was there from this very first project; it just did not have a name yet.
