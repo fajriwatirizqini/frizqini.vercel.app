@@ -1,10 +1,10 @@
-# Project 02 — Bringing a Personal HR App to Dea Bakery Employees
+# Project 02 — One HR App for Dea Bakery Employees: Four Design Decisions and Their Proof
 
 **Project 02 · HR Personal App — Dea Bakery**
 
-A company mobile app that puts every employee's payslips, attendance, and benefits directly in their hands — reducing HR's repetitive workload while giving staff direct, on-demand access to their own work data.
+A company mobile app for payslips, attendance, and benefits. This case study shows what I chose, what I rejected, what supports each call, and what is still unproven.
 
-| | |
+|  |  |
 |---|---|
 | **Role** | Product Designer |
 | **Duration** | Ongoing |
@@ -14,119 +14,133 @@ A company mobile app that puts every employee's payslips, attendance, and benefi
 
 ---
 
-## TL;DR
-
-- **Problem:** Staff had no central place for their personal work information — payslips by email, attendance in a physical logbook, and benefit requests via WhatsApp or verbally.
-- **Solution:** One employee-only mobile app with five self-service features: Digital Payslips, Online Attendance, Chat with HR, Benefit Requests & leave, and THR Info.
-- **Impact:** 5 self-service features released in Phase 1, 1 centralized app replacing spreadsheets & WhatsApp, and HR's manual workload decreased (↓).
-- **Key takeaway:** Designing for internal users is a different discipline — the only measure of success is whether the app makes someone's workday a little lighter.
-
----
-
 ## 1. Context
 
-As Dea Bakery grew from a walk-in bakery into a team-based operation, managing employee data through spreadsheets and WhatsApp became unsustainable.
+As Dea Bakery grew into a team-based operation, managing employee data through spreadsheets and WhatsApp became unsustainable. This app is built for employees to reach their own work data, on their own phones, without contacting HR.
 
-> This project is a company mobile app built specifically for employees — a personal tool for accessing their own work data, on their own phones, without having to contact HR.
-
----
+It is on public app stores but employee-only: only accounts already registered in the HR system can log in.
 
 ## 2. Problem
 
-Staff had no central place for their personal work information. Three recurring friction points:
+| Friction point | Previous situation |
+|---|---|
+| Payslip access | Sent by email each period. Older months meant searching the inbox or asking HR to resend. |
+| Attendance & leave | Recorded in a physical logbook. Hard to verify or dispute. |
+| Benefit requests | Sent by WhatsApp or verbally. Requests got lost, with no visible status. |
 
-| | Friction point | Previous situation |
+**How might we** give employees their own work data without making them ask HR for it?
+
+## 3. How Decisions Were Made
+
+Three rules guided the design:
+
+| Rule | Meaning |
+|---|---|
+| Clarity over feature completeness | What employees need is one tap away. |
+| One place for work data | No need to remember where to look. |
+| Ask without switching channels | Questions to HR stay inside the app. |
+
+The support for these calls is the recorded friction in the old process. User testing and usage data are not part of it yet.
+
+## 4. Decision 1: One app for all work data
+
+**The question:** Should each need keep its own channel, or move into one place?
+
+| Option | Verdict | Why |
 |---|---|---|
-| 📄 | **Payslip Access** | Sent by email each period — no on-demand access; previous months required searching the inbox or asking HR to resend |
-| 📋 | **Attendance & Leave** | Recorded in a physical logbook — hard to verify or dispute independently |
-| 💬 | **Benefit Requests** | Submitted via WhatsApp or verbally — causing requests to get lost with no visibility into their status |
+| Keep separate channels | Rejected | Email, logbook, and WhatsApp each need HR to find or confirm things. |
+| One employee app | **Chosen** | Payslips, attendance, leave, benefits, and THR in one place. |
 
----
+**Proof (current-process friction):** All three friction points come from information held where the employee cannot reach or track it.
 
-## 3. Scope & Constraints
+**Final call:** One app with self-service features, open only to registered employees.
 
-Available on public app stores, but functionally employee-only — access is restricted to logins from employee accounts already registered in the HR system.
+**Decided by:** Me as Product Designer, with the PM and stakeholders.
 
-### Phase 1 — Released
+**Status:** Phase 1 released.
 
-- ✓ Digital Payslips
-- ✓ Online attendance — self-service check-in/check-out
-- ✓ Direct chat with HR for questions
-- ✓ Benefit & leave requests
-- ✓ THR Info
+## 5. Decision 2: The dashboard puts daily needs first
 
-### Phase 2 — Postponed
+**The question:** What should an employee reach first?
 
-- → Automated payroll calculation — *Payslip data is entered manually by HR*
-- → Performance review
+| Option | Verdict | Why |
+|---|---|---|
+| Every feature with equal weight | Rejected | Complete, but the employee has to search. |
+| Priority items up front | **Chosen** | Attendance button and quick menu on the first screen. |
 
----
+**Proof (design rule):** Clarity over feature completeness: payslips, attendance, and benefits are one tap from Home.
 
-## 4. Design Approach
+**Final call:** Home shows the attendance call to action and a quick menu that includes payslips and benefits.
 
-**01 — Information Clarity Over Feature Completeness**
-The dashboard surfaces payslips, attendance, and benefits first — employees find what they need in one tap.
+**Trade-off:** An active voucher card sits above attendance, so attendance is not the very first item.
 
-**02 — Consolidating Work Data in One Place**
-Payslips that used to arrive by email, attendance kept in a physical logbook, and benefit requests sent via WhatsApp are unified in one app — employees no longer need to remember where to look.
+**Decided by:** Me, as Product Designer.
 
-**03 — A Q&A Channel Without Switching Channels**
-Chat with HR lives directly inside the app — employees can ask about pay, leave, or benefits without switching to WhatsApp or visiting the office in person.
+**Status:** Phase 1 released.
 
----
-
-## 5. App Screens
-
-From the introductory walkthrough to the core everyday screens — attendance, attendance history, and the main employee dashboard.
-
-**Walkthrough — Location Detection**
-![Walkthrough — Location Detection screen — Dea Bakery HR Personal App](<../assets/Walkthrought - 1.svg>)
-Attendance is detected automatically as soon as an employee arrives at the outlet.
-
-**Walkthrough — Accurate History**
-![Walkthrough — Accurate History screen — Dea Bakery HR Personal App](<../assets/Walkthrought - 2.svg>)
-Clock-in and clock-out times, location, and work duration are recorded automatically.
-
-**Home**
 ![Home screen — Dea Bakery HR Personal App](<../assets/[V5] Presensi Online - Home Page.png>)
-Employee dashboard — vouchers, quick menu, attendance CTA.
 
-**Attendance**
-![Attendance screen — Dea Bakery HR Personal App](<../assets/Dashboard Absen - Checkout.png>)
-Check-in/check-out with a work session agenda.
+## 6. Decision 3: Chat with HR lives in the app
 
-**Attendance History**
-![Attendance History screen — Dea Bakery HR Personal App](<../assets/Dashboard Absen - History.png>)
-Attendance history with duration & status.
+**The question:** Where should an employee ask about pay, leave, or benefits?
 
----
+| Option | Verdict | Why |
+|---|---|---|
+| WhatsApp or an office visit | Rejected | The question is separated from the data it is about. |
+| Chat inside the app | **Chosen** | Ask in the same place the payslip or request lives. |
 
-## 6. Key Features
+**Proof (current-process friction):** Requests sent by WhatsApp or verbally got lost, with no visibility into their status.
 
-| Feature | Description |
-|---|---|
-| **Digital Payslips** | Monthly pay breakdown, on-demand, on their phone |
-| **Online Attendance** | Self-service check-in/check-out through the app — replacing the physical logbook |
-| **Chat with HR** | Ask HR directly about pay, leave, or benefits — no need for WhatsApp or an in-person visit |
-| **Benefit Requests** | Claims & leave requests in the app with a trackable approval status |
-| **THR Info** | Details of the religious holiday allowance (Tunjangan Hari Raya), self-serve ahead of Lebaran |
+**Final call:** Put direct chat with HR inside the app, and track benefit and leave requests with an approval status.
 
----
+**Decided by:** Me, as Product Designer.
 
-## 7. Impact
+**Status:** Phase 1 released.
 
-| Metric | Meaning |
-|---|---|
-| **5** | Self-service features released |
-| **1** | Centralized app replacing spreadsheets & WhatsApp |
-| **↓** | HR manual workload |
+## 7. Decision 4: Ship self-service before automating payroll
 
----
+**The question:** Does payslip access have to wait for automated payroll?
 
-## 8. Reflection
+| Option | Verdict | Why |
+|---|---|---|
+| Automate payroll first | Rejected | Removes manual entry, but delays access for employees. |
+| Manual entry by HR, automate later | **Chosen** | Employees get on-demand payslips in Phase 1. |
 
-Internal tools are easy to deprioritize — their cost of friction stays invisible until it piles up: wasted HR time, frustrated employees, and a quiet signal that the company isn't investing in its own people.
+**Proof (phase scope):** Automated payroll calculation and performance review are postponed to Phase 2.
 
-### Key Takeaway
+**Final call:** Release five self-service features first.
 
-Designing for internal users is a different discipline — there are no conversion metrics, no competitors to benchmark against. The only measure of success is whether the app makes someone's workday a little lighter. For a growing bakery running HR over WhatsApp, that standard is both simple and meaningful.
+**Trade-off:** HR still enters payslip data by hand.
+
+**Decided by:** The project team.
+
+**Status:** Phase 1 released. Phase 2 postponed.
+
+## 8. Rest of the App
+
+Attendance later grew into its own project: [Chocoa Online Attendance (Project 05)](/project/online-attendance-system).
+
+![Walkthrough — Location Detection](<../assets/Walkthrought - 1.svg>)
+
+![Walkthrough — Accurate History](<../assets/Walkthrought - 2.svg>)
+
+![Attendance](<../assets/Dashboard Absen - Checkout.png>)
+
+![Attendance History](<../assets/Dashboard Absen - History.png>)
+
+## 9. Proven and Not Yet Proven
+
+| Decision | Support so far | Still to measure |
+|---|---|---|
+| One app | Current-process friction; released | Share of employees using the app each month |
+| Priority dashboard | Design rule; released | Time and taps to reach a payslip |
+| In-app HR chat | Current-process friction; released | HR questions still arriving on WhatsApp |
+| Self-service first | Phase scope; released | HR hours spent on payslip entry and resends |
+
+HR manual workload is reported as lower. No figure is recorded yet.
+
+## 10. Reflection
+
+**Internal tools are easy to deprioritize.** Their friction stays invisible until it piles up: wasted HR time and frustrated employees.
+
+**The measure is a lighter workday.** Next time, I would record a baseline before release, so that can be shown.

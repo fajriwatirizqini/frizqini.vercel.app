@@ -1,10 +1,10 @@
-# Project 01 — Transforming Dea Bakery's Reputation Through a Digital Customer Experience
+# Project 01 — A Digital Home for Dea Bakery's Reputation: Four Design Decisions and Their Proof
 
 **Project 01 · Mobile Order & Loyalty App — Dea Bakery**
 
-Designing a mobile order & loyalty app for a local bakery whose reputation has long been built organically — but whose ability to adapt to digital channels, including social media, has lagged behind customer expectations.
+A mobile order & loyalty app for a local bakery. This case study shows what I chose, what I rejected, what supports each call, and what is still unproven.
 
-| | |
+|  |  |
 |---|---|
 | **Client** | Dea Bakery |
 | **Category** | Mobile App, Loyalty System |
@@ -14,43 +14,15 @@ Designing a mobile order & loyalty app for a local bakery whose reputation has l
 
 ---
 
-## TL;DR
+## 1. Context
 
-- **Problem:** Dea Bakery's reputation was built through walk-ins, word of mouth, and WhatsApp broadcasts, but it had no digital "home" — no transaction history, no formal loyalty system, and the channels each ran on their own.
-- **Solution:** A 5-tab mobile app — Home, Menu, "Poin" (Points), "Belanja" (Orders), and "Akun" (Account) — that unifies loyalty, transactions, and the social media presence that previously ran separately.
-- **Impact (projected):** ↑ Trust, ↑ Loyalty, ↓ Channel Friction. The app is already live in its early rollout phase; results can only be measured as customer adoption grows.
-- **Key takeaway:** "Slow to adapt" isn't about a lack of effort or content, but about the absence of a place for an already-trusted reputation to live digitally — the heart of this project is designing a digital home for an existing reputation, not building a reputation from scratch.
+Dea Bakery built its reputation through walk-in customers, word of mouth, and WhatsApp broadcasts. It had no digital home: no transaction history, no formal loyalty system, and channels that each ran on their own.
 
----
+The brief was broad: **build a mobile app that lets customers order bakery products.** I worked as Product Designer for 6 weeks (research and design), alongside 1 PM, 2 engineers, and 2 business stakeholders.
 
----
+## 2. Problem
 
-## 1. Introduction
-
-**Giving an organically trusted reputation a digital home.**
-
-Dea Bakery built its reputation the classic way — through walk-in customers, word of mouth, and WhatsApp broadcasts. This approach succeeded in building a personal closeness with longtime customers. But once customer expectations shifted toward a more structured experience, the gap started to show: a reputation built through direct interaction and social media had no digital "home" — no transaction history, no formal loyalty system, and the existing channels (walk-in, WhatsApp, social media) each ran on their own without being connected.
-
-The initial brief was broad: **build a mobile app that lets customers order bakery products.** But early discovery revealed a more fundamental problem — the business wasn't lacking in reputation or product quality. What was missing was a system that makes that reputation visible, recorded, and reliable in digital channels.
-
-- **Customers** — want real proof that their loyalty is remembered by the system, not just by someone who happens to recognize their face
-- **Business Owner** — wants one official channel that brings together loyalty, transactions, and the social media presence that already exists
-
-This tension — between a reputation that formed organically and a system that hadn't adapted to hold it — became the core design problem to solve.
-
----
-
-## 2. Project Scope
-
-A mobile order & loyalty app design project for iOS and Android. I worked as the Product Designer for 6 weeks (research and design), alongside 1 PM, 2 engineers, and 2 business stakeholders.
-
----
-
-## 3. The Challenge
-
-**Bringing an already-trusted reputation into a structured digital system.**
-
-An audit of the existing channels revealed four friction points that made digitization feel slow, even though the product and its reputation were already strong:
+The channel audit found four friction points:
 
 | Friction Point | Situation |
 |---|---|
@@ -59,23 +31,22 @@ An audit of the existing channels revealed four friction points that made digiti
 | **Fragmented Channels** | Orders go through WhatsApp, promos live on social media, complaints require showing up in person — customers have to remember which channel to use for which need. |
 | **Expectations Have Shifted** | Customers compare the experience with GrabFood, Shopee Food, and Tokopedia. Their tolerance for an unstructured experience has been calibrated high. |
 
-### Design Challenge
+**How might we** bring an organically trusted reputation into a structured digital system, without losing the personal trust that is its foundation?
 
-> "How might we bring an organically trusted reputation into a structured digital system — without losing the personal trust that is its foundation?"
+## 3. How Decisions Were Made
 
----
+Research combined competitive benchmarking (GrabFood, Tokopedia, Kopi Kenangan), an audit of walk-in, WhatsApp and social media, and stakeholder interviews with the bakery owner.
 
-## 4. Design Approach
+### Reputation Channel Audit — Pre-App Conditions
 
-**Designing through channel research, clear principles, and decisions with conscious trade-offs.**
+| Aspect | Before | Impact on Perception | Opportunity |
+|---|---|---|---|
+| 🧾 **Transaction History** | No structured records — orders were logged manually through WhatsApp chats | Neither customers nor the owner had proof of a transaction they could refer back to | A digital order history with statuses that can be tracked at any time |
+| 🏆 **Loyalty Program** | Loyalty was rewarded informally — no visible incentives or progress | Loyal customers didn't feel "remembered" by the system, only by the people | Points, member ranks, and rewards that are visible in real time |
+| 📞 **Contact Channels** | Scattered across walk-ins, WhatsApp broadcasts, and several different social accounts | Customers had to remember which channel to use for which need — a small, recurring friction | One official app as a single point of entry |
+| 📱 **Social Media Presence** | Active but running on its own, disconnected from the loyalty system and customer history | The reputation built on social media wasn't tied to the real transaction experience | Social media links integrated into the app's account page |
 
-### Understanding Channels & Customer Behavior
-
-The research phase combined competitive benchmarking across F&B apps (GrabFood, Tokopedia, Kopi Kenangan), an audit of the reputation channels already in use (walk-in, WhatsApp, social media), and stakeholder interviews with the bakery owner.
-
-The goal wasn't to collect a mountain of data — but to identify the smallest set of insights that most directly shaped design decisions.
-
-#### Key Insights
+### Key Insights
 
 **01 — Personal trust needs an equivalent form of digital proof** · *Digital Trust*
 The trust once built through walk-in interactions doesn't automatically carry over to digital. Customers look for equivalent proof — transaction history, order status, something they can refer back to.
@@ -89,22 +60,9 @@ Customers don't want to remember which route to take for what — order via WA, 
 **04 — Social media still matters — but as an entry point, not the center of the system** · *Channel Architecture*
 Social media is effective for reaching new customers, but it isn't built to store history or loyalty data. It needs to connect to one core system rather than stand alone.
 
-### Mapping the Reputation Channel Audit
+### Design Principles
 
-Before designing a solution, the state of each existing channel was mapped by aspect — to align with the business owner on what actually made digitization feel "slow to adapt", rather than leaving it as a vague impression.
-
-#### Reputation Channel Audit — Pre-App Conditions
-
-| Aspect | Before | Impact on Perception | Opportunity |
-|---|---|---|---|
-| 🧾 **Transaction History** | No structured records — orders were logged manually through WhatsApp chats | Neither customers nor the owner had proof of a transaction they could refer back to | A digital order history with statuses that can be tracked at any time |
-| 🏆 **Loyalty Program** | Loyalty was rewarded informally — no visible incentives or progress | Loyal customers didn't feel "remembered" by the system, only by the people | Points, member ranks, and rewards that are visible in real time |
-| 📞 **Contact Channels** | Scattered across walk-ins, WhatsApp broadcasts, and several different social accounts | Customers had to remember which channel to use for which need — a small, recurring friction | One official app as a single point of entry |
-| 📱 **Social Media Presence** | Active but running on its own, disconnected from the loyalty system and customer history | The reputation built on social media wasn't tied to the real transaction experience | Social media links integrated into the app's account page |
-
-### Establishing Design Principles
-
-Three principles were set at the start and used as a filter for every design decision throughout the project. When a new idea came up, it had to pass all three.
+Three principles were set at the start. A new idea had to pass all three:
 
 **1 — Traceable Trust**
 Every interaction — transactions, points, order status — must leave a trail that can be referred back to. Digital trust is built on proof, not verbal promises.
@@ -115,104 +73,110 @@ Customers shouldn't need to remember which route to take for what. Loyalty, tran
 **3 — Consistent from Walk-in to Digital**
 The personal warmth that defines Dea Bakery offline must still be felt in the digital experience — through a personal greeting, transparency, and fast responses.
 
-### Exploration & Design Decisions
+The proof behind each decision comes from this research. It is not usage data or customer testing.
 
-This exploration phase wasn't about producing option after option. Every design decision was tied to a specific customer behavior or business constraint — and each came with a conscious trade-off.
+## 4. Decision 1: Build a loyalty system, not only an ordering app
 
-#### Design Decision 01 — Loyalty Dashboard as the Entry Point
+**The question:** The brief asked for ordering. What problem should the app solve?
 
-- **Challenge:** Loyal customers had no way to see "how far along" their relationship with the bakery was — loyalty felt one-way and was never formally acknowledged.
-- **Decision:** Make the Home dashboard open with a personal greeting, the points balance, and a scan-to-earn CTA that is immediately visible — rather than leading with a product catalog.
-- **Design Rationale:** Putting loyalty at the main entry point sends the message that the relationship is remembered by the system, not just by a cashier who happens to recognize a face.
-- **Conscious Trade-off:** Featured products no longer appear on the first screen without scrolling. A conscious trade-off: prioritizing recognition of loyalty over direct sales for customers who have already come back.
+| Option | Verdict | Why |
+|---|---|---|
+| Catalog-and-order app | Rejected | Sells products, but gives no proof of loyalty and no history. It moves the old problem onto a new platform. |
+| Digital home for the reputation | **Chosen** | Ordering, plus visible loyalty, transaction history, and linked channels. |
 
-#### Design Decision 02 — Order History as Proof of Transparency
+**Proof (stakeholder interviews and channel audit):** Discovery showed the business was not lacking reputation or product quality. It lacked a system that makes the reputation visible and recorded.
 
-- **Challenge:** Without transaction records to refer to, small disputes over orders (quantity, price, status) were hard to resolve and eroded the trust already built through walk-ins.
-- **Decision:** Design the "Belanja" (Orders) tab as a complete history — order statuses ("Proses", "Berhasil", "Batal": In Progress, Completed, Cancelled), item details, and totals — that customers can always revisit.
-- **Design Rationale:** Transaction transparency is the digital form of the personal trust that used to happen face to face — customers know exactly what is happening with their order.
-- **Conscious Trade-off:** Showing transaction statuses explicitly (including cancelled ones) means failures are visible too, not hidden. This is deliberate: honest status builds more trust than an interface that always looks perfect.
+**Final call:** Design five tabs around trust: Home, Menu, Points, Orders, and Account.
 
-#### Design Decision 03 — Unifying Social Channels on the Account Page
+**Decided by:** Me, as Product Designer. I pushed back on the plain catalog-and-order direction.
 
-- **Challenge:** The reputation built on social media ran separately from the app — customers arriving from Instagram weren't automatically connected to the loyalty system, and vice versa.
-- **Decision:** Place Social Media links (Instagram, TikTok, YouTube, Facebook) directly on the "Akun" (Account) page, alongside core services such as "Alamat Tersimpan" (Saved Addresses) and "Pusat Layanan" (Help Center).
-- **Design Rationale:** Social media will stay a slow-to-adapt channel if it stands alone. Bringing it together with the core system in one place ties the reputation built there to the real transaction experience.
-- **Conscious Trade-off:** This isn't a solution that redesigns the content strategy itself — it only bridges existing channels. It's enough to close the connection gap, but the quality of the content on those channels remains a separate responsibility.
+**Status:** Live in early rollout.
 
----
+## 5. Decision 2: Home opens with loyalty
 
-## 5. Final Solution
+**The question:** What should a returning customer see first?
 
-**One digital home for loyalty, transactions, and social channels.**
+| Option | Verdict | Why |
+|---|---|---|
+| Product catalog first | Rejected | Serves direct sales, but the relationship stays invisible. |
+| Loyalty dashboard first | **Chosen** | Greeting, points balance, and scan-to-earn on the first screen. |
 
-Before this app existed, Dea Bakery's reputation lived in scattered places — the memories of loyal customers, easily lost WhatsApp chat histories, and social media accounts running on their own. Afterward, all of it has one digital home: a loyalty dashboard, transaction history, and social media links connected to each other across five core screens.
+**Proof (research insight):** Loyalty feels real when it is visible. Points and rank shown in real time convince more than a verbal promise that customers cannot track.
 
-**Home**
+**Final call:** Open with the greeting, points balance, and scan button.
+
+**Trade-off:** The product catalog is not on the first screen. Recognition comes before direct sales for customers who already came back.
+
+**Decided by:** Me, as Product Designer.
+
+**Status:** Live in early rollout.
+
 ![Home screen — Dea Bakery app](<../assets/Home V3.png>)
-Loyalty dashboard, points balance, promos, scan-to-earn.
 
-**Menu & Product Detail**
-![Menu & Product Detail screen — Dea Bakery app](<../assets/Product.png>)
-Category catalog, variants, and streamlined checkout.
+## 6. Decision 3: Show every order status, including cancelled
 
-**Points**
-![Points screen — Dea Bakery app](<../assets/Point - Hadiah.png>)
-Member rank, member code, progress, referral.
+**The question:** Should order history show the orders that failed?
 
-**Order History**
-![Order History screen — Dea Bakery app](<../assets/Belanja.png>)
-Transaction status — In Progress, Completed, Cancelled.
+| Option | Verdict | Why |
+|---|---|---|
+| Only successful orders | Rejected | Looks tidy, but hides what happened and leaves disputes unresolved. |
+| Full history with status | **Chosen** | In Progress, Completed, and Cancelled, with items and totals. |
 
-**Account**
+**Proof (channel audit and research insight):** Orders were logged by hand in WhatsApp chats, so neither side had proof to refer to. Trust from walk-ins does not carry over without equivalent digital proof.
+
+**Final call:** The Orders tab (Belanja) keeps a complete history customers can revisit.
+
+**Trade-off:** Failures are visible too. Honest status builds more trust than an interface that always looks perfect.
+
+**Decided by:** Me, as Product Designer.
+
+**Status:** Live in early rollout.
+
+![Order history screen — Dea Bakery app](<../assets/Belanja.png>)
+
+## 7. Decision 4: Social media is an entry point, not the center
+
+**The question:** How should the app relate to social media that already works on its own?
+
+| Option | Verdict | Why |
+|---|---|---|
+| Leave it separate | Rejected | The reputation built there stays disconnected from the transaction experience. |
+| Make it the center | Rejected | Social platforms are not built to store history or loyalty data. |
+| Link it from Account | **Chosen** | Instagram, TikTok, YouTube, and Facebook sit beside core services. |
+
+**Proof (channel audit and research insight):** Social media was active but disconnected. It is effective for reaching new customers, and needs to connect to one core system.
+
+**Final call:** Put social media links on the Account page.
+
+**Trade-off:** This leads from the app to social media. It does not yet bring social visitors into the app, and it does not change content strategy.
+
+**Decided by:** Me, as Product Designer.
+
+**Status:** Live in early rollout.
+
 ![Account screen — Dea Bakery app](<../assets/Akun.png>)
-Profile, services, and Social Media links.
 
-The final design delivers a 5-tab mobile experience — Home, Menu, "Poin" (Points), "Belanja" (Orders), and "Akun" (Account) — that unifies loyalty, transactions, and the social media presence that previously ran separately:
+## 8. Rest of the App
 
-| Feature | Description |
-|---|---|
-| **Loyalty-First Home Dashboard** | Home opens with a personal greeting and a real-time points balance — making loyalty visible from the moment the app opens. Promo banners and scan-to-earn give people a reason to engage even without an immediate intent to buy. |
-| **Catalog & Product Detail** | The Menu tab organizes products by category with search and location filters, complete with variant details and a streamlined checkout on the same screen. |
-| **Visible Points & Rewards** | The "Poin" (Points) tab shows member rank, member code, progress toward the next tier, and a referral code for sharing — making loyalty something visible, not just promised. |
-| **Connected History & Account** | The Orders tab ("Belanja") records every transaction with a transparent status. The Account tab ("Akun") brings customer service, saved addresses, and Social Media links together in one place. |
+![Menu & Product Detail screen — Dea Bakery app](<../assets/Product.png>)
 
-### Projected Impact
+![Points screen — Dea Bakery app](<../assets/Point - Hadiah.png>)
 
-The app is already live in its early rollout phase. The design rationale maps directly to outcomes that can be measured as customer adoption grows:
+## 9. Proven and Not Yet Proven
 
-#### User Impact
+The app is live in early rollout. Impact on trust, loyalty, and channel friction is projected, and can only be measured as adoption grows.
 
-| Metric | Meaning |
-|---|---|
-| **↑ Trust** | A transparent transaction history replaces manual records kept in chat |
-| **↑ Loyalty** | Points and rank visible in real time make loyalty feel acknowledged |
-| **↓ Channel Friction** | One app replaces the need to remember many different channels |
+| Decision | Support so far | Still to measure |
+|---|---|---|
+| Loyalty system | Owner interviews, channel audit | Returning customers who use the app again |
+| Loyalty-first Home | Research insight | Scan-to-earn use per visit |
+| Full order history | Channel audit, research insight | Order disputes before and after |
+| Social links | Channel audit, research insight | Taps on social links |
 
-#### Business Impact
+## 10. Reflection
 
-| Metric | Meaning |
-|---|---|
-| **Reputation** | The trust once built through walk-ins now has a consistent digital home |
-| **Connected Channels** | Social media becomes an entry point tied to the loyalty system, not something running on its own |
-| **Scale-Ready** | Centralized customer history and data — ready to inform further business decisions |
+**The real decision was how, not whether.** The question was how an existing reputation survives the move to digital, not whether an app was needed.
 
----
+**Honest status earns trust.** Showing cancelled orders is part of the proof the app offers.
 
-## 6. Reflection
-
-**Designing a digital home for an existing reputation, not building from scratch.**
-
-The biggest challenge in this project wasn't about features — it was about translating something intangible: a reputation that is organically trusted, into a structured digital system. The initial temptation was to build a standard catalog-and-order app without really thinking through how that existing trust would carry over.
-
-But an app that can only sell products, without delivering proof of loyalty and a history people can trust, just moves the old problem onto a new platform. I pushed back in that direction — not to add complexity, but to make sure the system truly addressed the root problem: channels slow to adapt, not merely the absence of an app.
-
-The real design decision was about *how* an existing reputation can survive the transition to digital, not *whether* an app was needed:
-
-- **Transparency:** Order History shows statuses as they are — including cancelled ones — because honest status builds more trust than an interface that always looks perfect.
-- **Recognition:** The loyalty dashboard puts points and rank at the main entry point, not buried in a menu — turning informal loyalty into something the system acknowledges.
-- **Channel Connection:** Social Media links on the Account page close the gap between the reputation built outside the app and the transaction experience inside it.
-
-#### Key Takeaway
-
-"Slow to adapt" here isn't about a lack of effort or content — the products and photography were already good enough. The problem was in the system: there was no place for an already-trusted reputation to live digitally. Designing a digital home for an existing reputation, rather than building a reputation from scratch, is the heart of this project.
+**Next time, test with customers before launch,** and record a baseline so projected impact can be checked.

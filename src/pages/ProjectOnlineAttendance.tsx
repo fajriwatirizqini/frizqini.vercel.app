@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import ProjectHeader from "@/components/ProjectHeader";
 import MetaRow from "@/components/MetaRow";
 import SectionBlock from "@/components/SectionBlock";
-import daftarPresensiSemua from "@/assets/Daftar Presensi.png";
+import { SimpleTable, Decision, Screen } from "@/components/CaseStudy";
+import checkoutScreen from "@/assets/Dashboard Absen - Checkout.png";
 import daftarPresensiPerluDiperiksa from "@/assets/Daftar Presensi-1.png";
 import detailPresensi from "@/assets/Detail Presensi.png";
 import tinjauPerbaikan from "@/assets/Antrean Perbaikan - Tinjau Perbaikan.png";
@@ -23,36 +24,6 @@ const PersonaGrid = () => (
         <p className="text-sm text-muted-foreground">{p.body}</p>
       </div>
     ))}
-  </div>
-);
-
-const ScaleTable = () => (
-  <div className="rounded-xl border border-border overflow-hidden text-sm">
-    <div className="overflow-x-auto">
-      <table className="w-full text-left">
-        <thead>
-          <tr className="border-b border-border bg-card">
-            {["Metric", "Value"].map((h) => (
-              <th key={h} className="px-4 py-2.5 font-display font-semibold text-xs text-foreground whitespace-nowrap">{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border">
-          {[
-            { m: "Active outlets", v: "56+" },
-            { m: "Employees nationwide", v: "1,000+" },
-            { m: "Check-in/out events per day", v: "≈ 4,000" },
-            { m: "Attendance rows per year", v: "≈ 1.5 million" },
-            { m: "Selfie volume per year", v: "≈ 85 GB" },
-          ].map((row) => (
-            <tr key={row.m} className="hover:bg-card/60 transition-colors">
-              <td className="px-4 py-3 text-foreground">{row.m}</td>
-              <td className="px-4 py-3 font-mono text-accent font-medium whitespace-nowrap">{row.v}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   </div>
 );
 
@@ -124,225 +95,6 @@ const TableOwnershipTable = () => (
   </div>
 );
 
-const PersonaWalkthroughTable = () => (
-  <div className="rounded-xl border border-border overflow-hidden text-sm">
-    <div className="overflow-x-auto">
-      <table className="w-full text-left">
-        <thead>
-          <tr className="border-b border-border bg-card">
-            {["Persona", "What was tested", "Findings that changed the design"].map((h) => (
-              <th key={h} className="px-4 py-2.5 font-display font-semibold text-xs text-foreground whitespace-nowrap">{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border">
-          {[
-            { p: "Tech-savvy staff", u: "Flow speed, tap count", f: "Segment-aware screen — one button, not a menu" },
-            { p: "New employee", u: "Onboarding, terminology", f: "Skippable 3–4 screen walkthrough + permanent \"?\" button" },
-            { p: "Driver aged 50+", u: "Touch target size, contrast, panic when errors occur", f: "Targets ≥48dp, WCAG AA contrast, a status strip that always explains" },
-          ].map((row) => (
-            <tr key={row.p} className="hover:bg-card/60 transition-colors align-top">
-              <td className="px-4 py-3 font-display font-medium text-foreground whitespace-nowrap">{row.p}</td>
-              <td className="px-4 py-3 text-muted-foreground">{row.u}</td>
-              <td className="px-4 py-3 text-accent">{row.f}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </div>
-);
-
-const TwoPhaseFlow = () => (
-  <div className="rounded-xl border border-border bg-card p-5 space-y-3">
-    <p className="font-display font-semibold text-xs tracking-widest uppercase text-muted-foreground">
-      Two-phase flow — separating the cheap from the expensive
-    </p>
-    <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-      <span className="px-3 py-1.5 rounded border border-border bg-secondary text-foreground">initiate — validate GPS/PIN/shift</span>
-      <span className="text-muted-foreground">→ &lt;400ms →</span>
-      <span className="px-3 py-1.5 rounded border border-accent/30 bg-accent/10 text-accent">open camera</span>
-      <span className="text-muted-foreground">→</span>
-      <span className="px-3 py-1.5 rounded border border-border bg-secondary text-foreground">confirm — upload selfie</span>
-      <span className="text-muted-foreground">→ &lt;1.5 s</span>
-    </div>
-    <p className="text-sm text-muted-foreground">
-      The camera opens only after all the cheap validations pass — employees never take a wasted selfie
-      because the PIN turned out to be wrong or the GPS wasn't yet within the radius.
-    </p>
-  </div>
-);
-
-const DesignSolutionCards = () => (
-  <div className="space-y-5">
-    {[
-      {
-        area: "Single-Action, Segment-Aware Screen",
-        challenge: "A single full-screen check-in form with many enabled/disabled buttons forces employees to re-read the whole screen every time to know which button applies today.",
-        decision: "The app fetches today's status first, then shows exactly one relevant action button — Check In only, Check Out only, or \"Done for today\" with no button at all (maximum 2 sessions/day for split shifts).",
-        rationale: "Called out explicitly in the spec as the single most beginner-friendly decision — and the most important to preserve in every subsequent iteration.",
-      },
-      {
-        area: "Status That Always Explains, Never Stays Silent",
-        challenge: "A disabled button with no explanation leaves employees confused about why they can't check in — especially when GPS or PIN validation fails.",
-        decision: "Every disabled button comes with a live, specific reason: \"~14 m to go — the button turns on automatically\", an illustrated screen with steps to Settings when location is permanently denied, and the message \"Your account is currently locked. Contact your admin or HR for help\" with a real contact name — not a generic message.",
-        rationale: "A status that explains turns an error from a dead end into a clear next step.",
-      },
-      {
-        area: "Role-Aware Anomaly Flagging, Not Blanket Blocking",
-        challenge: "A flat rule of \"flag every check-out outside the location\" would punish field staff for simply doing their jobs.",
-        decision: "Four flag reasons in priority order — mock_location (highest) → remote_checkout → field_checkout (low priority) → time_gap. Regular staff who check out outside the location must fill in a note; field staff (IS_FIELD_STAFF) get an optional note and low priority.",
-        rationale: "So that field staff's routine check-outs don't drown out the anomalies that genuinely need HR review.",
-      },
-      {
-        area: "Attendance Correction — A Pattern from Raw Materials, Reused Across Systems",
-        challenge: "A wrong check-in time could previously only be fixed through direct database edits — untracked, irreversible, and risky for payroll data.",
-        decision: "Employees submit a correction (wrong time, orphaned session, selfie replacement) from the PA app; a \"Being corrected\" status appears in their history; HR decides Approve or Reject from HRIS, with a mandatory reason for rejections. There is no cap on the number of requests — the audit trail is the safeguard, not access restriction.",
-        rationale: "Directly inherits the Transaction Correction philosophy from the Raw Materials module: employees who know the right value, admin as gatekeeper.",
-      },
-    ].map((item, i) => (
-      <div key={item.area} className="rounded-xl border border-border overflow-hidden">
-        <div className="bg-secondary px-5 py-3 flex items-center gap-3">
-          <span className="text-xs font-display font-semibold text-accent tracking-widest uppercase">
-            Design Decision {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className="text-sm font-display font-bold text-foreground">{item.area}</span>
-        </div>
-        <div className="p-5 space-y-3">
-          <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Challenge</p>
-            <p className="text-sm text-secondary-foreground">{item.challenge}</p>
-          </div>
-          <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Decision</p>
-            <p className="text-sm text-secondary-foreground">{item.decision}</p>
-          </div>
-          <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Design Rationale</p>
-            <p className="text-sm text-secondary-foreground">{item.rationale}</p>
-          </div>
-        </div>
-      </div>
-    ))}
-  </div>
-);
-
-const ValidationTable = () => (
-  <div className="rounded-xl border border-border overflow-hidden text-sm">
-    <div className="overflow-x-auto">
-      <table className="w-full text-left">
-        <thead>
-          <tr className="border-b border-border bg-card">
-            {["Finding", "Risk", "Action / iteration"].map((h) => (
-              <th key={h} className="px-4 py-2.5 font-display font-semibold text-xs text-foreground whitespace-nowrap">{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border">
-          {[
-            {
-              f: "Client-side fake-GPS blocking",
-              r: "Blocking on the phone only hides offenders from audit — HR never learns who tried",
-              a: "Block removed; status sent to the server as-is as FLAG_REASON: mock_location, highest priority",
-            },
-            {
-              f: "Leave-type classification for the schedule overlay",
-              r: "Late Arrival/Special Note/Alpha (unexcused absence) types that get overlaid would mark working days as absent — a mistake that affects payroll",
-              a: "Explicit filter: only approved, full-day, advance-notice leave may overlay the grid",
-            },
-            {
-              f: "License cost savings claim",
-              r: "The potential figure was reported before check-out & production configuration were finished — at risk of being taken as a final commitment",
-              a: "Agreed to always call it \"potential\", not a projection, until all production gates are closed",
-            },
-          ].map((row) => (
-            <tr key={row.f} className="hover:bg-card/60 transition-colors align-top">
-              <td className="px-4 py-3 font-display font-medium text-foreground max-w-[160px]">{row.f}</td>
-              <td className="px-4 py-3 text-muted-foreground">{row.r}</td>
-              <td className="px-4 py-3 text-accent">{row.a}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </div>
-);
-
-const HrisScreensGallery = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-    {[
-      { src: daftarPresensiSemua, label: "HRIS-01 · Attendance List (\"Daftar Presensi\") — All Records", desc: "Filter by outlet/date/name; rows with system findings are flagged (\"GPS Dipalsukan\" = Spoofed GPS, \"GPS Jauh dari Outlet\" = GPS Far from Outlet, \"Jeda Presensi Lama\" = Long Attendance Gap)" },
-      { src: daftarPresensiPerluDiperiksa, label: "HRIS-01 · \"Perlu Diperiksa\" (Needs Review) Tab", desc: "Shows only records that have system findings — the HR review queue" },
-      { src: detailPresensi, label: "HRIS-02 · Attendance Detail (\"Detail Presensi\")", desc: "Selfie evidence, GPS distance & accuracy, per-session breakdown, actions \"Batalkan Absensi\" (Cancel Attendance) / \"Konfirmasi Data Diperiksa\" (Confirm Data Reviewed)" },
-      { src: tinjauPerbaikan, label: "HRIS-03/04 · Review Correction Request (\"Tinjau Pengajuan Perbaikan\")", desc: "Comparison of recorded data vs. what the employee requested, written reason, \"Setujui\"/\"Tolak\" (Approve/Reject)" },
-      { src: pengaturanOutlet, label: "HRIS-06/07 · Outlet Settings (\"Pengaturan Outlet\")", desc: "Coordinate point & attendance radius per outlet — used by PA for real-time GPS validation" },
-    ].map((screen) => (
-      <figure key={screen.label} className="space-y-2">
-        <div className="rounded-xl overflow-hidden border border-border bg-card">
-          <img src={screen.src} alt={`${screen.label} — HRIS Chocoa Online Attendance`} className="w-full h-auto block" loading="lazy" />
-        </div>
-        <figcaption>
-          <p className="font-display font-semibold text-xs text-foreground">{screen.label}</p>
-          <p className="text-xs text-muted-foreground">{screen.desc}</p>
-        </figcaption>
-      </figure>
-    ))}
-  </div>
-);
-
-const ScreensTables = () => (
-  <div className="space-y-5">
-    {[
-      {
-        title: "Personal Account — Online Attendance (Project 02)",
-        rows: [
-          { a: "Session gate + onboarding", b: "Determines the single action shown; skippable 3–4 screen walkthrough" },
-          { a: "Outlet selection & proximity", b: "Sorted by nearest distance; live real-time distance status strip" },
-          { a: "PIN + selfie", b: "Show/hide PIN toggle; face-framing guide + blur detection" },
-          { a: "Remote check-out", b: "Only for check-out outside the radius; note mandatory/optional depending on role" },
-          { a: "Summary & history", b: "Daily & monthly work duration, \"Being corrected\" label" },
-        ],
-      },
-      {
-        title: "HRIS (web dashboard)",
-        rows: [
-          { a: "HRIS-01", b: "Attendance list + \"Flagged\" tab, mock_location sorted first" },
-          { a: "HRIS-02", b: "Attendance detail — selfie, GPS, distance, change history" },
-          { a: "HRIS-03 / 04", b: "Attendance Correction queue & decisions" },
-          { a: "HRIS-06 / 07", b: "Outlet coordinate settings & field-staff status" },
-          { a: "HRIS-08", b: "Shift hours per outlet, with a \"+1 day\" hint for shifts crossing midnight" },
-        ],
-      },
-      {
-        title: "Outlet System (shift planner)",
-        rows: [
-          { a: "Shift schedule grid", b: "Staff × day matrix, P/S/C/Skt/I/L code dropdown per cell" },
-          { a: "Leave overlay", b: "Cells covered by leave lock automatically + \"from leave\" hint" },
-          { a: "Replacement Board", b: "Shifts left empty by leave are grouped into one compact row when >7 days" },
-        ],
-      },
-    ].map((table) => (
-      <div key={table.title} className="rounded-xl border border-border overflow-hidden text-sm">
-        <div className="bg-secondary px-4 py-2.5">
-          <span className="font-display font-semibold text-foreground text-xs tracking-widest uppercase">{table.title}</span>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <tbody className="divide-y divide-border">
-              {table.rows.map((row) => (
-                <tr key={row.a} className="hover:bg-card/60 transition-colors align-top">
-                  <td className="px-4 py-3 font-display font-medium text-foreground whitespace-nowrap w-1/3">{row.a}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{row.b}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    ))}
-  </div>
-);
-
 const TrackProgress = () => (
   <div className="rounded-xl border border-border bg-card p-5 space-y-3">
     <div className="flex items-center justify-between">
@@ -382,8 +134,8 @@ const ProjectOnlineAttendance = () => {
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
           projectNumber="Project 05"
-          title="Unifying GPS Attendance Across Three Systems So It Can Be Trusted as the Basis for Payroll"
-          subtitle="A continuation of the Online Attendance feature released in Personal App Staff (Project 02) — this project builds the HR management side for that attendance data: a review & correction dashboard, plus an outlet shift-schedule planner, so that attendance for 1,000+ employees across 56+ outlets can be trusted as the basis for payroll, not just recorded."
+          title="GPS Attendance That Payroll Can Trust: Four Design Decisions and Their Proof"
+          subtitle="Attendance for 1,000+ employees across 56+ outlets, on three connected systems. This case study shows what I chose, what I rejected, who made the call, what supports it, and what is still unproven."
           tags={["Product Design", "System Design", "Mobile App", "HR Tech", "Ongoing Project"]}
         />
 
@@ -396,27 +148,19 @@ const ProjectOnlineAttendance = () => {
           ]}
         />
 
-        <SectionBlock label="01 — Business Context" index={0}>
+        <SectionBlock label="01 — Context" index={0}>
           <p>
-            Dea Bakery operates Chocoa across more than 56 outlets with 1,000+ employees nationwide. Attendance
-            has so far depended on fingerprint machines (BioFinger) permanently installed at outlets — a system that
-            works for staff who are in one place every day, but is a complete dead end for the groups who move
-            around the most:
+            Dea Bakery operates Chocoa across 56+ outlets. Attendance depended on fingerprint machines installed
+            at outlets, which fails the people who move around the most:
           </p>
           <PersonaGrid />
-          <div className="flex items-start gap-3 bg-card rounded-xl p-4 border border-border mt-2">
-            <span className="text-xl mt-0.5 shrink-0">🔗</span>
-            <p className="text-sm text-muted-foreground">
-              The <strong className="text-foreground">Online Attendance</strong> feature — self-service check-in/check-out
-              from a phone — has already been released as part of{" "}
-              <Link to="/project/staff-app-dea-bakery" className="text-accent underline underline-offset-2 hover:text-accent/80">
-                Personal App Staff (Project 02)
-              </Link>
-              . What was missing at that point was the HR side: a place where suspicious records are reviewed, wrong
-              times are corrected traceably, and shift schedules are managed as a single source of truth. This
-              project builds all three.
-            </p>
-          </div>
+          <p>
+            Phone check-in/check-out shipped as part of{" "}
+            <Link to="/project/staff-app-dea-bakery" className="text-accent underline underline-offset-2 hover:text-accent/80">
+              Personal App Staff (Project 02)
+            </Link>
+            . The missing part was what happens after capture: review, correction, and shift planning.
+          </p>
         </SectionBlock>
 
         <SectionBlock label="02 — Problem" index={1}>
@@ -428,168 +172,166 @@ const ProjectOnlineAttendance = () => {
               database edits — untracked, irreversible, and risky for payroll data."
             </p>
           </div>
-          <p>The scale the design had to handle:</p>
-          <ScaleTable />
-          <div className="bg-accent/5 border border-accent/20 rounded-xl p-5 mt-2">
-            <p className="font-display font-semibold text-sm text-foreground mb-1">How Might We</p>
-            <p className="text-sm text-muted-foreground italic">
-              "How might we design attendance that can be trusted as the basis for payroll — accurate in location,
-              fair to field staff who aren't tied to a single outlet, and never needing a 'fix it directly in the
-              database' when something goes wrong?"
-            </p>
-          </div>
+          <p>
+            Scale: ≈ 4,000 check-in/out events per day, ≈ 1.5 million attendance rows per year, ≈ 85 GB of selfies
+            per year.
+          </p>
+          <p>
+            <strong className="text-foreground">How might we</strong> design attendance that payroll can trust:
+            accurate in location, fair to field staff, and never fixed directly in the database?
+          </p>
         </SectionBlock>
 
-        <SectionBlock label="03 — Architecture & System Integration" index={2}>
+        <SectionBlock label="03 — How Decisions Were Made" index={2}>
           <p>
-            Online Attendance is not a single application — it is one data domain shared by three different
-            systems, all served by the same Laravel backend and writing to the same MySQL database. Personal
-            Account (PA) — that is, the Online Attendance feature in Personal App Staff, Project 02 — and HRIS
-            don't call each other's APIs directly; they connect through the same tables: PA writes the reality on
-            the ground, HRIS (built in this project) reads and corrects it.
+            Before design started, the PM wrote the Problem, Why Now, Who's Affected, Hard Constraints, and Out of
+            Scope, with one rule: "§0 is the fence; I design freely inside it without needing to ask."
+          </p>
+          <SimpleTable
+            headers={["Decision area", "Who decides"]}
+            rows={[
+              ["Problem, hard constraints, out of scope", "PM, written down before design"],
+              ["Screens, flows, and states inside those limits", "Me, as Product Designer"],
+              ["Each attendance correction, in the live process", "HR: approve, or reject with a reason"],
+              ["How cost savings are reported", "Agreed by the team: \"potential\", not \"projection\""],
+            ]}
+          />
+          <p>Four kinds of proof appear below. They are not equally strong, so each decision names its own:</p>
+          <SimpleTable
+            headers={["Proof type", "What it can show"]}
+            rows={[
+              ["Persona walkthrough", "Where three types of real users struggle with the flow. It is not usage data."],
+              ["Schema check", "The design only relies on data that exists in production."],
+              ["Review finding", "A flaw caught before it did damage."],
+              ["Existing pattern", "The mental model already works in another Chocoa flow."],
+            ]}
+          />
+          <p>
+            There was no funnel analytics for a feature that did not exist yet, so the early proof is qualitative.
+          </p>
+        </SectionBlock>
+
+        <SectionBlock label="04 — Decision 1" title="One action per screen" index={3}>
+          <Decision
+            question="How does an employee know which button applies right now?"
+            options={[
+              { name: "One full-screen form", why: "Outlet, GPS status, Check In and Check Out together. Users must re-read the whole screen each time." },
+              { name: "Segment-aware screen", why: "The app reads today's status first, then offers only the next action.", chosen: true },
+            ]}
+            proof={{
+              type: "Persona walkthrough",
+              text: "Flow speed and tap count with tech-savvy staff pointed to one button, not a menu. The re-reading cost weighs most on the driver aged 50+.",
+            }}
+            call={"Show exactly one action: Check In, Check Out, or \"Done for today\" with no button (maximum 2 sessions per day for split shifts)."}
+            owner="Me, inside the PM's §0 limits."
+            status="Live in Part A."
+          />
+          <Screen narrow src={checkoutScreen} label="Active session" desc={"One primary action: \"Presensi Pulang\" (Check Out)."} />
+        </SectionBlock>
+
+        <SectionBlock label="05 — Decision 2" title="A status that always explains" index={4}>
+          <Decision
+            question="What does the employee see when GPS or PIN validation fails?"
+            options={[
+              { name: "Disabled button only", why: "No reason given. The employee hits a dead end." },
+              { name: "Disabled button plus live reason", why: "\"~14 m to go — the button turns on automatically\", steps to Settings, or a real contact name.", chosen: true },
+            ]}
+            proof={{
+              type: "Persona walkthrough",
+              text: "The driver aged 50+ raised touch target size, contrast, and panic when errors occur. The new employee raised onboarding and terminology.",
+            }}
+            call={"Every disabled button states why. Targets are ≥48dp, contrast meets WCAG AA, and a skippable walkthrough plus a permanent \"?\" button cover first use."}
+            owner="Me, inside the PM's §0 limits."
+            status="Live in Part A."
+          />
+          <p>
+            The same rule shaped the order of the flow. GPS, PIN, and shift are validated first (&lt;400ms). The
+            camera opens only after they pass, so nobody takes a selfie that will be thrown away.
+          </p>
+        </SectionBlock>
+
+        <SectionBlock label="06 — Decision 3" title="Flag it, don't hide it, and be fair by role" index={5}>
+          <Decision
+            question="What should happen with fake GPS, or a check-out outside the outlet?"
+            options={[
+              { name: "Block fake GPS on the phone", why: "Looks secure, but HR never learns who tried." },
+              { name: "Flag every outside check-out equally", why: "Punishes field staff for doing their jobs." },
+              { name: "Role-aware flags, reviewed by HR", why: "The signal reaches the server, and priority depends on the case and the role.", chosen: true },
+            ]}
+            proof={{
+              type: "Review finding",
+              text: "The design first blocked fake GPS on the client. Review showed this hid offenders from audit, so the block was removed. The role rule follows from the field-staff groups in Context.",
+            }}
+            call="Four reasons in priority order: mock_location → remote_checkout → field_checkout (low) → time_gap. Regular staff must add a note outside the location; for field staff it is optional."
+            owner="Me, inside the PM's §0 limits. The blocking approach changed after review."
+            status="Flagging is live in Part A. The HR review queue belongs to Part B, still in sprint."
+          />
+          <Screen src={daftarPresensiPerluDiperiksa} label={"HRIS-01 · \"Perlu Diperiksa\" (Needs Review)"} desc="Design screen with sample data. Only records with system findings appear, each with its reason." />
+          <Screen src={detailPresensi} label="HRIS-02 · Attendance Detail" desc="Design screen. Selfie, GPS distance and accuracy, then cancel the attendance or confirm it was reviewed." />
+        </SectionBlock>
+
+        <SectionBlock label="07 — Decision 4" title="A correction path instead of database edits" index={6}>
+          <Decision
+            question="How does a wrong check-in time get fixed without losing the history?"
+            options={[
+              { name: "Direct database edits", why: "The old way: untracked, irreversible, risky for payroll." },
+              { name: "Limit the number of requests", why: "Restricts honest staff. The audit trail is the safeguard, not access restriction." },
+              { name: "Request, HR decision, audit trail", why: "The employee knows the right value, and HR is the gatekeeper.", chosen: true },
+            ]}
+            proof={{
+              type: "Existing pattern and schema check",
+              text: "Transaction Correction in Raw Materials already works this way. Screens were checked against the production schema, which also let attendance reuse the existing payslip PIN.",
+            }}
+            call={"Employees request from the app and see \"Being corrected\". HR approves or rejects in HRIS; a rejection needs a reason."}
+            owner="Me, inside the PM's §0 limits."
+            status="HR side is in Part B, still in sprint."
+          />
+          <Screen src={tinjauPerbaikan} label="HRIS-03/04 · Review Correction Request" desc="Design screen with sample data. Recorded value and requested value sit side by side, above Approve and Reject." />
+        </SectionBlock>
+
+        <SectionBlock label="08 — Changed After Review" index={7}>
+          <SimpleTable
+            headers={["Finding", "Risk", "Change"]}
+            rows={[
+              ["Leave types in the schedule overlay", "Late Arrival, Special Note, or unexcused absence would mark working days as absent, and affect payroll", "Only approved, full-day, advance-notice leave may overlay the grid"],
+              ["License savings claim", "The figure was reported before check-out and production configuration were finished", "Always called \"potential\" until all production gates close"],
+            ]}
+          />
+        </SectionBlock>
+
+        <SectionBlock label="09 — The System Behind the Decisions" index={8}>
+          <p>
+            The mobile app, HR dashboard, and outlet planner share one database. The app writes what happened on
+            the ground, and HRIS reads and corrects it. Only HRIS can change approve/void status.
           </p>
           <DataFlowDiagram />
-          <TableOwnershipTable />
-          <p>
-            Because these three systems share the same database but have different auth models, an important part
-            of my design was making sure each endpoint's contract reflects who may write what — PA can never
-            directly change approve/void status; only HRIS can, and every change made through HRIS enters an audit
-            trail whose history is also visible from the PA side (the "Sedang diperbaiki" label, meaning "Being
-            corrected").
-          </p>
+          <Screen src={pengaturanOutlet} label="HRIS-06/07 · Outlet Settings" desc="Design screen. HR sets the coordinates and radius that the app uses to validate GPS." />
         </SectionBlock>
 
-        <SectionBlock label="04 — Discovery & Research" index={3}>
-          <p>
-            Before I started designing, the PM wrote out the Problem, Why Now, Who's Affected, Hard Constraints,
-            and Out of Scope first, with an explicit rule: "§0 is the fence; I design freely inside it without
-            needing to ask." This practice gives clarity on technical boundaries up front, so design exploration
-            isn't wasted on options that would certainly be rejected.
-          </p>
-          <p>
-            As in my approach on the Raw Materials module, every screen was first verified against the actual
-            production schema before being designed — keeping the design from assuming data that doesn't exist,
-            and surfacing what could already be reused, including the existing employee PIN used for payslips,
-            reused for attendance instead of building a new one.
-          </p>
-          <p>
-            Since there is no funnel analytics for a feature that doesn't exist yet, my research validation was to
-            walk through the flow manually with three types of real users:
-          </p>
-          <PersonaWalkthroughTable />
-          <p>
-            The existing POS correction flow — Transaction Correction — became the direct reference for designing
-            Attendance Correction: employees who know the right value, HR as gatekeeper, everything recorded in
-            an audit trail that can't be edited.
-          </p>
-        </SectionBlock>
-
-        <SectionBlock label="05 — Ideation & Design Exploration" index={4}>
-          <div className="space-y-3">
-            <div className="bg-card rounded-xl p-4 border border-border">
-              <p className="font-display font-semibold text-sm text-foreground mb-1">Explored — Single full-screen check-in form (abandoned)</p>
-              <p className="text-sm text-muted-foreground">
-                Shows outlet selection, GPS status, check-in button, and check-out button all at once on a single
-                screen, with buttons enabled/disabled depending on conditions. Technically possible, but employees
-                (especially the 50+ driver persona) have to re-read the whole screen every time to know which
-                button applies today.
-              </p>
-            </div>
-            <div className="bg-card rounded-xl p-4 border border-border">
-              <p className="font-display font-semibold text-sm text-foreground mb-1">Chosen — Single-action, segment-aware screen</p>
-              <p className="text-sm text-muted-foreground">
-                The app fetches today's status first, then shows exactly one relevant action button: Check In only,
-                Check Out only, or "Selesai hari ini" ("Done for today") with no button at all.
-              </p>
-            </div>
-          </div>
-          <TwoPhaseFlow />
-        </SectionBlock>
-
-        <SectionBlock label="06 — Key Design Solutions" index={5}>
-          <p>
-            Four decisions that most shaped the attendance experience — each answering a specific need that
-            emerged from discovery and the system architecture, not generic best practice.
-          </p>
-          <DesignSolutionCards />
-        </SectionBlock>
-
-        <SectionBlock label="07 — Validation & Iteration" index={6}>
-          <p>
-            Three important decisions changed after review — each touching on fairness, data accuracy, or
-            honesty in impact reporting.
-          </p>
-          <ValidationTable />
-          <p>
-            For accessibility, the definition of done applies across all screens: OS font scaling is respected,
-            touch targets are ≥48dp, contrast meets WCAG AA, and color is never the only status signal.
-          </p>
-        </SectionBlock>
-
-        <SectionBlock label="08 — Final UI & Design System" index={7}>
-          <p>
-            Three systems, three surfaces — designed hi-fi in Figma with frame names consistent with the spec IDs
-            (e.g. <code className="text-xs bg-secondary px-1.5 py-0.5 rounded">HRIS-02 Attendance Detail v1.0</code>)
-            so developers can map screens directly to their API endpoints. Here are the five HRIS screens that are
-            already live — the management side built in this project to manage data from Online Attendance
-            (Project 02):
-          </p>
-          <HrisScreensGallery />
-          <p className="mt-2">
-            The tables below complete the full screen coverage across all three systems — including Personal
-            Account (Project 02) and the Outlet System, which is still in progress in Part C:
-          </p>
-          <ScreensTables />
-        </SectionBlock>
-
-        <SectionBlock label="09 — Impact & Implementation Status" index={8}>
-          <p>
-            Status as of August 23, 2026 — phased: Part A is already in real use by employees, while Parts B & C
-            are still in running sprints.
-          </p>
+        <SectionBlock label="10 — Proven and Not Yet Proven" index={9}>
+          <p>Shipped is not the same as proven. As of August 23, 2026:</p>
+          <SimpleTable
+            headers={["Decision", "Support so far", "Still to measure"]}
+            rows={[
+              ["One action per screen", "Persona walkthrough; live", "Time and taps to check in during real use"],
+              ["Status that explains", "Persona walkthrough; live", "Failed attempts that succeed on retry"],
+              ["Role-aware flags", "Review finding; flagging live", "mock_location reviewed within 1 business day (target set before build)"],
+              ["Correction path", "Existing pattern; in sprint", "Zero direct database edits (target set before build)"],
+            ]}
+          />
           <TrackProgress />
           <p>
-            Employees at 56+ outlets now check in/out via GPS + selfie from their own phones, including staff who
-            previously couldn't record attendance at all. The segment-aware flow, 4-reason anomaly flagging, and
-            24-month selfie retention are running in production. Part B's success targets, set before the build:
-            <code className="text-xs bg-secondary px-1.5 py-0.5 rounded">mock_location</code> records reviewed
-            within 1 business day, and attendance corrections requiring zero direct database edits.
+            <strong className="text-foreground">Potential cost impact:</strong> ±Rp16,500,000/year in license
+            savings if the system fully replaces the BioFinger machines. It stays "potential" until Parts B and C
+            are in production.
           </p>
-          <div className="bg-card rounded-xl p-4 border border-border">
-            <p className="font-display font-semibold text-sm text-foreground mb-1">Potential cost impact (reported as potential, not as a projection)</p>
-            <p className="text-sm text-muted-foreground">
-              If this system fully replaces the BioFinger fingerprint machines, estimated license cost savings
-              reach <strong className="text-accent">±Rp16,500,000/year</strong> across all units — a figure
-              deliberately called potential until all production gates (Parts B & C) are complete, not a
-              commitment that has been booked.
-            </p>
-          </div>
         </SectionBlock>
 
-        <SectionBlock label="10 — Reflection" index={9}>
-          <p>
-            <strong>A design pattern proven worth reusing across products.</strong> Attendance Correction
-            wasn't designed from scratch — it directly inherits the Transaction Correction philosophy from Raw
-            Materials: users who know the right value, admin as gatekeeper. The consistency of this mental model
-            speeds up design while also making it easier to learn for staff who use both systems.
-          </p>
-          <p>
-            <strong>Fairness must be designed, not assumed.</strong> A flat rule of "flag every check-out outside
-            the location" would punish field staff for doing their jobs. Tiered flagging based on role keeps the
-            trust system honest without becoming punitive toward the wrong group.
-          </p>
-          <p>
-            <strong>Hiding offenders is worse than flagging them.</strong> Blocking fake GPS on the client side
-            feels like a security feature, but it actually hides offenders from audit. Sending the signal to the
-            server as-is and flagging it is the design lesson: visibility beats prevention when prevention only
-            hides the signal.
-          </p>
-          <p>
-            <strong>Say "potential", not "projection", until the gate is truly closed.</strong> The claim of
-            Rp16.5 million/year in savings circulated before check-out and production configuration were
-            finished. Since then, the team has agreed to clearly separate what is live from what is still an
-            assumption — a discipline I carry into the status reporting in this case study as well.
-          </p>
+        <SectionBlock label="11 — Reflection" index={10}>
+          <p><strong>Fairness must be designed, not assumed.</strong> One flat rule would have punished field staff.</p>
+          <p><strong>Visibility beats prevention</strong> when prevention only hides the signal.</p>
+          <p><strong>Reuse a mental model that already works.</strong> Correction inherits from Transaction Correction, so staff who use both learn it once.</p>
+          <p><strong>Next time, plan the measurement with the design.</strong> Two decisions have targets set before the build; the other two still need one.</p>
         </SectionBlock>
       </div>
     </div>

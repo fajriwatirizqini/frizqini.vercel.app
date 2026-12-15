@@ -1,6 +1,7 @@
 import ProjectHeader from "@/components/ProjectHeader";
 import MetaRow from "@/components/MetaRow";
 import SectionBlock from "@/components/SectionBlock";
+import { SimpleTable, Decision, Screen } from "@/components/CaseStudy";
 import screenHome from "@/assets/Home V3.png";
 import screenMenu from "@/assets/Product.png";
 import screenPoin from "@/assets/Point - Hadiah.png";
@@ -109,124 +110,6 @@ const ResearchInsights = () => (
   </div>
 );
 
-const DesignExplorationCards = () => (
-  <div className="space-y-5">
-    {[
-      {
-        area: "Loyalty Dashboard as the Entry Point",
-        challenge: "Loyal customers had no way to see 'how far along' their relationship with the bakery was — loyalty felt one-way and was never formally acknowledged.",
-        decision: "Make the Home dashboard open with a personal greeting, the points balance, and a scan-to-earn CTA that is immediately visible — rather than leading with a product catalog.",
-        rationale: "Putting loyalty at the main entry point sends the message that the relationship is remembered by the system, not just by a cashier who happens to recognize a face.",
-        tradeoff: "Featured products no longer appear on the first screen without scrolling. A conscious trade-off: prioritizing recognition of loyalty over direct sales for customers who have already come back.",
-      },
-      {
-        area: "Order History as Proof of Transparency",
-        challenge: "Without transaction records to refer to, small disputes over orders (quantity, price, status) were hard to resolve and eroded the trust already built through walk-ins.",
-        decision: "Design the \"Belanja\" (Orders) tab as a complete history — order statuses (\"Proses\", \"Berhasil\", \"Batal\": In Progress, Completed, Cancelled), item details, and totals — that customers can always revisit.",
-        rationale: "Transaction transparency is the digital form of the personal trust that used to happen face to face — customers know exactly what is happening with their order.",
-        tradeoff: "Showing transaction statuses explicitly (including cancelled ones) means failures are visible too, not hidden. This is deliberate: honest status builds more trust than an interface that always looks perfect.",
-      },
-      {
-        area: "Unifying Social Channels on the Account Page",
-        challenge: "The reputation built on social media ran separately from the app — customers arriving from Instagram weren't automatically connected to the loyalty system, and vice versa.",
-        decision: "Place Social Media links (Instagram, TikTok, YouTube, Facebook) directly on the \"Akun\" (Account) page, alongside core services such as \"Alamat Tersimpan\" (Saved Addresses) and \"Pusat Layanan\" (Help Center).",
-        rationale: "Social media will stay a slow-to-adapt channel if it stands alone. Bringing it together with the core system in one place ties the reputation built there to the real transaction experience.",
-        tradeoff: "This isn't a solution that redesigns the content strategy itself — it only bridges existing channels. It's enough to close the connection gap, but the quality of the content on those channels remains a separate responsibility.",
-      },
-    ].map((item, i) => (
-      <div key={item.area} className="rounded-xl border border-border overflow-hidden">
-        <div className="bg-secondary px-5 py-3 flex items-center gap-3">
-          <span className="text-xs font-display font-semibold text-accent tracking-widest uppercase">
-            Design Decision {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className="text-sm font-display font-bold text-foreground">{item.area}</span>
-        </div>
-        <div className="p-5 space-y-3">
-          <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Challenge</p>
-            <p className="text-sm text-secondary-foreground">{item.challenge}</p>
-          </div>
-          <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Decision</p>
-            <p className="text-sm text-secondary-foreground">{item.decision}</p>
-          </div>
-          <div>
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">Design Rationale</p>
-            <p className="text-sm text-secondary-foreground">{item.rationale}</p>
-          </div>
-          <div className="bg-accent/5 border border-accent/20 rounded-lg px-4 py-3">
-            <p className="text-xs font-display font-semibold tracking-widest uppercase text-accent mb-1">Conscious Trade-off</p>
-            <p className="text-sm text-muted-foreground">{item.tradeoff}</p>
-          </div>
-        </div>
-      </div>
-    ))}
-  </div>
-);
-
-const AppScreens = () => (
-  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-    {[
-      { src: screenHome, label: "Home", desc: "Loyalty dashboard, points balance, promos, scan-to-earn" },
-      { src: screenMenu, label: "Menu & Product Detail", desc: "Category catalog, variants, and streamlined checkout" },
-      { src: screenPoin, label: "Points", desc: "Member rank, member code, progress, referral" },
-      { src: screenBelanja, label: "Order History", desc: "Transaction status — In Progress, Completed, Cancelled" },
-      { src: screenAkun, label: "Account", desc: "Profile, services, and Social Media links" },
-    ].map((screen) => (
-      <figure key={screen.label} className="space-y-2">
-        <div className="rounded-xl overflow-hidden border border-border bg-card">
-          <img
-            src={screen.src}
-            alt={`${screen.label} screen — Dea Bakery app`}
-            className="w-full h-auto block"
-            loading="lazy"
-          />
-        </div>
-        <figcaption>
-          <p className="font-display font-semibold text-xs text-foreground">{screen.label}</p>
-          <p className="text-xs text-muted-foreground">{screen.desc}</p>
-        </figcaption>
-      </figure>
-    ))}
-  </div>
-);
-
-const ImpactGrid = () => (
-  <div className="space-y-6">
-    <div>
-      <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">User Impact</p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        {[
-          { metric: "↑ Trust", label: "A transparent transaction history replaces manual records kept in chat" },
-          { metric: "↑ Loyalty", label: "Points and rank visible in real time make loyalty feel acknowledged" },
-          { metric: "↓ Channel Friction", label: "One app replaces the need to remember many different channels" },
-        ].map((item) => (
-          <div key={item.label} className="bg-card rounded-xl p-4 border border-border text-center">
-            <p className="text-xl font-display font-bold text-accent mb-1">{item.metric}</p>
-            <p className="text-xs text-muted-foreground">{item.label}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-    <div>
-      <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-3">Business Impact</p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        {[
-          { metric: "Reputation", label: "The trust once built through walk-ins now has a consistent digital home" },
-          { metric: "Connected Channels", label: "Social media becomes an entry point tied to the loyalty system, not something running on its own" },
-          { metric: "Scale-Ready", label: "Centralized customer history and data — ready to inform further business decisions" },
-        ].map((item) => (
-          <div key={item.label} className="bg-card rounded-xl p-4 border border-border text-center">
-            <p className="text-xl font-display font-bold text-foreground mb-1">{item.metric}</p>
-            <p className="text-xs text-muted-foreground">{item.label}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-);
-
-
 const SubHeading = ({ children }: { children: React.ReactNode }) => (
   <h4 className="font-display font-semibold text-base text-foreground pt-4">{children}</h4>
 );
@@ -291,34 +174,6 @@ const DesignPrinciples = () => (
   </div>
 );
 
-const SolutionFeatures = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-    {[
-      {
-        title: "Loyalty-First Home Dashboard",
-        desc: "Home opens with a personal greeting and a real-time points balance — making loyalty visible from the moment the app opens. Promo banners and scan-to-earn give people a reason to engage even without an immediate intent to buy.",
-      },
-      {
-        title: "Catalog & Product Detail",
-        desc: "The Menu tab organizes products by category with search and location filters, complete with variant details and a streamlined checkout on the same screen.",
-      },
-      {
-        title: "Visible Points & Rewards",
-        desc: "The \"Poin\" (Points) tab shows member rank, member code, progress toward the next tier, and a referral code for sharing — making loyalty something visible, not just promised.",
-      },
-      {
-        title: "Connected History & Account",
-        desc: "The Orders tab (\"Belanja\") records every transaction with a transparent status. The Account tab (\"Akun\") brings customer service, saved addresses, and Social Media links together in one place.",
-      },
-    ].map((item) => (
-      <div key={item.title} className="bg-card rounded-xl p-4 border border-border">
-        <p className="font-display font-semibold text-sm text-foreground mb-1.5">{item.title}</p>
-        <p className="text-sm text-muted-foreground">{item.desc}</p>
-      </div>
-    ))}
-  </div>
-);
-
 // ─── Page Component ──────────────────────────────────────────────────────────
 
 const ProjectDeaBakery = () => {
@@ -327,8 +182,8 @@ const ProjectDeaBakery = () => {
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
           projectNumber="Project 01"
-          title="Transforming Dea Bakery's Reputation Through a Digital Customer Experience"
-          subtitle="Designing a mobile order & loyalty app for a local bakery whose reputation has long been built organically — but whose ability to adapt to digital channels, including social media, has lagged behind customer expectations."
+          title="A Digital Home for Dea Bakery's Reputation: Four Design Decisions and Their Proof"
+          subtitle="A mobile order & loyalty app for a local bakery. This case study shows what I chose, what I rejected, what supports each call, and what is still unproven."
           tags={["Product Strategy", "Loyalty System", "Digital Transformation", "Mobile App", "Food & Beverage"]}
         />
 
@@ -341,185 +196,151 @@ const ProjectDeaBakery = () => {
           ]}
         />
 
-        {/* 01 — Introduction */}
-        <SectionBlock
-          label="01 — Introduction"
-          title="Giving an organically trusted reputation a digital home."
-          index={0}
-        >
+        <SectionBlock label="01 — Context" title="Giving an organically trusted reputation a digital home." index={0}>
           <p>
-            Dea Bakery built its reputation the classic way — through walk-in customers, word of
-            mouth, and WhatsApp broadcasts. This approach succeeded in building a personal
-            closeness with longtime customers. But once customer expectations shifted toward a more
-            structured experience, the gap started to show: a reputation built through direct
-            interaction and social media had no digital "home" — no transaction history, no formal
-            loyalty system, and the existing channels (walk-in, WhatsApp, social media) each ran on
-            their own without being connected.
+            Dea Bakery built its reputation through walk-in customers, word of mouth, and WhatsApp broadcasts. It
+            had no digital home: no transaction history, no formal loyalty system, and channels that each ran on
+            their own.
           </p>
           <p>
-            The initial brief was broad: <strong>build a mobile app that lets customers order
-            bakery products.</strong> But early discovery revealed a more fundamental problem —
-            the business wasn't lacking in reputation or product quality. What was missing was a
-            system that makes that reputation visible, recorded, and reliable in digital channels.
-          </p>
-          <ul className="list-disc pl-5 space-y-1.5">
-            <li>
-              <strong>Customers</strong> — want real proof that their loyalty is remembered by the
-              system, not just by someone who happens to recognize their face
-            </li>
-            <li>
-              <strong>Business Owner</strong> — wants one official channel that brings together
-              loyalty, transactions, and the social media presence that already exists
-            </li>
-          </ul>
-          <p>
-            This tension — between a reputation that formed organically and a system that hadn't
-            adapted to hold it — became the core design problem to solve.
-          </p>
-        </SectionBlock>
-
-        {/* 02 — Scope */}
-        <SectionBlock label="02 — Project Scope" index={1}>
-          <p>
-            A mobile order & loyalty app design project for iOS and Android. I worked as the
-            Product Designer for 6 weeks (research and design), alongside 1 PM, 2 engineers, and 2
+            The brief was broad: <strong>build a mobile app that lets customers order bakery products.</strong> I
+            worked as Product Designer for 6 weeks (research and design), alongside 1 PM, 2 engineers, and 2
             business stakeholders.
           </p>
         </SectionBlock>
 
-        {/* 03 — Challenge */}
-        <SectionBlock
-          label="03 — The Challenge"
-          title="Bringing an already-trusted reputation into a structured digital system."
-          index={2}
-        >
-          <p>
-            An audit of the existing channels revealed four friction points that made digitization
-            feel slow, even though the product and its reputation were already strong:
-          </p>
+        <SectionBlock label="02 — Problem" index={1}>
+          <p>The channel audit found four friction points:</p>
           <FrictionCards />
-          <div className="bg-accent/5 border border-accent/20 rounded-xl p-5">
-            <p className="font-display font-semibold text-sm text-foreground mb-1">Design Challenge</p>
-            <p className="text-sm text-muted-foreground italic">
-              "How might we bring an organically trusted reputation into a structured digital
-              system — without losing the personal trust that is its foundation?"
-            </p>
-          </div>
+          <p>
+            <strong className="text-foreground">How might we</strong> bring an organically trusted reputation into
+            a structured digital system, without losing the personal trust that is its foundation?
+          </p>
         </SectionBlock>
 
-        {/* 04 — Design Approach */}
-        <SectionBlock
-          label="04 — Design Approach"
-          title="Designing through channel research, clear principles, and decisions with conscious trade-offs."
-          index={3}
-        >
-          <SubHeading>Understanding Channels & Customer Behavior</SubHeading>
+        <SectionBlock label="03 — How Decisions Were Made" index={2}>
           <p>
-            The research phase combined competitive benchmarking across F&B apps (GrabFood,
-            Tokopedia, Kopi Kenangan), an audit of the reputation channels already in use
-            (walk-in, WhatsApp, social media), and stakeholder interviews with the bakery owner.
-            The goal wasn't to collect a mountain of data — but to identify the smallest set of
-            insights that most directly shaped design decisions.
-          </p>
-          <ResearchInsights />
-
-          <SubHeading>Mapping the Reputation Channel Audit</SubHeading>
-          <p>
-            Before designing a solution, the state of each existing channel was mapped by aspect —
-            to align with the business owner on what actually made digitization feel "slow to
-            adapt", rather than leaving it as a vague impression.
+            Research combined competitive benchmarking (GrabFood, Tokopedia, Kopi Kenangan), an audit of walk-in,
+            WhatsApp and social media, and stakeholder interviews with the bakery owner.
           </p>
           <ChannelAuditTable />
-
-          <SubHeading>Establishing Design Principles</SubHeading>
-          <p>
-            Three principles were set at the start and used as a filter for every design decision
-            throughout the project. When a new idea came up, it had to pass all three.
-          </p>
+          <p>It produced four insights:</p>
+          <ResearchInsights />
+          <p>Three principles were set at the start. A new idea had to pass all three:</p>
           <DesignPrinciples />
-
-          <SubHeading>Exploration & Design Decisions</SubHeading>
-          <p>
-            This exploration phase wasn't about producing option after option. Every design
-            decision was tied to a specific customer behavior or business constraint — and each
-            came with a conscious trade-off.
-          </p>
-          <DesignExplorationCards />
+          <p>The proof behind each decision comes from this research. It is not usage data or customer testing.</p>
         </SectionBlock>
 
-        {/* 05 — Final Solution */}
-        <SectionBlock
-          label="05 — Final Solution"
-          title="One digital home for loyalty, transactions, and social channels."
-          index={4}
-        >
-          <p>
-            Before this app existed, Dea Bakery's reputation lived in scattered places — the
-            memories of loyal customers, easily lost WhatsApp chat histories, and social media
-            accounts running on their own. Afterward, all of it has one digital home: a loyalty
-            dashboard, transaction history, and social media links connected to each other across
-            five core screens.
-          </p>
-          <AppScreens />
-          <p>
-            The final design delivers a 5-tab mobile experience — Home, Menu, "Poin" (Points),
-            "Belanja" (Orders), and "Akun" (Account) — that unifies loyalty, transactions, and the
-            social media presence that previously ran separately:
-          </p>
-          <SolutionFeatures />
-
-          <SubHeading>Projected Impact</SubHeading>
-          <p>
-            The app is already live in its early rollout phase. The design rationale maps directly
-            to outcomes that can be measured as customer adoption grows:
-          </p>
-          <ImpactGrid />
+        <SectionBlock label="04 — Decision 1" title="Build a loyalty system, not only an ordering app" index={3}>
+          <Decision
+            question="The brief asked for ordering. What problem should the app solve?"
+            options={[
+              { name: "Catalog-and-order app", why: "Sells products, but gives no proof of loyalty and no history. It moves the old problem onto a new platform." },
+              { name: "Digital home for the reputation", why: "Ordering, plus visible loyalty, transaction history, and linked channels.", chosen: true },
+            ]}
+            proof={{
+              type: "Stakeholder interviews and channel audit",
+              text: "Discovery showed the business was not lacking reputation or product quality. It lacked a system that makes the reputation visible and recorded.",
+            }}
+            call="Design five tabs around trust: Home, Menu, Points, Orders, and Account."
+            owner="Me, as Product Designer. I pushed back on the plain catalog-and-order direction."
+            status="Live in early rollout."
+          />
         </SectionBlock>
 
-        {/* 06 — Reflection */}
-        <SectionBlock
-          label="06 — Reflection"
-          title="Designing a digital home for an existing reputation, not building from scratch."
-          index={5}
-        >
-          <p>
-            The biggest challenge in this project wasn't about features — it was about translating
-            something intangible: a reputation that is organically trusted, into a structured
-            digital system. The initial temptation was to build a standard catalog-and-order app
-            without really thinking through how that existing trust would carry over.
-          </p>
-          <p>
-            But an app that can only sell products, without delivering proof of loyalty and a
-            history people can trust, just moves the old problem onto a new platform. I pushed back
-            in that direction — not to add complexity, but to make sure the system truly addressed
-            the root problem: channels slow to adapt, not merely the absence of an app.
-          </p>
-          <p>
-            The real design decision was about <em>how</em> an existing reputation can survive the
-            transition to digital, not <em>whether</em> an app was needed:
-          </p>
-          <div className="space-y-3">
-            {[
-              { label: "Transparency", value: "Order History shows statuses as they are — including cancelled ones — because honest status builds more trust than an interface that always looks perfect." },
-              { label: "Recognition", value: "The loyalty dashboard puts points and rank at the main entry point, not buried in a menu — turning informal loyalty into something the system acknowledges." },
-              { label: "Channel Connection", value: "Social Media links on the Account page close the gap between the reputation built outside the app and the transaction experience inside it." },
-            ].map((item) => (
-              <div key={item.label} className="flex gap-3 bg-card rounded-xl p-4 border border-border">
-                <span className="font-display font-semibold text-sm text-accent whitespace-nowrap">{item.label}:</span>
-                <p className="text-sm text-muted-foreground">{item.value}</p>
-              </div>
-            ))}
+        <SectionBlock label="05 — Decision 2" title="Home opens with loyalty" index={4}>
+          <Decision
+            question="What should a returning customer see first?"
+            options={[
+              { name: "Product catalog first", why: "Serves direct sales, but the relationship stays invisible." },
+              { name: "Loyalty dashboard first", why: "Greeting, points balance, and scan-to-earn on the first screen.", chosen: true },
+            ]}
+            proof={{
+              type: "Research insight",
+              text: "Loyalty feels real when it is visible. Points and rank shown in real time convince more than a verbal promise that customers cannot track.",
+            }}
+            call="Open with the greeting, points balance, and scan button."
+            tradeoff="The product catalog is not on the first screen. Recognition comes before direct sales for customers who already came back."
+            owner="Me, as Product Designer."
+            status="Live in early rollout."
+          />
+          <Screen narrow src={screenHome} label="Home" desc="Promo banner, then greeting with points and the scan button." alt="Home screen — Dea Bakery app" />
+        </SectionBlock>
+
+        <SectionBlock label="06 — Decision 3" title="Show every order status, including cancelled" index={5}>
+          <Decision
+            question="Should order history show the orders that failed?"
+            options={[
+              { name: "Only successful orders", why: "Looks tidy, but hides what happened and leaves disputes unresolved." },
+              { name: "Full history with status", why: "In Progress, Completed, and Cancelled, with items and totals.", chosen: true },
+            ]}
+            proof={{
+              type: "Channel audit and research insight",
+              text: "Orders were logged by hand in WhatsApp chats, so neither side had proof to refer to. Trust from walk-ins does not carry over without equivalent digital proof.",
+            }}
+            call="The Orders tab (Belanja) keeps a complete history customers can revisit."
+            tradeoff="Failures are visible too. Honest status builds more trust than an interface that always looks perfect."
+            owner="Me, as Product Designer."
+            status="Live in early rollout."
+          />
+          <Screen narrow src={screenBelanja} label="Order History" desc="Each order carries its status: Proses, Berhasil, or Batal." alt="Order history screen — Dea Bakery app" />
+        </SectionBlock>
+
+        <SectionBlock label="07 — Decision 4" title="Social media is an entry point, not the center" index={6}>
+          <Decision
+            question="How should the app relate to social media that already works on its own?"
+            options={[
+              { name: "Leave it separate", why: "The reputation built there stays disconnected from the transaction experience." },
+              { name: "Make it the center", why: "Social platforms are not built to store history or loyalty data." },
+              { name: "Link it from Account", why: "Instagram, TikTok, YouTube, and Facebook sit beside core services.", chosen: true },
+            ]}
+            proof={{
+              type: "Channel audit and research insight",
+              text: "Social media was active but disconnected. It is effective for reaching new customers, and needs to connect to one core system.",
+            }}
+            call="Put social media links on the Account page."
+            tradeoff="This leads from the app to social media. It does not yet bring social visitors into the app, and it does not change content strategy."
+            owner="Me, as Product Designer."
+            status="Live in early rollout."
+          />
+          <Screen narrow src={screenAkun} label="Account" desc="Social media links beside saved addresses and help center." alt="Account screen — Dea Bakery app" />
+        </SectionBlock>
+
+        <SectionBlock label="08 — Rest of the App" index={7}>
+          <div className="grid grid-cols-2 gap-4">
+            <Screen src={screenMenu} label="Menu & Product Detail" desc="Category catalog, variants, and streamlined checkout." alt="Menu and product detail screen — Dea Bakery app" />
+            <Screen src={screenPoin} label="Points" desc="Member rank, member code, progress, and referral." alt="Points screen — Dea Bakery app" />
           </div>
-          <div className="bg-card rounded-xl p-5 border border-border">
-            <p className="font-display font-semibold text-sm text-foreground mb-2">Key Takeaway</p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              "Slow to adapt" here isn't about a lack of effort or content — the products and
-              photography were already good enough. The problem was in the system: there was no
-              place for an already-trusted reputation to live digitally. Designing a digital home
-              for an existing reputation, rather than building a reputation from scratch, is the
-              heart of this project.
-            </p>
-          </div>
+        </SectionBlock>
+
+        <SectionBlock label="09 — Proven and Not Yet Proven" index={8}>
+          <p>
+            The app is live in early rollout. Impact on trust, loyalty, and channel friction is projected, and can
+            only be measured as adoption grows.
+          </p>
+          <SimpleTable
+            headers={["Decision", "Support so far", "Still to measure"]}
+            rows={[
+              ["Loyalty system", "Owner interviews, channel audit", "Returning customers who use the app again"],
+              ["Loyalty-first Home", "Research insight", "Scan-to-earn use per visit"],
+              ["Full order history", "Channel audit, research insight", "Order disputes before and after"],
+              ["Social links", "Channel audit, research insight", "Taps on social links"],
+            ]}
+          />
+        </SectionBlock>
+
+        <SectionBlock label="10 — Reflection" index={9}>
+          <p>
+            <strong>The real decision was how, not whether.</strong> The question was how an existing reputation
+            survives the move to digital, not whether an app was needed.
+          </p>
+          <p>
+            <strong>Honest status earns trust.</strong> Showing cancelled orders is part of the proof the app offers.
+          </p>
+          <p>
+            <strong>Next time, test with customers before launch,</strong> and record a baseline so projected
+            impact can be checked.
+          </p>
         </SectionBlock>
       </div>
     </div>
