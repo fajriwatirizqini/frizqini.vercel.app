@@ -675,14 +675,14 @@ const Intro = () => {
               <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground leading-tight mb-4">
                 Fajriwati Qoyyum<br />Rizqini
               </h1>
+              <p className="text-foreground text-base md:text-lg font-display font-medium mb-3">
+                Product Designer | UX/UI &amp; Digital Product Experience
+              </p>
               <p className="text-muted-foreground text-base leading-relaxed max-w-xl">
-                A <span className="text-foreground font-medium">Product Designer</span> with 3+ years of experience.
-                My design process is driven by{" "}
-                <span className="text-foreground underline decoration-accent/40 underline-offset-2 decoration-[1.5px]">empathy and structured problem-solving</span>,
-                allowing me to craft{" "}
-                <span className="text-foreground underline decoration-accent/40 underline-offset-2 decoration-[1.5px]">intuitive, user-centered experiences</span>{" "}
-                that{" "}
-                <span className="text-foreground underline decoration-accent/40 underline-offset-2 decoration-[1.5px]">communicate clearly and feel naturally engaging</span>.
+                Product Designer with 3+ years of experience turning complex user needs and business challenges into{" "}
+                <span className="text-foreground underline decoration-accent/40 underline-offset-2 decoration-[1.5px]">intuitive, scalable digital experiences</span>. Skilled in{" "}
+                <span className="text-foreground underline decoration-accent/40 underline-offset-2 decoration-[1.5px]">end-to-end product design</span>, UX strategy, interaction design, and{" "}
+                <span className="text-foreground underline decoration-accent/40 underline-offset-2 decoration-[1.5px]">cross-functional collaboration</span> — from problem discovery and prototyping to implementation and design handoff.
               </p>
 
               {/* Get In Touch — below hero description */}
