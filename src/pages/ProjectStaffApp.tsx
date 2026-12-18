@@ -1,38 +1,13 @@
+import { Link } from "react-router-dom";
 import ProjectHeader from "@/components/ProjectHeader";
 import MetaRow from "@/components/MetaRow";
 import SectionBlock from "@/components/SectionBlock";
+import { SimpleTable, Decision, Screen } from "@/components/CaseStudy";
 import walkthrough1 from "@/assets/Walkthrought - 1.svg";
 import walkthrough2 from "@/assets/Walkthrought - 2.svg";
 import staffAppHomeScreen from "@/assets/[V5] Presensi Online - Home Page.png";
 import staffAppCheckoutScreen from "@/assets/Dashboard Absen - Checkout.png";
 import staffAppHistoryScreen from "@/assets/Dashboard Absen - History.png";
-
-const AppScreensGallery = () => (
-  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-    {[
-      { src: walkthrough1, label: "Walkthrough — Location Detection", desc: "Attendance is detected automatically as soon as an employee arrives at the outlet" },
-      { src: walkthrough2, label: "Walkthrough — Accurate History", desc: "Clock-in and clock-out times, location, and work duration are recorded automatically" },
-      { src: staffAppHomeScreen, label: "Home", desc: "Employee dashboard — vouchers, quick menu, attendance CTA" },
-      { src: staffAppCheckoutScreen, label: "Attendance", desc: "Check-in/check-out with a work session agenda" },
-      { src: staffAppHistoryScreen, label: "Attendance History", desc: "Attendance history with duration & status" },
-    ].map((screen) => (
-      <figure key={screen.label} className="space-y-2">
-        <div className="rounded-xl overflow-hidden border border-border bg-card">
-          <img
-            src={screen.src}
-            alt={`${screen.label} screen — Dea Bakery HR Personal App`}
-            className="w-full h-auto block"
-            loading="lazy"
-          />
-        </div>
-        <figcaption>
-          <p className="font-display font-semibold text-xs text-foreground">{screen.label}</p>
-          <p className="text-xs text-muted-foreground">{screen.desc}</p>
-        </figcaption>
-      </figure>
-    ))}
-  </div>
-);
 
 const ProjectStaffApp = () => {
   return (
@@ -40,8 +15,8 @@ const ProjectStaffApp = () => {
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
           projectNumber="Project 02"
-          title="Bringing a Personal HR App to Dea Bakery Employees"
-          subtitle="A company mobile app that puts every employee's payslips, attendance, and benefits directly in their hands — reducing HR's repetitive workload while giving staff direct, on-demand access to their own work data."
+          title="One HR App for Dea Bakery Employees: Four Design Decisions and Their Proof"
+          subtitle="A company mobile app for payslips, attendance, and benefits. This case study shows what I chose, what I rejected, what supports each call, and what is still unproven."
           tags={["Employee Self-Service", "Mobile App", "HR & People Ops", "Internal Tool", "Access Design"]}
         />
 
@@ -54,199 +29,158 @@ const ProjectStaffApp = () => {
           ]}
         />
 
-        {/* 01 — Context */}
         <SectionBlock label="01 — Context" index={0}>
           <p>
-            As Dea Bakery grew from a walk-in bakery into a team-based operation, managing employee
-            data through spreadsheets and WhatsApp became unsustainable.
+            As Dea Bakery grew into a team-based operation, managing employee data through spreadsheets and
+            WhatsApp became unsustainable. This app is built for employees to reach their own work data, on their
+            own phones, without contacting HR.
           </p>
-          <div className="bg-accent/5 border border-accent/20 rounded-lg px-4 py-3 mt-2">
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              This project is a company mobile app built specifically for employees — a personal
-              tool for accessing their own work data, on their own phones, without having to
-              contact HR.
-            </p>
-          </div>
+          <p>
+            It is on public app stores but employee-only: only accounts already registered in the HR system can
+            log in.
+          </p>
         </SectionBlock>
 
-        {/* 02 — Problem */}
         <SectionBlock label="02 — Problem" index={1}>
-          <p className="text-sm text-muted-foreground mb-4">
-            Staff had no central place for their personal work information. Three recurring friction points:
+          <SimpleTable
+            headers={["Friction point", "Previous situation"]}
+            rows={[
+              ["Payslip access", "Sent by email each period. Older months meant searching the inbox or asking HR to resend."],
+              ["Attendance & leave", "Recorded in a physical logbook. Hard to verify or dispute."],
+              ["Benefit requests", "Sent by WhatsApp or verbally. Requests got lost, with no visible status."],
+            ]}
+          />
+          <p>
+            <strong className="text-foreground">How might we</strong> give employees their own work data without
+            making them ask HR for it?
           </p>
-          <div className="space-y-3">
-            {[
-              {
-                icon: "📄",
-                label: "Payslip Access",
-                desc: "Sent by email each period — no on-demand access; previous months required searching the inbox or asking HR to resend",
-              },
-              {
-                icon: "📋",
-                label: "Attendance & Leave",
-                desc: "Recorded in a physical logbook — hard to verify or dispute independently",
-              },
-              {
-                icon: "💬",
-                label: "Benefit Requests",
-                desc: "Submitted via WhatsApp or verbally — causing requests to get lost with no visibility into their status",
-              },
-            ].map((item) => (
-              <div key={item.label} className="flex gap-4 bg-card rounded-xl p-4 border border-border">
-                <span className="text-xl mt-0.5">{item.icon}</span>
-                <div>
-                  <p className="font-display font-semibold text-sm text-foreground mb-0.5">{item.label}</p>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </SectionBlock>
 
-        {/* 03 — Scope */}
-        <SectionBlock label="03 — Scope & Constraints" index={2}>
-          <p className="text-sm text-muted-foreground mb-4">
-            Available on public app stores, but functionally employee-only —
-            access is restricted to logins from employee accounts already registered in the HR system.
+        <SectionBlock label="03 — How Decisions Were Made" index={2}>
+          <p>Three rules guided the design:</p>
+          <SimpleTable
+            headers={["Rule", "Meaning"]}
+            rows={[
+              ["Clarity over feature completeness", "What employees need is one tap away."],
+              ["One place for work data", "No need to remember where to look."],
+              ["Ask without switching channels", "Questions to HR stay inside the app."],
+            ]}
+          />
+          <p>
+            The support for these calls is the recorded friction in the old process. User testing and usage data
+            are not part of it yet.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Phase 1 */}
-            <div className="bg-card rounded-xl p-4 border border-border">
-              <p className="font-display font-semibold text-xs tracking-widest uppercase text-accent mb-3">
-                Phase 1 — Released
-              </p>
-              <ul className="space-y-2">
-                {[
-                  "Digital Payslips",
-                  "Online attendance — self-service check-in/check-out",
-                  "Direct chat with HR for questions",
-                  "Benefit & leave requests",
-                  "THR Info",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="text-accent font-bold mt-0.5">✓</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {/* Phase 2 */}
-            <div className="bg-card rounded-xl p-4 border border-border">
-              <p className="font-display font-semibold text-xs tracking-widest uppercase text-muted-foreground mb-3">
-                Phase 2 — Postponed
-              </p>
-              <ul className="space-y-2">
-                {[
-                  { item: "Automated payroll calculation", note: "Payslip data is entered manually by HR" },
-                  { item: "Performance review", note: "" },
-                ].map(({ item, note }) => (
-                  <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="text-muted-foreground font-bold mt-0.5">→</span>
-                    <span>
-                      {item}
-                      {note && <span className="block text-xs text-muted-foreground/60 mt-0.5">{note}</span>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </SectionBlock>
 
-        {/* 04 — Design Approach */}
-        <SectionBlock label="04 — Design Approach" index={3}>
-          <div className="space-y-3">
-            {[
-              {
-                num: "01",
-                title: "Information Clarity Over Feature Completeness",
-                desc: "The dashboard surfaces payslips, attendance, and benefits first — employees find what they need in one tap.",
-              },
-              {
-                num: "02",
-                title: "Consolidating Work Data in One Place",
-                desc: "Payslips that used to arrive by email, attendance kept in a physical logbook, and benefit requests sent via WhatsApp are unified in one app — employees no longer need to remember where to look.",
-              },
-              {
-                num: "03",
-                title: "A Q&A Channel Without Switching Channels",
-                desc: "Chat with HR lives directly inside the app — employees can ask about pay, leave, or benefits without switching to WhatsApp or visiting the office in person.",
-              },
-            ].map((item) => (
-              <div key={item.num} className="flex gap-4 bg-card rounded-xl p-4 border border-border">
-                <span className="font-display font-bold text-2xl text-accent/30 leading-none mt-0.5 w-8 shrink-0">
-                  {item.num}
-                </span>
-                <div>
-                  <p className="font-display font-semibold text-sm text-foreground mb-0.5">{item.title}</p>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+        <SectionBlock label="04 — Decision 1" title="One app for all work data" index={3}>
+          <Decision
+            question="Should each need keep its own channel, or move into one place?"
+            options={[
+              { name: "Keep separate channels", why: "Email, logbook, and WhatsApp each need HR to find or confirm things." },
+              { name: "One employee app", why: "Payslips, attendance, leave, benefits, and THR in one place.", chosen: true },
+            ]}
+            proof={{
+              type: "Current-process friction",
+              text: "All three friction points come from information held where the employee cannot reach or track it.",
+            }}
+            call="One app with self-service features, open only to registered employees."
+            owner="Me as Product Designer, with the PM and stakeholders."
+            status="Phase 1 released."
+          />
         </SectionBlock>
 
-        {/* 05 — App Screens */}
-        <SectionBlock label="05 — App Screens" index={4}>
-          <p className="text-sm text-muted-foreground mb-4">
-            From the introductory walkthrough to the core everyday screens — attendance, attendance
-            history, and the main employee dashboard.
+        <SectionBlock label="05 — Decision 2" title="The dashboard puts daily needs first" index={4}>
+          <Decision
+            question="What should an employee reach first?"
+            options={[
+              { name: "Every feature with equal weight", why: "Complete, but the employee has to search." },
+              { name: "Priority items up front", why: "Attendance button and quick menu on the first screen.", chosen: true },
+            ]}
+            proof={{
+              type: "Design rule",
+              text: "Clarity over feature completeness: payslips, attendance, and benefits are one tap from Home.",
+            }}
+            call="Home shows the attendance call to action and a quick menu that includes payslips and benefits."
+            tradeoff="An active voucher card sits above attendance, so attendance is not the very first item."
+            owner="Me, as Product Designer."
+            status="Phase 1 released."
+          />
+          <Screen narrow src={staffAppHomeScreen} label="Home" desc="Voucher, attendance button, then the quick menu." alt="Home screen — Dea Bakery HR Personal App" />
+        </SectionBlock>
+
+        <SectionBlock label="06 — Decision 3" title="Chat with HR lives in the app" index={5}>
+          <Decision
+            question="Where should an employee ask about pay, leave, or benefits?"
+            options={[
+              { name: "WhatsApp or an office visit", why: "The question is separated from the data it is about." },
+              { name: "Chat inside the app", why: "Ask in the same place the payslip or request lives.", chosen: true },
+            ]}
+            proof={{
+              type: "Current-process friction",
+              text: "Requests sent by WhatsApp or verbally got lost, with no visibility into their status.",
+            }}
+            call="Put direct chat with HR inside the app, and track benefit and leave requests with an approval status."
+            owner="Me, as Product Designer."
+            status="Phase 1 released."
+          />
+        </SectionBlock>
+
+        <SectionBlock label="07 — Decision 4" title="Ship self-service before automating payroll" index={6}>
+          <Decision
+            question="Does payslip access have to wait for automated payroll?"
+            options={[
+              { name: "Automate payroll first", why: "Removes manual entry, but delays access for employees." },
+              { name: "Manual entry by HR, automate later", why: "Employees get on-demand payslips in Phase 1.", chosen: true },
+            ]}
+            proof={{
+              type: "Phase scope",
+              text: "Automated payroll calculation and performance review are postponed to Phase 2.",
+            }}
+            call="Release five self-service features first."
+            tradeoff="HR still enters payslip data by hand."
+            owner="The project team."
+            status="Phase 1 released. Phase 2 postponed."
+          />
+        </SectionBlock>
+
+        <SectionBlock label="08 — Rest of the App" index={7}>
+          <p>
+            Attendance later grew into its own project:{" "}
+            <Link to="/project/online-attendance-system" className="text-accent underline underline-offset-2 hover:text-accent/80">
+              Chocoa Online Attendance (Project 05)
+            </Link>
+            .
           </p>
-          <AppScreensGallery />
-        </SectionBlock>
-
-        {/* 06 — Key Features */}
-        <SectionBlock label="06 — Key Features" index={5}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {[
-              { title: "Digital Payslips", desc: "Monthly pay breakdown, on-demand, on their phone" },
-              { title: "Online Attendance", desc: "Self-service check-in/check-out through the app — replacing the physical logbook" },
-              { title: "Chat with HR", desc: "Ask HR directly about pay, leave, or benefits — no need for WhatsApp or an in-person visit" },
-              { title: "Benefit Requests", desc: "Claims & leave requests in the app with a trackable approval status" },
-              { title: "THR Info", desc: "Details of the religious holiday allowance (Tunjangan Hari Raya), self-serve ahead of Lebaran" },
-            ].map((item) => (
-              <div key={item.title} className="bg-card rounded-xl px-4 py-3 border border-border flex items-start gap-3">
-                <div>
-                  <p className="font-display font-semibold text-sm text-foreground">{item.title}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
-                </div>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 gap-4">
+            <Screen src={walkthrough1} label="Walkthrough — Location Detection" desc="The app detects the outlet location, then the employee confirms with a PIN." />
+            <Screen src={walkthrough2} label="Walkthrough — Accurate History" desc="Clock-in and clock-out times, location, and work duration are recorded automatically." />
+            <Screen src={staffAppCheckoutScreen} label="Attendance" desc="Check-in/check-out with a work session agenda." />
+            <Screen src={staffAppHistoryScreen} label="Attendance History" desc="Duration and status per day." />
           </div>
         </SectionBlock>
 
-        {/* Outcome */}
-        <SectionBlock label="Impact" index={6}>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[
-              { metric: "5", label: "Self-service features released" },
-              { metric: "1", label: "Centralized app replacing spreadsheets & WhatsApp" },
-              { metric: "↓", label: "HR manual workload" },
-            ].map((item) => (
-              <div key={item.label} className="bg-card rounded-xl p-4 text-center border border-border">
-                <p className="text-3xl font-display font-bold text-accent">{item.metric}</p>
-                <p className="text-xs text-muted-foreground mt-1">{item.label}</p>
-              </div>
-            ))}
-          </div>
+        <SectionBlock label="09 — Proven and Not Yet Proven" index={8}>
+          <SimpleTable
+            headers={["Decision", "Support so far", "Still to measure"]}
+            rows={[
+              ["One app", "Current-process friction; released", "Share of employees using the app each month"],
+              ["Priority dashboard", "Design rule; released", "Time and taps to reach a payslip"],
+              ["In-app HR chat", "Current-process friction; released", "HR questions still arriving on WhatsApp"],
+              ["Self-service first", "Phase scope; released", "HR hours spent on payslip entry and resends"],
+            ]}
+          />
+          <p>HR manual workload is reported as lower. No figure is recorded yet.</p>
         </SectionBlock>
 
-        {/* Reflection */}
-        <SectionBlock label="Reflection" index={7}>
-          <p className="text-sm text-muted-foreground mb-4">
-            Internal tools are easy to deprioritize — their cost of friction stays invisible until
-            it piles up: wasted HR time, frustrated employees, and a quiet signal that the
-            company isn't investing in its own people.
+        <SectionBlock label="10 — Reflection" index={9}>
+          <p>
+            <strong>Internal tools are easy to deprioritize.</strong> Their friction stays invisible until it piles
+            up: wasted HR time and frustrated employees.
           </p>
-          <div className="bg-card rounded-xl p-5 border border-border">
-            <p className="font-display font-semibold text-sm text-foreground mb-2">Key Takeaway</p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Designing for internal users is a different discipline — there are no conversion metrics,
-              no competitors to benchmark against. The only measure of success is whether the app
-              makes someone's workday a little lighter. For a growing bakery running HR over
-              WhatsApp, that standard is both simple and meaningful.
-            </p>
-          </div>
+          <p>
+            <strong>The measure is a lighter workday.</strong> Next time, I would record a baseline before release,
+            so that can be shown.
+          </p>
         </SectionBlock>
       </div>
     </div>
