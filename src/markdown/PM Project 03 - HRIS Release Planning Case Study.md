@@ -43,6 +43,18 @@ Three gaps that made the first proposal hard to execute:
 
 ---
 
+## First vs. Second Proposal
+
+| Aspect | First proposal | Second proposal |
+|---|---|---|
+| Release scope | All ten features at once | Six features first, four in the next release |
+| Priority | No dividing line between features | What employees needed most ships first |
+| Execution plan | A list of features only | Monthly stages: prototype, verify, build, test, finish |
+| Ownership | Not mapped | A person-in-charge for each stage, each month |
+| Progress tracking | Not mapped | A percentage range for each person |
+
+---
+
 ## 3. What I Put Together
 
 Three things I put together to turn the proposal into an executable plan:

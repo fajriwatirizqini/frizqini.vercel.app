@@ -1,6 +1,7 @@
 import ProjectHeader from "@/components/ProjectHeader";
 import MetaRow from "@/components/MetaRow";
 import SectionBlock from "@/components/SectionBlock";
+import { SimpleTable } from "@/components/CaseStudy";
 
 const MonthlyPIC = () => (
   <div className="space-y-3">
@@ -118,6 +119,19 @@ const ProjectPMHRISReleasePlanning = () => {
               </div>
             ))}
           </div>
+        </SectionBlock>
+
+        <SectionBlock label="First vs. Second Proposal" index={2}>
+          <SimpleTable
+            headers={["Aspect", "First proposal", "Second proposal"]}
+            rows={[
+              ["Release scope", "All ten features at once", "Six features first, four in the next release"],
+              ["Priority", "No dividing line between features", "What employees needed most ships first"],
+              ["Execution plan", "A list of features only", "Monthly stages: prototype, verify, build, test, finish"],
+              ["Ownership", "Not mapped", "A person-in-charge for each stage, each month"],
+              ["Progress tracking", "Not mapped", "A percentage range for each person"],
+            ]}
+          />
         </SectionBlock>
 
         {/* 03 — What I Built */}
