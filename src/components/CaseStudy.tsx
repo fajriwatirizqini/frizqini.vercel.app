@@ -34,7 +34,8 @@ interface Option {
 interface DecisionProps {
   question: string;
   options: Option[];
-  proof: { type: string; text: string };
+  proof?: { type: string; text: string };
+  evidence?: { level: string; text: string }[];
   call: string;
   owner: string;
   tradeoff?: string;
@@ -45,7 +46,7 @@ const Label = ({ children }: { children: string }) => (
   <p className="text-xs font-display font-semibold tracking-widest uppercase text-muted-foreground mb-1">{children}</p>
 );
 
-export const Decision = ({ question, options, proof, call, tradeoff, owner, status }: DecisionProps) => (
+export const Decision = ({ question, options, proof, evidence, call, tradeoff, owner, status }: DecisionProps) => (
   <div className="space-y-4">
     <div>
       <Label>The question</Label>
@@ -65,10 +66,22 @@ export const Decision = ({ question, options, proof, call, tradeoff, owner, stat
         ))}
       </div>
     </div>
-    <div>
-      <Label>{`Proof · ${proof.type}`}</Label>
-      <p>{proof.text}</p>
-    </div>
+    {proof && (
+      <div>
+        <Label>{`Proof · ${proof.type}`}</Label>
+        <p>{proof.text}</p>
+      </div>
+    )}
+    {evidence && (
+      <div>
+        <Label>Evidence</Label>
+        <ul className="space-y-1.5">
+          {evidence.map((e) => (
+            <li key={e.level}><strong className="text-foreground">{e.level}:</strong> {e.text}</li>
+          ))}
+        </ul>
+      </div>
+    )}
     <div className="rounded-xl border border-border bg-card p-4 space-y-2">
       <Label>Final call</Label>
       <p className="font-display font-semibold text-sm text-foreground">{call}</p>

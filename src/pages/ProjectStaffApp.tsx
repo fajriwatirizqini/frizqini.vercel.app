@@ -15,7 +15,7 @@ const ProjectStaffApp = () => {
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
           projectNumber="Project 02"
-          title="One HR App for Dea Bakery Employees: Four Design Decisions and Their Proof"
+          title="One HR App for Dea Bakery Employees: Four Design Decisions and Their Evidence"
           subtitle="A company mobile app for payslips, attendance, and benefits. This case study shows what I chose, what I rejected, what supports each call, and what is still unproven."
           tags={["Employee Self-Service", "Mobile App", "HR & People Ops", "Internal Tool", "Access Design"]}
         />
@@ -54,6 +54,16 @@ const ProjectStaffApp = () => {
             <strong className="text-foreground">How might we</strong> give employees their own work data without
             making them ask HR for it?
           </p>
+          <h4 className="font-display font-semibold text-base text-foreground pt-4">Example: getting a payslip</h4>
+          <SimpleTable
+            headers={["Step", "Before self-service", "After release"]}
+            rows={[
+              ["Payslip is issued", "Sent by email each period", "HR enters the payslip data by hand"],
+              ["Employee opens it", "Searches the inbox", "Taps Slip Gaji in the Home quick menu, then enters the payslip PIN"],
+              ["Older month is needed", "Searches old email, or asks HR to resend", "Opens it in the app, without asking HR"],
+            ]}
+          />
+          <p>This is the flow the release is designed to give. It has not been observed with employees.</p>
         </SectionBlock>
 
         <SectionBlock label="03 — How Decisions Were Made" index={2}>
@@ -67,9 +77,18 @@ const ProjectStaffApp = () => {
             ]}
           />
           <p>
-            The support for these calls is the recorded friction in the old process. User testing and usage data
-            are not part of it yet.
+            Evidence in this case study has five levels, and they do not carry the same weight:
           </p>
+          <SimpleTable
+            headers={["Level", "What it means", "Source here"]}
+            rows={[
+              ["Observed friction", "What was visible in the old process", "Email payslips, physical logbook, WhatsApp requests"],
+              ["Business reason", "What the company wants employees to notice", "Monthly voucher benefit"],
+              ["Project constraint", "What the project scope allowed", "Phase 1 and Phase 2 split"],
+              ["Design hypothesis", "What I expect from employees, still untested", "My design rules and the friction above"],
+              ["User-validated insight", "Confirmed directly with employees", "None yet. No user testing or usage data"],
+            ]}
+          />
         </SectionBlock>
 
         <SectionBlock label="04 — Decision 1" title="One app for all work data" index={3}>
@@ -79,10 +98,10 @@ const ProjectStaffApp = () => {
               { name: "Keep separate channels", why: "Email, logbook, and WhatsApp each need HR to find or confirm things." },
               { name: "One employee app", why: "Payslips, attendance, leave, benefits, and THR in one place.", chosen: true },
             ]}
-            proof={{
-              type: "Current-process friction",
-              text: "All three friction points come from information held where the employee cannot reach or track it.",
-            }}
+            evidence={[
+              { level: "Observed friction", text: "All three friction points come from information held where the employee cannot reach or track it." },
+              { level: "Design hypothesis", text: "Employees will check one app instead of asking HR." },
+            ]}
             call="One app with self-service features, open only to registered employees."
             owner="Me as Product Designer, with the PM and stakeholders."
             status="Phase 1 released."
@@ -96,12 +115,12 @@ const ProjectStaffApp = () => {
               { name: "Every feature with equal weight", why: "Complete, but the employee has to search." },
               { name: "Priority items up front", why: "Attendance button and quick menu on the first screen.", chosen: true },
             ]}
-            proof={{
-              type: "Design rule",
-              text: "Clarity over feature completeness: payslips, attendance, and benefits are one tap from Home.",
-            }}
+            evidence={[
+              { level: "Business reason", text: "The voucher is a company benefit employees receive every month, so it gets the most noticeable spot." },
+              { level: "Design hypothesis", text: "With attendance and the quick menu on Home, employees will reach payslips, attendance, and benefits without searching." },
+            ]}
             call="Home shows the attendance call to action and a quick menu that includes payslips and benefits."
-            tradeoff="An active voucher card sits above attendance, so attendance is not the very first item."
+            tradeoff="The active voucher card sits above attendance, so attendance is not the very first item."
             owner="Me, as Product Designer."
             status="Phase 1 released."
           />
@@ -115,13 +134,13 @@ const ProjectStaffApp = () => {
               { name: "WhatsApp or an office visit", why: "The question is separated from the data it is about." },
               { name: "Chat inside the app", why: "Ask in the same place the payslip or request lives.", chosen: true },
             ]}
-            proof={{
-              type: "Current-process friction",
-              text: "Requests sent by WhatsApp or verbally got lost, with no visibility into their status.",
-            }}
+            evidence={[
+              { level: "Observed friction", text: "Requests sent by WhatsApp or verbally got lost, with no visibility into their status." },
+              { level: "Design hypothesis", text: "Employees will ask inside the app when the data they are asking about is there." },
+            ]}
             call="Put direct chat with HR inside the app, and track benefit and leave requests with an approval status."
             owner="Me, as Product Designer."
-            status="Phase 1 released."
+            status="Released."
           />
         </SectionBlock>
 
@@ -132,10 +151,10 @@ const ProjectStaffApp = () => {
               { name: "Automate payroll first", why: "Removes manual entry, but delays access for employees." },
               { name: "Manual entry by HR, automate later", why: "Employees get on-demand payslips in Phase 1.", chosen: true },
             ]}
-            proof={{
-              type: "Phase scope",
-              text: "Automated payroll calculation and performance review are postponed to Phase 2.",
-            }}
+            evidence={[
+              { level: "Project constraint", text: "Automated payroll calculation and performance review are postponed to Phase 2." },
+              { level: "Design hypothesis", text: "Access to payslips now is worth more to employees than waiting for automation." },
+            ]}
             call="Release five self-service features first."
             tradeoff="HR still enters payslip data by hand."
             owner="The project team."
@@ -161,20 +180,20 @@ const ProjectStaffApp = () => {
 
         <SectionBlock label="09 — Proven and Not Yet Proven" index={8}>
           <SimpleTable
-            headers={["Decision", "Support so far", "Still to measure"]}
+            headers={["Decision", "Evidence so far", "User-validated", "Still to measure"]}
             rows={[
-              ["One app", "Current-process friction; released", "Share of employees using the app each month"],
-              ["Priority dashboard", "Design rule; released", "Time and taps to reach a payslip"],
-              ["In-app HR chat", "Current-process friction; released", "HR questions still arriving on WhatsApp"],
-              ["Self-service first", "Phase scope; released", "HR hours spent on payslip entry and resends"],
+              ["One app", "Observed friction, design hypothesis", "No", "Share of employees using the app each month"],
+              ["Priority dashboard", "Business reason, design hypothesis", "No", "Time and taps to reach a payslip"],
+              ["In-app HR chat", "Observed friction, design hypothesis", "No", "HR questions still arriving on WhatsApp"],
+              ["Self-service first", "Project constraint, design hypothesis", "No", "HR hours spent on payslip entry and resends"],
             ]}
           />
-          <p>HR manual workload is reported as lower. No figure is recorded yet.</p>
+          <p>A lower HR manual workload has been reported, but not measured: there is no baseline or figure yet.</p>
         </SectionBlock>
 
         <SectionBlock label="10 — Reflection" index={9}>
           <p>
-            <strong>Internal tools are easy to deprioritize.</strong> Their friction stays invisible until it piles
+            <strong>Internal tools are easy to deprioritize.</strong> Their friction can stay invisible until it piles
             up: wasted HR time and frustrated employees.
           </p>
           <p>

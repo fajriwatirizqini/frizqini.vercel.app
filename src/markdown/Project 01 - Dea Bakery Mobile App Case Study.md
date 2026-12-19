@@ -1,4 +1,4 @@
-# Project 01 — A Digital Home for Dea Bakery's Reputation: Four Design Decisions and Their Proof
+# Project 01 — A Digital Home for Dea Bakery's Reputation: Four Design Decisions and Their Evidence
 
 **Project 01 · Mobile Order & Loyalty App — Dea Bakery**
 
@@ -22,14 +22,14 @@ The brief was broad: **build a mobile app that lets customers order bakery produ
 
 ## 2. Problem
 
-The channel audit found four friction points:
+The channel audit showed three frictions. The fourth point is an assumption from benchmarking:
 
 | Friction Point | Situation |
 |---|---|
 | **Hard-to-Trace Reputation** | Trust built through walk-ins and word of mouth leaves no digital trail — there's no history that customers or the business owner can refer back to. |
-| **Loyalty Without a System** | Loyal customers are rewarded informally, but there are no incentives or progress that are actually visible — loyalty feels one-way. |
-| **Fragmented Channels** | Orders go through WhatsApp, promos live on social media, complaints require showing up in person — customers have to remember which channel to use for which need. |
-| **Expectations Have Shifted** | Customers compare the experience with GrabFood, Shopee Food, and Tokopedia. Their tolerance for an unstructured experience has been calibrated high. |
+| **Loyalty Without a System** | Loyal customers are rewarded informally, with no incentives or progress they can see. |
+| **Fragmented Channels** | Orders go through WhatsApp, promos live on social media, complaints require showing up in person — each need sits in a different channel. |
+| **Rising Expectations (assumption)** | GrabFood and Tokopedia set a structured ordering standard. I assume customers compare Dea Bakery against it; this was not checked with them. |
 
 **How might we** bring an organically trusted reputation into a structured digital system, without losing the personal trust that is its foundation?
 
@@ -37,35 +37,46 @@ The channel audit found four friction points:
 
 Research combined competitive benchmarking (GrabFood, Tokopedia, Kopi Kenangan), an audit of walk-in, WhatsApp and social media, and stakeholder interviews with the bakery owner.
 
+Evidence in this case study has four levels, and they do not carry the same weight:
+
+| Level | What it means | Source here |
+|---|---|---|
+| **Stakeholder insight** | What the business says it needs | Interviews with the bakery owner |
+| **Observed friction** | What is visible in how the channels work today | Audit of walk-in, WhatsApp, and social media |
+| **Design hypothesis** | What I assume about customers, still untested | Inferred from the audit, interviews, and benchmarking |
+| **Customer-validated insight** | Confirmed directly with customers | None yet. No customer interviews or testing were done |
+
 ### Reputation Channel Audit — Pre-App Conditions
 
-| Aspect | Before | Impact on Perception | Opportunity |
+| Aspect | Observed Before | Possible Effect (assumed) | Opportunity |
 |---|---|---|---|
-| 🧾 **Transaction History** | No structured records — orders were logged manually through WhatsApp chats | Neither customers nor the owner had proof of a transaction they could refer back to | A digital order history with statuses that can be tracked at any time |
-| 🏆 **Loyalty Program** | Loyalty was rewarded informally — no visible incentives or progress | Loyal customers didn't feel "remembered" by the system, only by the people | Points, member ranks, and rewards that are visible in real time |
-| 📞 **Contact Channels** | Scattered across walk-ins, WhatsApp broadcasts, and several different social accounts | Customers had to remember which channel to use for which need — a small, recurring friction | One official app as a single point of entry |
-| 📱 **Social Media Presence** | Active but running on its own, disconnected from the loyalty system and customer history | The reputation built on social media wasn't tied to the real transaction experience | Social media links integrated into the app's account page |
+| 🧾 **Transaction History** | No structured records — orders were logged manually through WhatsApp chats | Customers and the owner may have nothing to refer back to when a question comes up | A digital order history with statuses that can be tracked at any time |
+| 🏆 **Loyalty Program** | Loyalty was rewarded informally — no visible incentives or progress | Loyal customers may feel remembered only by the people, not by the business's system | Points, member ranks, and rewards that are visible in real time |
+| 📞 **Contact Channels** | Scattered across walk-ins, WhatsApp broadcasts, and several different social accounts | Customers may have to remember which channel serves which need | One official app as a single point of entry |
+| 📱 **Social Media Presence** | Active but running on its own, disconnected from the loyalty system and customer history | Reputation built on social media may not connect to the transaction experience | Social media links integrated into the app's account page |
 
-### Key Insights
+### Design Hypotheses
 
-**01 — Personal trust needs an equivalent form of digital proof** · *Digital Trust*
-The trust once built through walk-in interactions doesn't automatically carry over to digital. Customers look for equivalent proof — transaction history, order status, something they can refer back to.
+From these sources I formed four hypotheses about customers. None has been tested with them yet.
 
-**02 — Loyalty feels real when it's visible, not just promised** · *Behavior Pattern*
-Points and rank displayed in real time on the main screen are far more convincing than a verbal promise like "you'll get a discount if you buy often" that customers struggle to track themselves.
+**01 — Personal trust may need an equivalent form of digital proof** · *Digital Trust*
+Trust built through walk-in interactions may not carry over to digital on its own. I expect customers to look for equivalent proof — transaction history, order status, something they can refer back to.
 
-**03 — Fragmented channels add to customers' memory load** · *Mental Model*
-Customers don't want to remember which route to take for what — order via WA, check Instagram for promos, show up in person to complain. Every additional channel is additional friction.
+**02 — Loyalty may feel more real when it's visible, not just promised** · *Behavior Pattern*
+I expect points and rank shown in real time on the main screen to convince more than a verbal promise like "you'll get a discount if you buy often" that customers cannot track.
 
-**04 — Social media still matters — but as an entry point, not the center of the system** · *Channel Architecture*
-Social media is effective for reaching new customers, but it isn't built to store history or loyalty data. It needs to connect to one core system rather than stand alone.
+**03 — Fragmented channels may add to customers' memory load** · *Mental Model*
+I expect customers would rather not remember which route to take for what — order via WA, check Instagram for promos, show up in person to complain.
+
+**04 — Social media may work best as an entry point, not the center of the system** · *Channel Architecture*
+Social media may help reach new customers, but it isn't built to store history or loyalty data. It needs to connect to one core system rather than stand alone.
 
 ### Design Principles
 
 Three principles were set at the start. A new idea had to pass all three:
 
 **1 — Traceable Trust**
-Every interaction — transactions, points, order status — must leave a trail that can be referred back to. Digital trust is built on proof, not verbal promises.
+Every interaction — transactions, points, order status — must leave a trail that can be referred back to. My working assumption is that digital trust is built on proof, not verbal promises.
 
 **2 — One Door for All Channels**
 Customers shouldn't need to remember which route to take for what. Loyalty, transactions, and social media are unified in one app, not split by function.
@@ -73,7 +84,7 @@ Customers shouldn't need to remember which route to take for what. Loyalty, tran
 **3 — Consistent from Walk-in to Digital**
 The personal warmth that defines Dea Bakery offline must still be felt in the digital experience — through a personal greeting, transparency, and fast responses.
 
-The proof behind each decision comes from this research. It is not usage data or customer testing.
+Each decision below labels its evidence by level. None of it is customer-validated or based on usage data.
 
 ## 4. Decision 1: Build a loyalty system, not only an ordering app
 
@@ -84,7 +95,11 @@ The proof behind each decision comes from this research. It is not usage data or
 | Catalog-and-order app | Rejected | Sells products, but gives no proof of loyalty and no history. It moves the old problem onto a new platform. |
 | Digital home for the reputation | **Chosen** | Ordering, plus visible loyalty, transaction history, and linked channels. |
 
-**Proof (stakeholder interviews and channel audit):** Discovery showed the business was not lacking reputation or product quality. It lacked a system that makes the reputation visible and recorded.
+**Evidence:**
+
+- **Stakeholder insight:** Reputation and product quality are the business's strengths; they are not the gap the app has to fill.
+- **Observed friction:** No channel records that reputation: no transaction history and no loyalty progress.
+- **Design hypothesis:** Customers will value a visible, recorded relationship, not only a way to order.
 
 **Final call:** Design five tabs around trust: Home, Menu, Points, Orders, and Account.
 
@@ -101,7 +116,10 @@ The proof behind each decision comes from this research. It is not usage data or
 | Product catalog first | Rejected | Serves direct sales, but the relationship stays invisible. |
 | Loyalty dashboard first | **Chosen** | Greeting, points balance, and scan-to-earn on the first screen. |
 
-**Proof (research insight):** Loyalty feels real when it is visible. Points and rank shown in real time convince more than a verbal promise that customers cannot track.
+**Evidence:**
+
+- **Observed friction:** Loyalty was rewarded informally, with no visible progress.
+- **Design hypothesis:** Points and rank shown in real time will convince more than a verbal promise customers cannot track.
 
 **Final call:** Open with the greeting, points balance, and scan button.
 
@@ -119,14 +137,17 @@ The proof behind each decision comes from this research. It is not usage data or
 
 | Option | Verdict | Why |
 |---|---|---|
-| Only successful orders | Rejected | Looks tidy, but hides what happened and leaves disputes unresolved. |
+| Only successful orders | Rejected | Looks tidy, but hides what happened and gives disputes nothing to refer to. |
 | Full history with status | **Chosen** | In Progress, Completed, and Cancelled, with items and totals. |
 
-**Proof (channel audit and research insight):** Orders were logged by hand in WhatsApp chats, so neither side had proof to refer to. Trust from walk-ins does not carry over without equivalent digital proof.
+**Evidence:**
+
+- **Observed friction:** Orders were logged by hand in WhatsApp chats, with no structured record to refer to.
+- **Design hypothesis:** A complete history, including cancellations, will help carry walk-in trust into digital.
 
 **Final call:** The Orders tab (Belanja) keeps a complete history customers can revisit.
 
-**Trade-off:** Failures are visible too. Honest status builds more trust than an interface that always looks perfect.
+**Trade-off:** Failures are visible too. I am betting that honest status builds more trust than an interface that always looks perfect.
 
 **Decided by:** Me, as Product Designer.
 
@@ -144,7 +165,10 @@ The proof behind each decision comes from this research. It is not usage data or
 | Make it the center | Rejected | Social platforms are not built to store history or loyalty data. |
 | Link it from Account | **Chosen** | Instagram, TikTok, YouTube, and Facebook sit beside core services. |
 
-**Proof (channel audit and research insight):** Social media was active but disconnected. It is effective for reaching new customers, and needs to connect to one core system.
+**Evidence:**
+
+- **Observed friction:** Social media was active but disconnected from loyalty and customer history.
+- **Design hypothesis:** Social media works better as a way into one core system than as the center of it.
 
 **Final call:** Put social media links on the Account page.
 
@@ -166,17 +190,17 @@ The proof behind each decision comes from this research. It is not usage data or
 
 The app is live in early rollout. Impact on trust, loyalty, and channel friction is projected, and can only be measured as adoption grows.
 
-| Decision | Support so far | Still to measure |
-|---|---|---|
-| Loyalty system | Owner interviews, channel audit | Returning customers who use the app again |
-| Loyalty-first Home | Research insight | Scan-to-earn use per visit |
-| Full order history | Channel audit, research insight | Order disputes before and after |
-| Social links | Channel audit, research insight | Taps on social links |
+| Decision | Evidence so far | Customer-validated | Still to measure |
+|---|---|---|---|
+| Loyalty system | Stakeholder insight, observed friction | No | Returning customers who use the app again |
+| Loyalty-first Home | Observed friction, design hypothesis | No | Scan-to-earn use per visit |
+| Full order history | Observed friction, design hypothesis | No | Order disputes before and after |
+| Social links | Observed friction, design hypothesis | No | Taps on social links |
 
 ## 10. Reflection
 
 **The real decision was how, not whether.** The question was how an existing reputation survives the move to digital, not whether an app was needed.
 
-**Honest status earns trust.** Showing cancelled orders is part of the proof the app offers.
+**Honest status is a bet on trust.** Showing cancelled orders is meant to be part of the proof the app offers.
 
 **Next time, test with customers before launch,** and record a baseline so projected impact can be checked.

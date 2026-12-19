@@ -1,4 +1,4 @@
-# Project 02 — One HR App for Dea Bakery Employees: Four Design Decisions and Their Proof
+# Project 02 — One HR App for Dea Bakery Employees: Four Design Decisions and Their Evidence
 
 **Project 02 · HR Personal App — Dea Bakery**
 
@@ -30,6 +30,16 @@ It is on public app stores but employee-only: only accounts already registered i
 
 **How might we** give employees their own work data without making them ask HR for it?
 
+### Example: getting a payslip
+
+| Step | Before self-service | After release |
+|---|---|---|
+| Payslip is issued | Sent by email each period | HR enters the payslip data by hand |
+| Employee opens it | Searches the inbox | Taps Slip Gaji in the Home quick menu, then enters the payslip PIN |
+| Older month is needed | Searches old email, or asks HR to resend | Opens it in the app, without asking HR |
+
+This is the flow the release is designed to give. It has not been observed with employees.
+
 ## 3. How Decisions Were Made
 
 Three rules guided the design:
@@ -40,7 +50,15 @@ Three rules guided the design:
 | One place for work data | No need to remember where to look. |
 | Ask without switching channels | Questions to HR stay inside the app. |
 
-The support for these calls is the recorded friction in the old process. User testing and usage data are not part of it yet.
+Evidence in this case study has five levels, and they do not carry the same weight:
+
+| Level | What it means | Source here |
+|---|---|---|
+| **Observed friction** | What was visible in the old process | Email payslips, physical logbook, WhatsApp requests |
+| **Business reason** | What the company wants employees to notice | Monthly voucher benefit |
+| **Project constraint** | What the project scope allowed | Phase 1 and Phase 2 split |
+| **Design hypothesis** | What I expect from employees, still untested | My design rules and the friction above |
+| **User-validated insight** | Confirmed directly with employees | None yet. No user testing or usage data |
 
 ## 4. Decision 1: One app for all work data
 
@@ -51,7 +69,10 @@ The support for these calls is the recorded friction in the old process. User te
 | Keep separate channels | Rejected | Email, logbook, and WhatsApp each need HR to find or confirm things. |
 | One employee app | **Chosen** | Payslips, attendance, leave, benefits, and THR in one place. |
 
-**Proof (current-process friction):** All three friction points come from information held where the employee cannot reach or track it.
+**Evidence:**
+
+- **Observed friction:** All three friction points come from information held where the employee cannot reach or track it.
+- **Design hypothesis:** Employees will check one app instead of asking HR.
 
 **Final call:** One app with self-service features, open only to registered employees.
 
@@ -68,11 +89,14 @@ The support for these calls is the recorded friction in the old process. User te
 | Every feature with equal weight | Rejected | Complete, but the employee has to search. |
 | Priority items up front | **Chosen** | Attendance button and quick menu on the first screen. |
 
-**Proof (design rule):** Clarity over feature completeness: payslips, attendance, and benefits are one tap from Home.
+**Evidence:**
+
+- **Business reason:** The voucher is a company benefit employees receive every month, so it gets the most noticeable spot.
+- **Design hypothesis:** With attendance and the quick menu on Home, employees will reach payslips, attendance, and benefits without searching.
 
 **Final call:** Home shows the attendance call to action and a quick menu that includes payslips and benefits.
 
-**Trade-off:** An active voucher card sits above attendance, so attendance is not the very first item.
+**Trade-off:** The active voucher card sits above attendance, so attendance is not the very first item.
 
 **Decided by:** Me, as Product Designer.
 
@@ -89,13 +113,16 @@ The support for these calls is the recorded friction in the old process. User te
 | WhatsApp or an office visit | Rejected | The question is separated from the data it is about. |
 | Chat inside the app | **Chosen** | Ask in the same place the payslip or request lives. |
 
-**Proof (current-process friction):** Requests sent by WhatsApp or verbally got lost, with no visibility into their status.
+**Evidence:**
+
+- **Observed friction:** Requests sent by WhatsApp or verbally got lost, with no visibility into their status.
+- **Design hypothesis:** Employees will ask inside the app when the data they are asking about is there.
 
 **Final call:** Put direct chat with HR inside the app, and track benefit and leave requests with an approval status.
 
 **Decided by:** Me, as Product Designer.
 
-**Status:** Phase 1 released.
+**Status:** Released.
 
 ## 7. Decision 4: Ship self-service before automating payroll
 
@@ -106,7 +133,10 @@ The support for these calls is the recorded friction in the old process. User te
 | Automate payroll first | Rejected | Removes manual entry, but delays access for employees. |
 | Manual entry by HR, automate later | **Chosen** | Employees get on-demand payslips in Phase 1. |
 
-**Proof (phase scope):** Automated payroll calculation and performance review are postponed to Phase 2.
+**Evidence:**
+
+- **Project constraint:** Automated payroll calculation and performance review are postponed to Phase 2.
+- **Design hypothesis:** Access to payslips now is worth more to employees than waiting for automation.
 
 **Final call:** Release five self-service features first.
 
@@ -130,17 +160,17 @@ Attendance later grew into its own project: [Chocoa Online Attendance (Project 0
 
 ## 9. Proven and Not Yet Proven
 
-| Decision | Support so far | Still to measure |
-|---|---|---|
-| One app | Current-process friction; released | Share of employees using the app each month |
-| Priority dashboard | Design rule; released | Time and taps to reach a payslip |
-| In-app HR chat | Current-process friction; released | HR questions still arriving on WhatsApp |
-| Self-service first | Phase scope; released | HR hours spent on payslip entry and resends |
+| Decision | Evidence so far | User-validated | Still to measure |
+|---|---|---|---|
+| One app | Observed friction, design hypothesis | No | Share of employees using the app each month |
+| Priority dashboard | Business reason, design hypothesis | No | Time and taps to reach a payslip |
+| In-app HR chat | Observed friction, design hypothesis | No | HR questions still arriving on WhatsApp |
+| Self-service first | Project constraint, design hypothesis | No | HR hours spent on payslip entry and resends |
 
-HR manual workload is reported as lower. No figure is recorded yet.
+A lower HR manual workload has been reported, but not measured: there is no baseline or figure yet.
 
 ## 10. Reflection
 
-**Internal tools are easy to deprioritize.** Their friction stays invisible until it piles up: wasted HR time and frustrated employees.
+**Internal tools are easy to deprioritize.** Their friction can stay invisible until it piles up: wasted HR time and frustrated employees.
 
 **The measure is a lighter workday.** Next time, I would record a baseline before release, so that can be shown.

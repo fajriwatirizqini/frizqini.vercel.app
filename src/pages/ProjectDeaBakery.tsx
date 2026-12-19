@@ -21,7 +21,7 @@ const ChannelAuditTable = () => (
       <table className="w-full text-left">
         <thead>
           <tr className="border-b border-border bg-card">
-            {["Aspect", "Before", "Impact on Perception", "Opportunity"].map((h) => (
+            {["Aspect", "Observed Before", "Possible Effect (assumed)", "Opportunity"].map((h) => (
               <th key={h} className="px-4 py-2.5 font-display font-semibold text-xs text-foreground whitespace-nowrap">
                 {h}
               </th>
@@ -33,25 +33,25 @@ const ChannelAuditTable = () => (
             {
               aspect: "🧾 Transaction History",
               before: "No structured records — orders were logged manually through WhatsApp chats",
-              impact: "Neither customers nor the owner had proof of a transaction they could refer back to",
+              impact: "Customers and the owner may have nothing to refer back to when a question comes up",
               opp: "A digital order history with statuses that can be tracked at any time",
             },
             {
               aspect: "🏆 Loyalty Program",
               before: "Loyalty was rewarded informally — no visible incentives or progress",
-              impact: "Loyal customers didn't feel 'remembered' by the system, only by the people",
+              impact: "Loyal customers may feel remembered only by the people, not by the business's system",
               opp: "Points, member ranks, and rewards that are visible in real time",
             },
             {
               aspect: "📞 Contact Channels",
               before: "Scattered across walk-ins, WhatsApp broadcasts, and several different social accounts",
-              impact: "Customers had to remember which channel to use for which need — a small, recurring friction",
+              impact: "Customers may have to remember which channel serves which need",
               opp: "One official app as a single point of entry",
             },
             {
               aspect: "📱 Social Media Presence",
               before: "Active but running on its own, disconnected from the loyalty system and customer history",
-              impact: "The reputation built on social media wasn't tied to the real transaction experience",
+              impact: "Reputation built on social media may not connect to the transaction experience",
               opp: "Social media links integrated into the app's account page",
             },
           ].map((row) => (
@@ -73,26 +73,26 @@ const ResearchInsights = () => (
     {[
       {
         num: "01",
-        title: "Personal trust needs an equivalent form of digital proof",
-        body: "The trust once built through walk-in interactions doesn't automatically carry over to digital. Customers look for equivalent proof — transaction history, order status, something they can refer back to.",
+        title: "Personal trust may need an equivalent form of digital proof",
+        body: "Trust built through walk-in interactions may not carry over to digital on its own. I expect customers to look for equivalent proof — transaction history, order status, something they can refer back to.",
         tag: "Digital Trust",
       },
       {
         num: "02",
-        title: "Loyalty feels real when it's visible, not just promised",
-        body: "Points and rank displayed in real time on the main screen are far more convincing than a verbal promise like 'you'll get a discount if you buy often' that customers struggle to track themselves.",
+        title: "Loyalty may feel more real when it's visible, not just promised",
+        body: "I expect points and rank shown in real time on the main screen to convince more than a verbal promise like 'you'll get a discount if you buy often' that customers cannot track.",
         tag: "Behavior Pattern",
       },
       {
         num: "03",
-        title: "Fragmented channels add to customers' memory load",
-        body: "Customers don't want to remember which route to take for what — order via WA, check Instagram for promos, show up in person to complain. Every additional channel is additional friction.",
+        title: "Fragmented channels may add to customers' memory load",
+        body: "I expect customers would rather not remember which route to take for what — order via WA, check Instagram for promos, show up in person to complain.",
         tag: "Mental Model",
       },
       {
         num: "04",
-        title: "Social media still matters — but as an entry point, not the center of the system",
-        body: "Social media is effective for reaching new customers, but it isn't built to store history or loyalty data. It needs to connect to one core system rather than stand alone.",
+        title: "Social media may work best as an entry point, not the center of the system",
+        body: "Social media may help reach new customers, but it isn't built to store history or loyalty data. It needs to connect to one core system rather than stand alone.",
         tag: "Channel Architecture",
       },
     ].map((insight) => (
@@ -123,15 +123,15 @@ const FrictionCards = () => (
       },
       {
         title: "Loyalty Without a System",
-        body: "Loyal customers are rewarded informally, but there are no incentives or progress that are actually visible — loyalty feels one-way.",
+        body: "Loyal customers are rewarded informally, with no incentives or progress they can see.",
       },
       {
         title: "Fragmented Channels",
-        body: "Orders go through WhatsApp, promos live on social media, complaints require showing up in person — customers have to remember which channel to use for which need.",
+        body: "Orders go through WhatsApp, promos live on social media, complaints require showing up in person — each need sits in a different channel.",
       },
       {
-        title: "Expectations Have Shifted",
-        body: "Customers compare the experience with GrabFood, Shopee Food, and Tokopedia. Their tolerance for an unstructured experience has been calibrated high.",
+        title: "Rising Expectations (assumption)",
+        body: "GrabFood and Tokopedia set a structured ordering standard. I assume customers compare Dea Bakery against it; this was not checked with them.",
       },
     ].map((item) => (
       <div key={item.title} className="bg-card rounded-xl p-4 border border-border">
@@ -148,7 +148,7 @@ const DesignPrinciples = () => (
       {
         num: "1",
         title: "Traceable Trust",
-        body: "Every interaction — transactions, points, order status — must leave a trail that can be referred back to. Digital trust is built on proof, not verbal promises.",
+        body: "Every interaction — transactions, points, order status — must leave a trail that can be referred back to. My working assumption is that digital trust is built on proof, not verbal promises.",
       },
       {
         num: "2",
@@ -182,7 +182,7 @@ const ProjectDeaBakery = () => {
       <div className="max-w-3xl mx-auto px-6 md:px-8 pb-20">
         <ProjectHeader
           projectNumber="Project 01"
-          title="A Digital Home for Dea Bakery's Reputation: Four Design Decisions and Their Proof"
+          title="A Digital Home for Dea Bakery's Reputation: Four Design Decisions and Their Evidence"
           subtitle="A mobile order & loyalty app for a local bakery. This case study shows what I chose, what I rejected, what supports each call, and what is still unproven."
           tags={["Product Strategy", "Loyalty System", "Digital Transformation", "Mobile App", "Food & Beverage"]}
         />
@@ -210,7 +210,7 @@ const ProjectDeaBakery = () => {
         </SectionBlock>
 
         <SectionBlock label="02 — Problem" index={1}>
-          <p>The channel audit found four friction points:</p>
+          <p>The channel audit showed three frictions. The fourth point is an assumption from benchmarking:</p>
           <FrictionCards />
           <p>
             <strong className="text-foreground">How might we</strong> bring an organically trusted reputation into
@@ -223,12 +223,22 @@ const ProjectDeaBakery = () => {
             Research combined competitive benchmarking (GrabFood, Tokopedia, Kopi Kenangan), an audit of walk-in,
             WhatsApp and social media, and stakeholder interviews with the bakery owner.
           </p>
+          <p>Evidence in this case study has four levels, and they do not carry the same weight:</p>
+          <SimpleTable
+            headers={["Level", "What it means", "Source here"]}
+            rows={[
+              ["Stakeholder insight", "What the business says it needs", "Interviews with the bakery owner"],
+              ["Observed friction", "What is visible in how the channels work today", "Audit of walk-in, WhatsApp, and social media"],
+              ["Design hypothesis", "What I assume about customers, still untested", "Inferred from the audit, interviews, and benchmarking"],
+              ["Customer-validated insight", "Confirmed directly with customers", "None yet. No customer interviews or testing were done"],
+            ]}
+          />
           <ChannelAuditTable />
-          <p>It produced four insights:</p>
+          <p>From these sources I formed four hypotheses about customers. None has been tested with them yet:</p>
           <ResearchInsights />
           <p>Three principles were set at the start. A new idea had to pass all three:</p>
           <DesignPrinciples />
-          <p>The proof behind each decision comes from this research. It is not usage data or customer testing.</p>
+          <p>Each decision below labels its evidence by level. None of it is customer-validated or based on usage data.</p>
         </SectionBlock>
 
         <SectionBlock label="04 — Decision 1" title="Build a loyalty system, not only an ordering app" index={3}>
@@ -238,10 +248,11 @@ const ProjectDeaBakery = () => {
               { name: "Catalog-and-order app", why: "Sells products, but gives no proof of loyalty and no history. It moves the old problem onto a new platform." },
               { name: "Digital home for the reputation", why: "Ordering, plus visible loyalty, transaction history, and linked channels.", chosen: true },
             ]}
-            proof={{
-              type: "Stakeholder interviews and channel audit",
-              text: "Discovery showed the business was not lacking reputation or product quality. It lacked a system that makes the reputation visible and recorded.",
-            }}
+            evidence={[
+              { level: "Stakeholder insight", text: "Reputation and product quality are the business's strengths; they are not the gap the app has to fill." },
+              { level: "Observed friction", text: "No channel records that reputation: no transaction history and no loyalty progress." },
+              { level: "Design hypothesis", text: "Customers will value a visible, recorded relationship, not only a way to order." },
+            ]}
             call="Design five tabs around trust: Home, Menu, Points, Orders, and Account."
             owner="Me, as Product Designer. I pushed back on the plain catalog-and-order direction."
             status="Live in early rollout."
@@ -255,10 +266,10 @@ const ProjectDeaBakery = () => {
               { name: "Product catalog first", why: "Serves direct sales, but the relationship stays invisible." },
               { name: "Loyalty dashboard first", why: "Greeting, points balance, and scan-to-earn on the first screen.", chosen: true },
             ]}
-            proof={{
-              type: "Research insight",
-              text: "Loyalty feels real when it is visible. Points and rank shown in real time convince more than a verbal promise that customers cannot track.",
-            }}
+            evidence={[
+              { level: "Observed friction", text: "Loyalty was rewarded informally, with no visible progress." },
+              { level: "Design hypothesis", text: "Points and rank shown in real time will convince more than a verbal promise customers cannot track." },
+            ]}
             call="Open with the greeting, points balance, and scan button."
             tradeoff="The product catalog is not on the first screen. Recognition comes before direct sales for customers who already came back."
             owner="Me, as Product Designer."
@@ -271,15 +282,15 @@ const ProjectDeaBakery = () => {
           <Decision
             question="Should order history show the orders that failed?"
             options={[
-              { name: "Only successful orders", why: "Looks tidy, but hides what happened and leaves disputes unresolved." },
+              { name: "Only successful orders", why: "Looks tidy, but hides what happened and gives disputes nothing to refer to." },
               { name: "Full history with status", why: "In Progress, Completed, and Cancelled, with items and totals.", chosen: true },
             ]}
-            proof={{
-              type: "Channel audit and research insight",
-              text: "Orders were logged by hand in WhatsApp chats, so neither side had proof to refer to. Trust from walk-ins does not carry over without equivalent digital proof.",
-            }}
+            evidence={[
+              { level: "Observed friction", text: "Orders were logged by hand in WhatsApp chats, with no structured record to refer to." },
+              { level: "Design hypothesis", text: "A complete history, including cancellations, will help carry walk-in trust into digital." },
+            ]}
             call="The Orders tab (Belanja) keeps a complete history customers can revisit."
-            tradeoff="Failures are visible too. Honest status builds more trust than an interface that always looks perfect."
+            tradeoff="Failures are visible too. I am betting that honest status builds more trust than an interface that always looks perfect."
             owner="Me, as Product Designer."
             status="Live in early rollout."
           />
@@ -294,10 +305,10 @@ const ProjectDeaBakery = () => {
               { name: "Make it the center", why: "Social platforms are not built to store history or loyalty data." },
               { name: "Link it from Account", why: "Instagram, TikTok, YouTube, and Facebook sit beside core services.", chosen: true },
             ]}
-            proof={{
-              type: "Channel audit and research insight",
-              text: "Social media was active but disconnected. It is effective for reaching new customers, and needs to connect to one core system.",
-            }}
+            evidence={[
+              { level: "Observed friction", text: "Social media was active but disconnected from loyalty and customer history." },
+              { level: "Design hypothesis", text: "Social media works better as a way into one core system than as the center of it." },
+            ]}
             call="Put social media links on the Account page."
             tradeoff="This leads from the app to social media. It does not yet bring social visitors into the app, and it does not change content strategy."
             owner="Me, as Product Designer."
@@ -319,12 +330,12 @@ const ProjectDeaBakery = () => {
             only be measured as adoption grows.
           </p>
           <SimpleTable
-            headers={["Decision", "Support so far", "Still to measure"]}
+            headers={["Decision", "Evidence so far", "Customer-validated", "Still to measure"]}
             rows={[
-              ["Loyalty system", "Owner interviews, channel audit", "Returning customers who use the app again"],
-              ["Loyalty-first Home", "Research insight", "Scan-to-earn use per visit"],
-              ["Full order history", "Channel audit, research insight", "Order disputes before and after"],
-              ["Social links", "Channel audit, research insight", "Taps on social links"],
+              ["Loyalty system", "Stakeholder insight, observed friction", "No", "Returning customers who use the app again"],
+              ["Loyalty-first Home", "Observed friction, design hypothesis", "No", "Scan-to-earn use per visit"],
+              ["Full order history", "Observed friction, design hypothesis", "No", "Order disputes before and after"],
+              ["Social links", "Observed friction, design hypothesis", "No", "Taps on social links"],
             ]}
           />
         </SectionBlock>
@@ -335,7 +346,7 @@ const ProjectDeaBakery = () => {
             survives the move to digital, not whether an app was needed.
           </p>
           <p>
-            <strong>Honest status earns trust.</strong> Showing cancelled orders is part of the proof the app offers.
+            <strong>Honest status is a bet on trust.</strong> Showing cancelled orders is meant to be part of the proof the app offers.
           </p>
           <p>
             <strong>Next time, test with customers before launch,</strong> and record a baseline so projected
