@@ -20,6 +20,12 @@ describe("PlaygroundTab", () => {
     expect(headings.map((h) => h.textContent)).toEqual(titles);
   });
 
+  it("shows no creation dates", () => {
+    render(<PlaygroundTab />);
+
+    expect(screen.queryByText(/\b20\d\d\b/)).not.toBeInTheDocument();
+  });
+
   it("renders every preview, lazy loaded", () => {
     render(<PlaygroundTab />);
 

@@ -22,6 +22,9 @@ Menampilkan UI pilihan dari file Figma "Playground SlowStudio" (page `Playground
 | E-Commerce (Property Technology) | 26 Okt 2026 | `139:5534`, `522:2943`, `522:2926` |
 | Messages Dashboard (SaaS) | 23 Okt 2026 | `377:402`, `481:258`, `480:236` |
 
+## Perubahan 19 Des 2026
+Label menjadi `UI Design`, alamatnya `?tab=work&role=ui-design`, dan tanggal pembuatan tidak ditampilkan. Urutan tetap dari yang terbaru.
+
 ## Yang dibangun
 - Pilihan ketiga `Playground` di dalam tab `Work`, setelah `Product Designer` dan `Asst. Project Manager`, bisa dibuka lewat `?tab=work&role=playground` (diubah 19 Des 2026, sebelumnya tab sendiri).
 - Per kategori: judul, lalu grid 2 kolom (1 kolom di mobile), rasio gambar 4:3.

@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 const categories = [
-  { slug: "logistic-tech", title: "Logistic Tech", date: "09 Nov 2026" },
-  { slug: "fashion-tech", title: "Fashion Tech", date: "07 Nov 2026" },
-  { slug: "grocery-mart", title: "E-Commerce: Grocery Mart", date: "07 Nov 2026" },
-  { slug: "platform-courses", title: "Platform Courses (EdTech)", date: "30 Oct 2026" },
-  { slug: "property-ecommerce", title: "E-Commerce (Property Technology)", date: "26 Oct 2026" },
-  { slug: "messages-dashboard", title: "Messages Dashboard (SaaS)", date: "23 Oct 2026" },
+  { slug: "logistic-tech", title: "Logistic Tech" },
+  { slug: "fashion-tech", title: "Fashion Tech" },
+  { slug: "grocery-mart", title: "E-Commerce: Grocery Mart" },
+  { slug: "platform-courses", title: "Platform Courses (EdTech)" },
+  { slug: "property-ecommerce", title: "E-Commerce (Property Technology)" },
+  { slug: "messages-dashboard", title: "Messages Dashboard (SaaS)" },
 ];
 
 // Files are named <slug>-<n>.webp
@@ -28,14 +28,11 @@ export default function PlaygroundTab() {
 
   return (
     <div className="space-y-12">
-      {categories.map(({ slug, title, date }) => (
+      {categories.map(({ slug, title }) => (
         <section key={slug} aria-labelledby={`playground-${slug}`} className="space-y-4">
-          <div>
-            <h3 id={`playground-${slug}`} className="text-lg font-display font-semibold text-foreground">
-              {title}
-            </h3>
-            <p className="text-xs text-muted-foreground">{date}</p>
-          </div>
+          <h3 id={`playground-${slug}`} className="text-lg font-display font-semibold text-foreground">
+            {title}
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {previewsOf(slug).map((src, i) => {
               const alt = `${title} preview ${i + 1}`;

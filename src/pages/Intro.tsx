@@ -319,10 +319,10 @@ const pmCovers: Record<string, () => JSX.Element> = {
 
 type Project = typeof projects[number];
 
-type WorkView = "uiux" | "pm" | "playground";
+type WorkView = "uiux" | "pm" | "ui-design";
 
 const toWorkView = (role: string | null): WorkView =>
-  role === "pm" || role === "playground" ? role : "uiux";
+  role === "pm" || role === "ui-design" ? role : "uiux";
 
 const WorkTab = ({ projects }: { projects: Project[] }) => {
   const [searchParams] = useSearchParams();
@@ -371,14 +371,14 @@ const WorkTab = ({ projects }: { projects: Project[] }) => {
         </button>
         <button
           type="button"
-          onClick={() => setWorkTab("playground")}
-          className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${workTab === "playground"
+          onClick={() => setWorkTab("ui-design")}
+          className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${workTab === "ui-design"
               ? "bg-foreground text-background"
               : "text-muted-foreground hover:text-foreground"
             }`}
         >
           <Shapes className="w-3 h-3" />
-          Playground
+          UI Design
         </button>
       </div>
 
@@ -386,7 +386,7 @@ const WorkTab = ({ projects }: { projects: Project[] }) => {
       <p className="text-xs text-muted-foreground/70">
         {workTab === "uiux" && "Visual design work — from mobile apps to internal tooling."}
         {workTab === "pm" && "Process & coordination work — sprint management, ops design, and team alignment."}
-        {workTab === "playground" && "Selected UI explorations across different industries."}
+        {workTab === "ui-design" && "Selected UI explorations across different industries."}
       </p>
 
       <div className="border-t border-border" />
@@ -567,8 +567,8 @@ const WorkTab = ({ projects }: { projects: Project[] }) => {
           </motion.div>
         )}
 
-        {/* ── Playground: UI explorations ── */}
-        {workTab === "playground" && (
+        {/* ── UI Design: explorations ── */}
+        {workTab === "ui-design" && (
           <motion.div
             key="playground"
             initial={{ opacity: 0, y: 8 }}
