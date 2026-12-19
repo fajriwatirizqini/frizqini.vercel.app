@@ -5,225 +5,81 @@ import { Link, useSearchParams } from "react-router-dom";
 import profilePhoto from "@/assets/profile-photo.webp";
 import deaBakeryAppMockup from "@/assets/Home V3.png";
 import deaBakeryPoinScreen from "@/assets/Point - Hadiah.png";
-import deaBakeryAkunScreen from "@/assets/Akun.png";
 import staffAppMockup from "@/assets/project-staff-app-mockup.webp";
 import staffAppHomeScreen from "@/assets/[V5] Presensi Online - Home Page.png";
+import staffAppCheckoutScreen from "@/assets/Dashboard Absen - Checkout.png";
+import staffAppHistoryScreen from "@/assets/Dashboard Absen - History.png";
 import websiteDeaBakeryMockup from "@/assets/project-card-thumb.webp";
-import websiteHomeScreenshot from "@/assets/Home.png";
-import hrisDaftarPresensi from "@/assets/Daftar Presensi.png";
-import bahanBakuKatalogScreen from "@/assets/[A] Bahan Baku.png";
+import webHomeThumb from "@/assets/thumbs/web-home.jpg";
+import attHrisThumb from "@/assets/thumbs/att-hris.jpg";
+import bbCatalogThumb from "@/assets/thumbs/bb-catalog.jpg";
 
 
 type Tab = "about" | "resume" | "work";
 
-// Stylized app-store-style cover collage for Project 01 — tilted phone frames + floating badges
-const DeaBakeryHeroThumbnail = () => (
-  <div className="relative w-44 h-32 md:w-52 md:h-36 shrink-0 rounded-xl overflow-hidden border border-border shadow-sm">
-    {/* Sky gradient background */}
-    <div className="absolute inset-0 bg-gradient-to-b from-sky-500 via-sky-300 to-orange-100" />
-    <div className="absolute bottom-0 left-[-10%] w-[60%] h-8 bg-white/60 rounded-full blur-md" />
-    <div className="absolute bottom-[-4px] right-[-5%] w-[55%] h-9 bg-white/50 rounded-full blur-md" />
-
-    {/* Headline */}
-    <p className="absolute top-2 left-2.5 z-20 font-display font-bold text-white text-[11px] md:text-xs leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] max-w-[70%]">
-      Reputation.<br />Loyalty. One App.
-    </p>
-
-    {/* Tilted phone frames */}
-    <div className="absolute inset-0 flex items-end justify-center gap-[-14px] pb-[-6px]">
-      {/* Left phone — Poin */}
-      <div className="relative w-11 h-[76px] md:w-12 md:h-[84px] rounded-[8px] border border-white/70 bg-black overflow-hidden shadow-lg rotate-[-12deg] translate-y-2 translate-x-2 z-10">
-        <img src={deaBakeryPoinScreen} alt="" className="w-full h-full object-cover object-top" />
-      </div>
-      {/* Center phone — Home */}
-      <div className="relative w-12 h-[88px] md:w-14 md:h-[98px] rounded-[9px] border-[1.5px] border-white/90 bg-black overflow-hidden shadow-xl z-20 -mx-2">
-        <div className="absolute top-[3px] left-1/2 -translate-x-1/2 w-3 h-[3px] rounded-full bg-black z-10" />
-        <img src={deaBakeryAppMockup} alt="" className="w-full h-full object-cover object-top" />
-      </div>
-      {/* Right phone — Akun */}
-      <div className="relative w-11 h-[76px] md:w-12 md:h-[84px] rounded-[8px] border border-white/70 bg-black overflow-hidden shadow-lg rotate-[12deg] translate-y-2 -translate-x-2 z-10">
-        <img src={deaBakeryAkunScreen} alt="" className="w-full h-full object-cover object-top" />
-      </div>
-    </div>
-
-    {/* Floating badges */}
-    <div className="absolute top-2 right-2 z-20 bg-white/95 rounded-full px-2 py-0.5 shadow-sm flex items-center gap-1">
-      <span className="text-[9px]">🏆</span>
-      <span className="text-[8px] font-display font-bold text-foreground">135 Points</span>
-    </div>
-    <div className="absolute bottom-2 left-2 z-20 bg-white/95 rounded-full px-2 py-0.5 shadow-sm">
-      <span className="text-[8px] font-display font-bold text-foreground">📱 Social Media</span>
-    </div>
+// Project covers share one layout: headline top-left, one large product visual, at most one supporting screen
+const PhoneShot = ({ src, className }: { src: string; className: string }) => (
+  <div className={`absolute rounded-[11px] bg-neutral-900 p-[2px] shadow-[0_8px_20px_rgba(0,0,0,0.4)] transition-transform duration-500 ${className}`}>
+    <img src={src} alt="" className="block w-full aspect-[440/956] object-cover object-top rounded-[9px]" />
   </div>
 );
 
-// Stylized cover for Project 02 — grid-paper app-poster layout (white grid bg, tiny wordmark + URL-style tag, giant brand wordmark, centered phone, rotated checklist sticky badges)
-const StaffAppHeroThumbnail = () => (
-  <div className="relative w-44 h-32 md:w-52 md:h-36 shrink-0 rounded-xl overflow-hidden border border-border shadow-sm bg-white">
-    {/* Graph-paper grid */}
-    <div
-      className="absolute inset-0 opacity-60"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, #EEF0F5 1px, transparent 1px), linear-gradient(to bottom, #EEF0F5 1px, transparent 1px)",
-        backgroundSize: "9px 9px",
-      }}
-    />
-    {/* Blue wave accent, bottom */}
-    <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-[130%] h-10 rounded-t-full bg-indigo-600/90" />
-
-    {/* Tiny wordmark + tag, like the reference's logo + URL row */}
-    <span className="absolute top-1.5 left-2 z-20 font-display font-black text-[7px] text-neutral-900">Staf!</span>
-    <span className="absolute top-1.5 right-2 z-20 text-[5.5px] text-neutral-400 tracking-wide">Chocoa HR</span>
-
-    {/* Giant brand wordmark */}
-    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 text-center">
-      <p className="font-display font-black text-indigo-600 text-xl md:text-2xl leading-[0.85] tracking-tight">
-        STAF!
-      </p>
-      <p className="font-display font-bold text-neutral-800 text-[8px] md:text-[9px] mt-0.5">Show It All</p>
+const BrowserShot = ({ src, className }: { src: string; className: string }) => (
+  <div className={`absolute overflow-hidden rounded-[7px] bg-neutral-900 p-[2px] shadow-[0_8px_20px_rgba(0,0,0,0.4)] transition-transform duration-500 ${className}`}>
+    <div className="flex gap-[2px] px-1 pb-[3px] pt-[1px]">
+      <span className="h-[3px] w-[3px] rounded-full bg-red-400" />
+      <span className="h-[3px] w-[3px] rounded-full bg-amber-300" />
+      <span className="h-[3px] w-[3px] rounded-full bg-emerald-400" />
     </div>
-
-    {/* Centered phone mockup */}
-    <div className="absolute bottom-[-4px] left-1/2 -translate-x-1/2 z-10 w-11 h-[70px] md:w-12 md:h-20 rounded-[8px] border-[2px] border-neutral-900 bg-black overflow-hidden shadow-xl">
-      <div className="absolute top-[2px] left-1/2 -translate-x-1/2 w-2.5 h-[2px] rounded-full bg-black z-10" />
-      <img src={staffAppHomeScreen} alt="" className="w-full h-full object-cover object-top" />
-    </div>
-
-    {/* Rotated checklist sticky badges around the phone */}
-    <div className="absolute top-10 left-1.5 z-20 rotate-[-10deg] bg-emerald-200 border border-emerald-400 rounded px-1 py-0.5 shadow-md">
-      <span className="text-[6px] font-display font-bold text-emerald-900">✓ Payroll</span>
-    </div>
-    <div className="absolute top-14 right-1.5 z-20 rotate-[8deg] bg-violet-200 border border-violet-400 rounded px-1 py-0.5 shadow-md">
-      <span className="text-[6px] font-display font-bold text-violet-900">✓ Leave</span>
-    </div>
-    <div className="absolute bottom-8 left-2 z-20 rotate-[6deg] bg-sky-200 border border-sky-400 rounded px-1 py-0.5 shadow-md">
-      <span className="text-[6px] font-display font-bold text-sky-900">✓ Attendance</span>
-    </div>
+    <img src={src} alt="" className="block w-full aspect-[4/3] object-cover object-left-top rounded-[5px]" />
   </div>
 );
 
-// Stylized cover for Project 03 — gradient studio-poster layout (pink→purple bg, two-tone headline with dashed selection + badge, sparkles, pedestal laptop)
-const WebsiteHeroThumbnail = () => (
-  <div className="relative w-44 h-32 md:w-52 md:h-36 shrink-0 rounded-xl overflow-hidden border border-border shadow-sm bg-gradient-to-b from-[#F6E9F5] via-[#E3D3F0] to-[#2E1B42]">
-    {/* Sparkle accents */}
-    <span className="absolute top-3 right-4 text-white/80 text-[8px] leading-none">✦</span>
-    <span className="absolute top-8 right-9 text-white/50 text-[6px] leading-none">✦</span>
-
-    {/* Two-tone headline: plain word + gradient word with dashed selection + badge */}
-    <div className="absolute top-2 left-2.5 z-20">
-      <p className="font-display font-black text-[#241C2E] text-sm md:text-base leading-[0.9] tracking-tight">
-        See Our
-      </p>
-      <div className="relative inline-block mt-1">
-        <span className="font-display font-black text-sm md:text-base leading-[0.9] tracking-tight bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500 bg-clip-text text-transparent">
-          Website
-        </span>
-        <span className="absolute -inset-1 border border-dashed border-purple-400/60 rounded-[3px] pointer-events-none" />
-        <span className="absolute -right-2.5 -bottom-2.5 w-3.5 h-3.5 bg-white rounded-md shadow-sm flex items-center justify-center text-[7px]">
-          ↗
-        </span>
-      </div>
-    </div>
-
-    {/* Pedestal strip beneath the laptop, echoes the 3D block in the reference */}
-    <div
-      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[92%] h-5"
-      style={{ background: "linear-gradient(135deg,#F97316,#A855F7)" }}
-    />
-
-    {/* Tilted laptop mockup, sitting on the pedestal */}
-    <div
-      className="absolute bottom-3 right-[-6px] z-10"
-      style={{ transform: "perspective(500px) rotateY(16deg) rotateX(4deg) rotate(-1deg)" }}
-    >
-      {/* Screen */}
-      <div className="w-28 h-[66px] md:w-32 md:h-[74px] rounded-t-[6px] border-[3px] border-neutral-800 bg-black overflow-hidden">
-        <img src={websiteHomeScreenshot} alt="" className="w-full h-full object-cover object-top" />
-      </div>
-      {/* Base */}
-      <div className="w-32 h-1.5 md:w-36 -ml-2 bg-neutral-300 rounded-b-sm" />
-    </div>
-  </div>
-);
-
-// Stylized cover for Project 05 — scrapbook/collage layout (cream bg, washi tags, laptop screen, sticky note)
-const AttendanceHeroThumbnail = () => (
-  <div className="relative w-44 h-32 md:w-52 md:h-36 shrink-0 rounded-xl overflow-hidden border border-border shadow-sm bg-[#F5F1E6]">
-    {/* Washi-tape tag */}
-    <div className="absolute -top-1 right-2 z-20 rotate-[6deg] bg-[#D9C9A3] px-2 py-0.5 shadow-sm">
-      <span className="text-[6.5px] md:text-[7.5px] font-display font-bold text-[#4A3B22] tracking-wide">HR TOOL</span>
-    </div>
-
-    {/* Headline */}
-    <div className="absolute top-2.5 left-2.5 z-20 max-w-[55%]">
-      <p className="font-display font-black text-[#2B2620] text-[11px] md:text-xs leading-[1.05]">
-        Attendance You
+const Cover = ({ tone, label, headline, children }: { tone: string; label: string; headline: [string, string]; children: React.ReactNode }) => (
+  <div className={`relative w-44 h-32 md:w-52 md:h-36 shrink-0 rounded-xl overflow-hidden border border-border shadow-sm bg-gradient-to-br ${tone}`}>
+    <div className="absolute top-2.5 left-2.5 z-30 text-white">
+      <p className="text-[6.5px] md:text-[7px] font-display font-semibold uppercase tracking-[0.14em] text-white/75 mb-1">{label}</p>
+      <p className="font-display font-bold text-[11px] md:text-[13px] leading-[1.1]">
+        {headline[0]}
         <br />
-        <span className="relative inline-block">
-          Can Trust
-          <svg className="absolute -inset-1 w-[calc(100%+8px)] h-[calc(100%+8px)]" viewBox="0 0 100 30" preserveAspectRatio="none">
-            <ellipse cx="50" cy="15" rx="48" ry="13" fill="none" stroke="#C0392B" strokeWidth="2.5" />
-          </svg>
-        </span>
+        {headline[1]}
       </p>
     </div>
-
-    {/* Small pinned photo sticker */}
-    <div className="absolute top-8 left-2 z-10 w-6 h-6 md:w-7 md:h-7 bg-white border border-[#00000014] shadow-sm rotate-[-8deg] flex items-center justify-center">
-      <span className="text-[10px]">📌</span>
-    </div>
-
-    {/* Laptop with real screenshot */}
-    <div className="absolute bottom-1 left-1/2 -translate-x-1/2 z-10">
-      <div className="w-32 h-[70px] md:w-36 md:h-20 rounded-t-[5px] border-[3px] border-neutral-800 bg-black overflow-hidden">
-        <img src={hrisDaftarPresensi} alt="" className="w-full h-full object-cover object-top" />
-      </div>
-      <div className="w-36 h-1.5 md:w-40 -ml-2 bg-neutral-700 rounded-b-sm" />
-    </div>
-
-    {/* Sticky note */}
-    <div className="absolute bottom-2 right-2 z-20 rotate-[5deg] bg-[#F4C9D8] px-2 py-1 shadow-sm">
-      <span className="text-[6.5px] md:text-[7.5px] font-display font-bold text-[#5C2A3A]">56+ Outlet</span>
-    </div>
+    {children}
   </div>
 );
 
-// Stylized cover for Project 04 — light editorial poster (cream bg, dot-grid corners, serif headline + italic accent line, thin rule, tilted laptop screenshot)
+const DeaBakeryHeroThumbnail = () => (
+  <Cover tone="from-[#D12A30] via-[#A81B22] to-[#560A10]" label="Dea Bakery" headline={["Order.", "Earn points."]}>
+    <PhoneShot src={deaBakeryPoinScreen} className="w-[29%] right-[31%] top-[40%] group-hover:-translate-x-1" />
+    <PhoneShot src={deaBakeryAppMockup} className="z-20 w-[36%] right-[6%] top-[9%] group-hover:-translate-y-1.5" />
+  </Cover>
+);
+
+const StaffAppHeroThumbnail = () => (
+  <Cover tone="from-[#4F46E5] via-[#3730A3] to-[#17134A]" label="Staff App" headline={["Your work,", "one app."]}>
+    <PhoneShot src={staffAppHistoryScreen} className="w-[29%] right-[31%] top-[40%] group-hover:-translate-x-1" />
+    <PhoneShot src={staffAppHomeScreen} className="z-20 w-[36%] right-[6%] top-[9%] group-hover:-translate-y-1.5" />
+  </Cover>
+);
+
+const WebsiteHeroThumbnail = () => (
+  <Cover tone="from-[#F59E0B] via-[#C2560C] to-[#4A1D06]" label="Website Redesign" headline={["A clearer", "bakery site."]}>
+    <BrowserShot src={webHomeThumb} className="z-20 w-[88%] left-[22%] top-[43%] -rotate-[4deg] group-hover:-translate-y-1.5" />
+  </Cover>
+);
+
+const AttendanceHeroThumbnail = () => (
+  <Cover tone="from-[#9333EA] via-[#6B21A8] to-[#2A0A45]" label="GPS Attendance" headline={["Payroll can", "trust it."]}>
+    <BrowserShot src={attHrisThumb} className="w-[62%] left-[6%] top-[50%] -rotate-[4deg] group-hover:-translate-x-1" />
+    <PhoneShot src={staffAppCheckoutScreen} className="z-20 w-[36%] right-[6%] top-[9%] group-hover:-translate-y-1.5" />
+  </Cover>
+);
+
 const BahanBakuHeroThumbnail = () => (
-  <div className="relative w-44 h-32 md:w-52 md:h-36 shrink-0 rounded-xl overflow-hidden border border-border shadow-sm bg-[#F6F2EA]">
-    {/* Dot-grid corner accents */}
-    <div
-      className="absolute top-1.5 left-1.5 w-6 h-6 opacity-40"
-      style={{ backgroundImage: "radial-gradient(#8A8477 1px, transparent 1px)", backgroundSize: "5px 5px" }}
-    />
-    <div
-      className="absolute bottom-1.5 right-1.5 w-6 h-6 opacity-40"
-      style={{ backgroundImage: "radial-gradient(#8A8477 1px, transparent 1px)", backgroundSize: "5px 5px" }}
-    />
-
-    {/* Serif headline + italic accent line */}
-    <div className="absolute top-2.5 left-2.5 z-20 max-w-[62%]">
-      <p className="font-serif font-bold text-[#241C14] text-sm md:text-base leading-[1.05]">
-        Stock that
-      </p>
-      <p className="font-serif italic font-semibold text-accent text-base md:text-lg leading-[1.05] -mt-0.5">
-        doesn't lie.
-      </p>
-      <div className="w-4 h-[2px] bg-accent mt-1.5" />
-    </div>
-
-    {/* Tilted laptop with real screenshot */}
-    <div
-      className="absolute bottom-[-6px] right-[-14px] z-10"
-      style={{ transform: "perspective(500px) rotateY(18deg) rotateX(5deg) rotate(-2deg)" }}
-    >
-      <div className="w-28 h-[70px] md:w-32 md:h-20 rounded-t-[6px] border-[3px] border-neutral-800 bg-black overflow-hidden shadow-xl">
-        <img src={bahanBakuKatalogScreen} alt="" className="w-full h-full object-cover object-top" />
-      </div>
-      <div className="w-32 h-1.5 md:w-36 -ml-2 bg-neutral-300 rounded-b-sm" />
-    </div>
-  </div>
+  <Cover tone="from-[#0D9488] via-[#0F615C] to-[#06211F]" label="Chocoa POS" headline={["Every stock", "move, logged."]}>
+    <BrowserShot src={bbCatalogThumb} className="z-20 w-[88%] left-[22%] top-[43%] -rotate-[4deg] group-hover:-translate-y-1.5" />
+  </Cover>
 );
 
 const skills = [
@@ -389,6 +245,73 @@ const tabVariants = {
   hidden: { opacity: 0, y: 10 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
   exit: { opacity: 0, y: -6, transition: { duration: 0.15 } },
+};
+
+// APM covers: same layout as the design covers, with a diagram of the coordination work instead of screens
+const PMPanel = ({ children }: { children: React.ReactNode }) => (
+  <div className="absolute left-2.5 right-2.5 bottom-2.5 rounded-lg bg-white p-1.5 shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-transform duration-500 group-hover:-translate-y-1">
+    {children}
+  </div>
+);
+
+const Chip = ({ children, className }: { children: React.ReactNode; className: string }) => (
+  <span className={`block rounded px-1 py-0.5 text-center text-[7px] font-display font-bold leading-tight ${className}`}>{children}</span>
+);
+
+const pmCovers: Record<string, () => JSX.Element> = {
+  // Three tracks: mobile first, then HR dashboard and outlet planner depend on it
+  "online-attendance-rollout-coordination": () => (
+    <Cover tone="from-[#2563EB] via-[#1E3A8A] to-[#0B1437]" label="GPS Rollout" headline={["Three tracks,", "one plan."]}>
+      <PMPanel>
+        <div className="flex items-center gap-1.5">
+          <Chip className="w-14 bg-blue-600 text-white">Mobile</Chip>
+          <span className="text-[9px] text-neutral-400">→</span>
+          <div className="flex-1 space-y-1">
+            <Chip className="bg-blue-100 text-blue-900">HR Dashboard</Chip>
+            <Chip className="bg-blue-100 text-blue-900">Outlet Planner</Chip>
+          </div>
+        </div>
+      </PMPanel>
+    </Cover>
+  ),
+  // Jira-style board
+  "production-workflow-optimization": () => (
+    <Cover tone="from-[#DB2777] via-[#9D174D] to-[#3F0A22]" label="Feature Rollout" headline={["Work made", "visible."]}>
+      <PMPanel>
+        <div className="grid grid-cols-3 gap-1">
+          {[
+            { name: "Backlog", cards: 3, tone: "bg-neutral-200" },
+            { name: "Doing", cards: 2, tone: "bg-amber-300" },
+            { name: "Done", cards: 3, tone: "bg-emerald-300" },
+          ].map((col) => (
+            <div key={col.name} className="space-y-0.5">
+              <p className="text-[6px] font-display font-bold text-neutral-500">{col.name}</p>
+              {Array.from({ length: col.cards }, (_, i) => (
+                <div key={i} className={`h-1.5 rounded-sm ${col.tone}`} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </PMPanel>
+    </Cover>
+  ),
+  // Partial release plan: first release, then the next one
+  "hris-release-planning": () => (
+    <Cover tone="from-[#059669] via-[#065F46] to-[#022C22]" label="HRIS Release" headline={["Ship in", "phases."]}>
+      <PMPanel>
+        <div className="flex items-stretch gap-1.5">
+          <Chip className="flex-[3] bg-emerald-600 text-white">
+            Release 1<br />6 features
+          </Chip>
+          <span className="self-center text-[9px] text-neutral-400">→</span>
+          <Chip className="flex-[2] border border-dashed border-emerald-500 text-emerald-900">
+            Next
+            <br />4 features
+          </Chip>
+        </div>
+      </PMPanel>
+    </Cover>
+  ),
 };
 
 // ─── WorkTab: dual-layout (UI/UX = image cards, PM = timeline) ───────────────
@@ -585,41 +508,44 @@ const WorkTab = ({ projects }: { projects: Project[] }) => {
                   {/* Clickable card body */}
                   <Link
                     to={`/project/${project.id}`}
-                    className="group block bg-card border border-border rounded-xl p-4 space-y-3 hover:border-accent/40 hover:bg-card/80 transition-colors"
+                    className="group flex flex-col sm:flex-row items-start gap-4 bg-card border border-border rounded-xl p-4 hover:border-accent/40 hover:bg-card/80 transition-colors"
                   >
-                    {/* Type */}
-                    <p className="text-[10px] font-display font-semibold tracking-widest uppercase text-muted-foreground/60">
-                      {project.type}
-                    </p>
+                    {pmCovers[project.id]?.()}
+                    <div className="flex-1 min-w-0 space-y-3">
+                      {/* Type */}
+                      <p className="text-[10px] font-display font-semibold tracking-widest uppercase text-muted-foreground/60">
+                        {project.type}
+                      </p>
 
-                    {/* Description */}
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {project.description}
-                    </p>
+                      {/* Description */}
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {project.description}
+                      </p>
 
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground border border-border font-medium"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                      {/* Tags */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground border border-border font-medium"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
 
-                    {/* Outcome + Arrow */}
-                    <div className="flex items-center justify-between pt-1 border-t border-border">
-                      {"outcome" in project && project.outcome && (
-                        <div className="flex items-start gap-2">
-                          <span className="text-accent font-bold text-xs mt-0.5 shrink-0">↗</span>
-                          <p className="text-xs text-accent font-medium leading-snug">
-                            {project.outcome as string}
-                          </p>
-                        </div>
-                      )}
-                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0 ml-auto" />
+                      {/* Outcome + Arrow */}
+                      <div className="flex items-center justify-between pt-1 border-t border-border">
+                        {"outcome" in project && project.outcome && (
+                          <div className="flex items-start gap-2">
+                            <span className="text-accent font-bold text-xs mt-0.5 shrink-0">↗</span>
+                            <p className="text-xs text-accent font-medium leading-snug">
+                              {project.outcome as string}
+                            </p>
+                          </div>
+                        )}
+                        <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0 ml-auto" />
+                      </div>
                     </div>
                   </Link>
                 </motion.div>
