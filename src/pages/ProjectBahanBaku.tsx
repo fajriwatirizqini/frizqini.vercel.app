@@ -45,7 +45,7 @@ const CaseVolumeChart = () => (
     <div className="flex items-center gap-2 pt-2 border-t border-border">
       <span className="w-2.5 h-2.5 rounded-full bg-accent shrink-0" />
       <p className="text-xs text-muted-foreground">
-        Raw-material/stock-related cases (highlighted) — <span className="text-accent font-medium">7 of 21 (33%)</span> of the total monthly case load, the gap this module aims to close.
+        Raw-material/stock-related cases (highlighted) — <span className="text-accent font-medium">7 of 21 (33%)</span> of the total monthly case load, the baseline problem this module is meant to address.
       </p>
     </div>
   </div>
@@ -103,12 +103,12 @@ const ProjectBahanBaku = () => {
           projectNumber="Project 04"
           title="Raw Materials Recording for Chocoa POS: Four Design Decisions and Their Proof"
           subtitle="Turning an empty placeholder page into an audited factory-to-outlet stock record. This case study shows what I chose, what I rejected, what supports each call, and what is still unproven."
-          tags={["Product Design", "Asst. Project Manager", "Data Model UX", "Internal Tool", "Ongoing Project"]}
+          tags={["Product Design", "Asst. Project Manager", "Data Model UX", "Internal Tool", "Live"]}
         />
 
         <MetaRow
           items={[
-            { label: "Duration", value: "May 2026 — ongoing (target Sep 2026)" },
+            { label: "Duration", value: "Started May 2026 — now live" },
             { label: "Team", value: "PM/FE, Backend, Integration, Mobile, Ops Reviewer" },
             { label: "Role", value: "Product Designer & Asst. PM" },
             { label: "Product", value: "Chocoa POS — Raw Materials Module" },
@@ -167,7 +167,7 @@ const ProjectBahanBaku = () => {
             }}
             call="Drop the parallel ledger and inherit the existing audit trail and reports."
             owner="Me, after reviewing the schema with the PM/Frontend owner."
-            status="In the current spec."
+            status="Live."
           />
         </SectionBlock>
 
@@ -185,7 +185,7 @@ const ProjectBahanBaku = () => {
             call="Every flow is Select Material, Select Unit, Enter Quantity. A live preview shows the ratio before a unit is saved."
             tradeoff="A wrong ratio affects every transaction that uses it, so the preview has to catch it."
             owner="Me, after spec review with PM/Frontend and backend."
-            status="In v3.0. Screens not tested with outlets."
+            status="Live. Screens were not tested with outlets before the build."
           />
           <UnitModelExample />
         </SectionBlock>
@@ -205,7 +205,7 @@ const ProjectBahanBaku = () => {
             call="Block at the two points where stock cannot go negative: Outgoing Items and Production."
             tradeoff="An outlet with a wrong stock figure cannot record usage until the figure is corrected."
             owner="Me, after spec review with PM/Frontend and backend."
-            status="Outgoing Items designed. Production in progress."
+            status="Live in Outgoing Items and Production."
           />
         </SectionBlock>
 
@@ -222,7 +222,7 @@ const ProjectBahanBaku = () => {
             }}
             call="Approve (reverse and apply), Void (reverse only), or Reject (no change). Every decision is logged."
             owner="Me, as module owner."
-            status="Specified. The module is not live yet."
+            status="Live."
           />
           <p>
             This pattern was later reused for attendance corrections in Chocoa Online Attendance (Project 05).
@@ -231,8 +231,7 @@ const ProjectBahanBaku = () => {
 
         <SectionBlock label="08 — Milestone 1 Screens" index={7}>
           <p>
-            Milestone 1 design is complete: 5 of 5 stories. Recipe Management is also designed, and Production is
-            in progress. Outlets see low and negative stock as icon and text, not color alone.
+            Milestone 1 design is complete: 5 of 5 stories. Recipe Management and Production are also complete, and the module is live. Outlets see low and negative stock as icon and text, not color alone.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Screen src={bahanBakuKatalog} label="Raw Materials Catalog" desc="Admin. Item code, unit, price, stock, status." />
@@ -245,7 +244,7 @@ const ProjectBahanBaku = () => {
         </SectionBlock>
 
         <SectionBlock label="09 — Proven and Not Yet Proven" index={8}>
-          <p>The module is not live in outlets, so no decision has been proven in use.</p>
+          <p>The module is live and passed its end-to-end smoke test. Its impact is not measured yet, so no decision has been proven in use.</p>
           <SimpleTable
             headers={["Decision", "Support so far", "Still to measure"]}
             rows={[
@@ -256,8 +255,7 @@ const ProjectBahanBaku = () => {
             ]}
           />
           <p>
-            <strong className="text-foreground">Target:</strong> raw materials and stock cases were 7 of 21 (33%)
-            in June 2026. Go-live needs an end-to-end smoke test and a small patch to one reporting view.
+            <strong className="text-foreground">Baseline:</strong> raw materials and stock cases were 7 of 21 (33%) in June 2026. Compare the same case data after go-live.
           </p>
         </SectionBlock>
 

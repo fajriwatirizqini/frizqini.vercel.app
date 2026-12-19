@@ -7,7 +7,7 @@ Turning an empty placeholder page into an audited factory-to-outlet stock record
 |  |  |
 |---|---|
 | **Role** | Product Designer & Assistant Project Manager |
-| **Duration** | May 2026 — ongoing (target Sep 2026) |
+| **Duration** | Started May 2026 — now live |
 | **Team** | PM/FE, Backend, Integration, Mobile, Ops Reviewer |
 | **Product** | Chocoa POS — Raw Materials Module |
 
@@ -35,7 +35,7 @@ Stock is estimated by hand, restocking is coordinated over WhatsApp, and a wrong
 | New item input | 1 | 5% | |
 | Voucher addition | 1 | 5% | |
 
-Raw-material/stock-related cases (●) total **7 of 21 (33%)** of the monthly case load — the gap this module aims to close.
+Raw-material/stock-related cases (●) total **7 of 21 (33%)** of the monthly case load — the baseline problem this module is meant to address.
 
 **How might we** give outlets an official way to record, correct, and account for raw materials, without adding steps that feel unnatural?
 
@@ -66,7 +66,7 @@ The proof is schema review, spec review, and case data. It is not user testing.
 
 **Decided by:** Me, after reviewing the schema with the PM/Frontend owner.
 
-**Status:** In the current spec.
+**Status:** Live.
 
 ## 5. Decision 2: One material, one code, many units
 
@@ -85,7 +85,7 @@ The proof is schema review, spec review, and case data. It is not user testing.
 
 **Decided by:** Me, after spec review with PM/Frontend and backend.
 
-**Status:** In v3.0. Screens not tested with outlets.
+**Status:** Live. Screens were not tested with outlets before the build.
 
 **Example: Wheat Flour**
 
@@ -115,7 +115,7 @@ Outlet input `2 Sacks` → automatically stored as `50,000 Gram`. Outlets never 
 
 **Decided by:** Me, after spec review with PM/Frontend and backend.
 
-**Status:** Outgoing Items designed. Production in progress.
+**Status:** Live in Outgoing Items and Production.
 
 ## 7. Decision 4: A correction path with an owner
 
@@ -132,13 +132,13 @@ Outlet input `2 Sacks` → automatically stored as `50,000 Gram`. Outlets never 
 
 **Decided by:** Me, as module owner.
 
-**Status:** Specified. The module is not live yet.
+**Status:** Live.
 
 This pattern was later reused for attendance corrections in Chocoa Online Attendance (Project 05).
 
 ## 8. Milestone 1 Screens
 
-Milestone 1 design is complete: 5 of 5 stories. Recipe Management is also designed, and Production is in progress. Outlets see low and negative stock as icon and text, not color alone.
+Milestone 1 design is complete: 5 of 5 stories. Recipe Management and Production are also complete, and the module is live. Outlets see low and negative stock as icon and text, not color alone.
 
 ![Raw Materials Catalog](<../assets/[A] Bahan Baku.png>)
 
@@ -154,7 +154,7 @@ Milestone 1 design is complete: 5 of 5 stories. Recipe Management is also design
 
 ## 9. Proven and Not Yet Proven
 
-The module is not live in outlets, so no decision has been proven in use.
+The module is live and passed its end-to-end smoke test. Its impact is not measured yet, so no decision has been proven in use.
 
 | Decision | Support so far | Still to measure |
 |---|---|---|
@@ -163,7 +163,7 @@ The module is not live in outlets, so no decision has been proven in use.
 | Block negative stock | Spec review | Blocked saves caused by wrong stock figures |
 | Correction path | Case data | Share of stock corrections handled in the system |
 
-**Target:** raw materials and stock cases were 7 of 21 (33%) in June 2026. Go-live needs an end-to-end smoke test and a small patch to one reporting view.
+**Baseline:** raw materials and stock cases were 7 of 21 (33%) in June 2026. Compare the same case data after go-live.
 
 ## 10. Reflection
 

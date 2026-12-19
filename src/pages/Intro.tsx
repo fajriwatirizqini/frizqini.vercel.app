@@ -329,8 +329,8 @@ const projects = [
     title: "Fixing Raw Material Tracking for Chocoa POS",
     type: "Data Model UX",
     description:
-      "Designing the Raw Materials module for the Dea Bakery POS back office from scratch — reworking the spec twice before implementation to remove one manual conversion step and close the formal audit gap behind ~33% of monthly operational cases.",
-    tags: ["Product Design", "Asst. PM", "Internal Tool", "Ongoing"],
+      "Designing a raw materials module to address stock-related issues that accounted for 33% of recorded operational cases in June 2026.",
+    tags: ["Product Design", "Asst. PM", "Internal Tool", "Live"],
     section: "uiux",
     thumbnailStyle: "hero-collage-bahanbaku",
   },
