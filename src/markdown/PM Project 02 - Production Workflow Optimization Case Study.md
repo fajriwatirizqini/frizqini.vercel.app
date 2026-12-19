@@ -1,8 +1,8 @@
-# PM Project 02 — Production Workflow Optimization
+# PM Project 02 — Feature Rollout Coordination: Four Problems and the Decisions That Keep Work Moving
 
 **Project 05 · Assistant PM — Bakery Production Workflow**
 
-Streamlining bakery production scheduling and team coordination to improve on-time delivery and reduce miscommunication.
+How I supported a Project Manager in keeping design and development work moving: each problem, the decision taken, and what it unblocks.
 
 | | |
 |---|---|
@@ -41,31 +41,45 @@ I supported the Project Manager by owning the coordination execution layer:
 
 ---
 
-## 3. Problem
+## 3. Problems and Decisions
 
-Production scheduling and coordination relied heavily on ad-hoc chats and manual record-keeping. As order volume grew, the team lost visibility into priorities and dependencies.
+Each pair below follows the same order: the problem, the decision, and how that decision moves the project forward.
 
-Common problems:
+### 1. Priorities change abruptly
 
-- Daily production priorities were unclear and often changed abruptly
-- Tasks got "stuck" because ownership and next steps weren't explicit
-- Meeting outcomes weren't consistently translated into trackable work items
-- Cross-team handoffs caused delays because context or requirements were lost
+**Problem:** Daily priorities were unclear. Requests arrived in ad-hoc chats, so the team could not tell what came first.
+
+**Decision:** Confirm priorities, capacity, and milestone targets in weekly planning. A change after that goes through one escalation path.
+
+**How it moves the project:** The team starts each day on an agreed order. A new request is weighed against current work instead of silently replacing it.
+
+### 2. Tasks get stuck without an owner
+
+**Problem:** Ownership and next steps were not explicit, so a stalled task could wait unnoticed.
+
+**Decision:** A task is Ready only with an owner and due date. A Blocked task must carry a reason, a next step, and an ETA, and is reviewed in the daily check-in.
+
+**How it moves the project:** A blocker becomes a visible item someone has to act on, so it can be reassigned or escalated early.
+
+### 3. Meeting decisions disappear
+
+**Problem:** Meeting outcomes were not consistently turned into trackable work.
+
+**Decision:** After every meeting, record the decisions and convert them into Jira tickets with an owner and a date.
+
+**How it moves the project:** Agreed actions enter the same board as other work, and stakeholders can check status without another follow-up.
+
+### 4. Context is lost at handoff
+
+**Problem:** Cross-team handoffs caused delays because context or requirements were missing.
+
+**Decision:** Use one ticket template: outcome, context and constraints, link to meeting notes, acceptance criteria, and one owner.
+
+**How it moves the project:** The next person can start from the ticket, with less back-and-forth about what “done” means.
 
 ---
 
-## 4. What We Improved
-
-We introduced a more structured working rhythm and tracking system so everyone could see the plan, status, and blockers at a glance.
-
-- Standardized weekly and daily planning routines
-- Clear milestone definitions and tracking checkpoints
-- A single source of truth for tasks, owners, and due dates
-- A faster escalation path for blockers and priority changes
-
----
-
-## 5. How I Managed It (Jira Format)
+## 4. Working Setup (Jira)
 
 To manage planning and execution, I helped structure the work in a Jira-style hierarchy, with consistent issue types, naming, and workflows.
 
@@ -120,13 +134,9 @@ Using a consistent structure to keep tasks actionable and cut down on back-and-f
 | **Owner** | One DRI + collaborators |
 | **Due date** | Tied to a milestone, not "whenever we get to it" |
 
-### Meeting notes → actions in Jira
-
-After every meeting, I recorded the decisions and converted them into tickets with an owner and a date. This gave stakeholders clear visibility into status without needing extra follow-ups.
-
 ---
 
-## 6. Impact
+## 5. Impact
 
 Outcomes we drove through clearer planning and coordination:
 
@@ -135,8 +145,10 @@ Outcomes we drove through clearer planning and coordination:
 - Issues were resolved faster through visible blockers and escalation routines
 - Team workflow efficiency improved through repeatable planning and documentation
 
+No figures were recorded for these outcomes.
+
 ---
 
-## 7. Reflection
+## 6. Reflection
 
 The biggest lever wasn't adding more meetings — it was making the work visible and unambiguous. A consistent Jira structure, clear ownership, and disciplined follow-up created smoother execution and better alignment across teams.
