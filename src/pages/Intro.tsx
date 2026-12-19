@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Mail, Phone, Linkedin, Instagram, Layers, BarChart2 } from "lucide-react";
+import { ArrowRight, Mail, Phone, Linkedin, Instagram, Layers, BarChart2, Shapes } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import profilePhoto from "@/assets/profile-photo.webp";
 import deaBakeryAppMockup from "@/assets/Home V3.png";
@@ -13,6 +13,7 @@ import websiteDeaBakeryMockup from "@/assets/project-card-thumb.webp";
 import webHomeThumb from "@/assets/thumbs/web-home.jpg";
 import attHrisThumb from "@/assets/thumbs/att-hris.jpg";
 import bbCatalogThumb from "@/assets/thumbs/bb-catalog.jpg";
+import PlaygroundTab from "@/components/PlaygroundTab";
 
 
 type Tab = "about" | "resume" | "work";
@@ -318,13 +319,18 @@ const pmCovers: Record<string, () => JSX.Element> = {
 
 type Project = typeof projects[number];
 
+type WorkView = "uiux" | "pm" | "playground";
+
+const toWorkView = (role: string | null): WorkView =>
+  role === "pm" || role === "playground" ? role : "uiux";
+
 const WorkTab = ({ projects }: { projects: Project[] }) => {
   const [searchParams] = useSearchParams();
-  const roleParam = searchParams.get("role") === "pm" ? "pm" : "uiux";
-  const [workTab, setWorkTab] = useState<"uiux" | "pm">(roleParam);
+  const roleParam = toWorkView(searchParams.get("role"));
+  const [workTab, setWorkTab] = useState<WorkView>(roleParam);
 
   useEffect(() => {
-    setWorkTab(searchParams.get("role") === "pm" ? "pm" : "uiux");
+    setWorkTab(toWorkView(searchParams.get("role")));
   }, [searchParams]);
 
   const uiuxProjects = projects.filter((p) => p.section === "uiux");
@@ -340,7 +346,7 @@ const WorkTab = ({ projects }: { projects: Project[] }) => {
       className="space-y-6"
     >
       {/* Sub-tab toggle */}
-      <div className="flex items-center gap-1 p-1 rounded-full border border-border bg-card/60 w-fit">
+      <div className="flex flex-wrap items-center gap-1 p-1 rounded-3xl border border-border bg-card/60 w-fit">
         <button
           type="button"
           onClick={() => setWorkTab("uiux")}
@@ -363,18 +369,25 @@ const WorkTab = ({ projects }: { projects: Project[] }) => {
           <BarChart2 className="w-3 h-3" />
           Asst. Project Manager
         </button>
+        <button
+          type="button"
+          onClick={() => setWorkTab("playground")}
+          className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${workTab === "playground"
+              ? "bg-foreground text-background"
+              : "text-muted-foreground hover:text-foreground"
+            }`}
+        >
+          <Shapes className="w-3 h-3" />
+          Playground
+        </button>
       </div>
 
       {/* Context label */}
-      {workTab === "uiux" ? (
-        <p className="text-xs text-muted-foreground/70">
-          Visual design work — from mobile apps to internal tooling.
-        </p>
-      ) : (
-        <p className="text-xs text-muted-foreground/70">
-          Process & coordination work — sprint management, ops design, and team alignment.
-        </p>
-      )}
+      <p className="text-xs text-muted-foreground/70">
+        {workTab === "uiux" && "Visual design work — from mobile apps to internal tooling."}
+        {workTab === "pm" && "Process & coordination work — sprint management, ops design, and team alignment."}
+        {workTab === "playground" && "Selected UI explorations across different industries."}
+      </p>
 
       <div className="border-t border-border" />
 
@@ -551,6 +564,18 @@ const WorkTab = ({ projects }: { projects: Project[] }) => {
                 </motion.div>
               ))}
             </div>
+          </motion.div>
+        )}
+
+        {/* ── Playground: UI explorations ── */}
+        {workTab === "playground" && (
+          <motion.div
+            key="playground"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+          >
+            <PlaygroundTab />
           </motion.div>
         )}
 
@@ -866,6 +891,7 @@ const Intro = () => {
             {activeTab === "work" && (
               <WorkTab projects={projects} />
             )}
+
 
 
           </AnimatePresence>
